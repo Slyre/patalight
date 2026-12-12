@@ -1,0 +1,328 @@
+{
+ "conversation": "A-calques-stade-2",
+ "titre": "les calques du lot 4 au stade 1 et des 16 lignées au stade 2",
+ "rendus": 15,
+ "messages": [
+  {
+   "message": 1,
+   "dossier": "message-1",
+   "rendus": [
+    "1.png",
+    "2.png",
+    "3.png",
+    "4.png",
+    "5.png"
+   ],
+   "etape": "etape-33a",
+   "type": "calques",
+   "images": [
+    "1.png : calque 1 (de l’arrière vers l’avant)",
+    "2.png : calque 2 (de l’arrière vers l’avant)",
+    "3.png : calque 3 (de l’arrière vers l’avant)",
+    "4.png : calque 4 (de l’arrière vers l’avant)",
+    "5.png : calque 5 (de l’arrière vers l’avant)"
+   ],
+   "grille": {
+    "colonnes": 3,
+    "rangees": 2,
+    "case": 768,
+    "agrandi": 6,
+    "fond": "#FF00FF"
+   },
+   "cases": [
+    {
+     "case": 1,
+     "id": "orage",
+     "stade": 1,
+     "calques": [
+      "the violet arc and small hand on the right",
+      "the trailing violet sparks at the bottom",
+      "the white metal cloak body",
+      "the violet arc and small hand on the left",
+      "the hood with its golden core"
+     ],
+     "pose": "leaning toward the left, both arcs thrown forward, sparks streaming back"
+    },
+    {
+     "case": 2,
+     "id": "lames",
+     "stade": 1,
+     "calques": [
+      "the far pink claw-blade (right)",
+      "the smoky lower body",
+      "the torso with its pointed shoulder plates",
+      "the near pink claw-blade (left)",
+      "the hooded head"
+     ],
+     "pose": "crouched, both claw-blades raised toward the left, smoke trailing back"
+    },
+    {
+     "case": 3,
+     "id": "flammeche",
+     "stade": 2,
+     "calques": [
+      "the far arm (right)",
+      "the flame legs and the flame trail",
+      "the burning torso",
+      "the near arm (left)",
+      "the head with its glowing slit"
+     ],
+     "pose": "lunging toward the left, near fist forward, flames blown back"
+    },
+    {
+     "case": 4,
+     "id": "givre",
+     "stade": 2,
+     "calques": [
+      "the big crystal blades fanning out behind",
+      "the pink ribbons and the mist trail",
+      "the armored ice torso",
+      "the near arm with its blade",
+      "the smooth ice mask"
+     ],
+     "pose": "leaning toward the left, blade arm thrust forward, ribbons streaming back"
+    },
+    {
+     "case": 5,
+     "id": "maree",
+     "stade": 2,
+     "calques": [
+      "the far arm (right)",
+      "the flowing water trail",
+      "the water body",
+      "the near arm (left)",
+      "the shell hood with its glowing core"
+     ],
+     "pose": "reaching toward the left with both arms open, water swirling"
+    },
+    {
+     "case": 6,
+     "id": "orage",
+     "stade": 2,
+     "calques": [
+      "the far lightning blade arm",
+      "the trailing lower body",
+      "the body with the golden core",
+      "the near lightning blade arm",
+      "the pointed coil head"
+     ],
+     "pose": "leaning toward the left, both blade arms pointed forward, crackling"
+    }
+   ]
+  },
+  {
+   "message": 2,
+   "dossier": "message-2",
+   "rendus": [
+    "6.png",
+    "7.png",
+    "8.png",
+    "9.png",
+    "10.png"
+   ],
+   "etape": "etape-33b",
+   "type": "calques",
+   "images": [
+    "1.png : calque 1 (de l’arrière vers l’avant)",
+    "2.png : calque 2 (de l’arrière vers l’avant)",
+    "3.png : calque 3 (de l’arrière vers l’avant)",
+    "4.png : calque 4 (de l’arrière vers l’avant)",
+    "5.png : calque 5 (de l’arrière vers l’avant)"
+   ],
+   "grille": {
+    "colonnes": 3,
+    "rangees": 2,
+    "case": 768,
+    "agrandi": 6,
+    "fond": "#FF00FF"
+   },
+   "cases": [
+    {
+     "case": 1,
+     "id": "spectre",
+     "stade": 2,
+     "calques": [
+      "the far green flame and the small floating flame (right)",
+      "the green flame trail at the bottom",
+      "the dark shroud body",
+      "the near green flame hand (left)",
+      "the empty hood"
+     ],
+     "pose": "swept toward the left, flame hands reaching forward, shroud flowing back"
+    },
+    {
+     "case": 2,
+     "id": "aigle",
+     "stade": 2,
+     "calques": [
+      "the far wing (up, right)",
+      "the tail feathers and the legs with talons",
+      "the body",
+      "the near wing",
+      "the head with beak and eyes"
+     ],
+     "pose": "diving toward the left, wings raised high, talons forward"
+    },
+    {
+     "case": 3,
+     "id": "cobra",
+     "stade": 2,
+     "calques": [
+      "the tail tip with its spike",
+      "the coiled lower body",
+      "the raised neck",
+      "the hood plates",
+      "the head with its red eyes"
+     ],
+     "pose": "neck drawn back then striking toward the left, hood flared"
+    },
+    {
+     "case": 4,
+     "id": "loup",
+     "stade": 2,
+     "calques": [
+      "the two far legs",
+      "the tail with its blue light",
+      "the body",
+      "the two near legs",
+      "the head with its blue eyes"
+     ],
+     "pose": "crouched low, head lowered toward the left, ready to pounce"
+    },
+    {
+     "case": 5,
+     "id": "paladin",
+     "stade": 2,
+     "calques": [
+      "the legs",
+      "the torso",
+      "the arm with the lance",
+      "the kite shield with the arm holding it",
+      "the helmet with its visor"
+     ],
+     "pose": "lance thrust toward the left, body leaning forward, shield raised"
+    },
+    {
+     "case": 6,
+     "id": "prisme",
+     "stade": 2,
+     "calques": [
+      "the crystal wings behind",
+      "the legs",
+      "the torso",
+      "the arms with the crystal lance",
+      "the head"
+     ],
+     "pose": "lance thrust toward the left, crystal wings swept back"
+    }
+   ]
+  },
+  {
+   "message": 3,
+   "dossier": "message-3",
+   "rendus": [
+    "11.png",
+    "12.png",
+    "13.png",
+    "14.png",
+    "15.png"
+   ],
+   "etape": "etape-33c",
+   "type": "calques",
+   "images": [
+    "1.png : calque 1 (de l’arrière vers l’avant)",
+    "2.png : calque 2 (de l’arrière vers l’avant)",
+    "3.png : calque 3 (de l’arrière vers l’avant)",
+    "4.png : calque 4 (de l’arrière vers l’avant)",
+    "5.png : calque 5 (de l’arrière vers l’avant)"
+   ],
+   "grille": {
+    "colonnes": 3,
+    "rangees": 2,
+    "case": 768,
+    "agrandi": 6,
+    "fond": "#FF00FF"
+   },
+   "cases": [
+    {
+     "case": 1,
+     "id": "azur",
+     "stade": 2,
+     "calques": [
+      "the far arm with its crystals (right)",
+      "the legs",
+      "the torso with the shoulder crystals",
+      "the near arm with its crystals (left)",
+      "the helmet"
+     ],
+     "pose": "leaning toward the left, near arm raised, crystals glowing"
+    },
+    {
+     "case": 2,
+     "id": "braise",
+     "stade": 2,
+     "calques": [
+      "the burning tail tip",
+      "the back coil",
+      "the front coil",
+      "the raised neck",
+      "the head with its flame crest"
+     ],
+     "pose": "neck drawn back then striking toward the left, flames flaring"
+    },
+    {
+     "case": 3,
+     "id": "lames",
+     "stade": 2,
+     "calques": [
+      "the two far arms with their blades",
+      "the legs",
+      "the torso",
+      "the two near arms with their blades",
+      "the pointed helmet"
+     ],
+     "pose": "four blades raised and crossed toward the left, leaning forward"
+    },
+    {
+     "case": 4,
+     "id": "mante",
+     "stade": 2,
+     "calques": [
+      "the far wings and the far scythe arm",
+      "the legs",
+      "the body and the abdomen",
+      "the near scythe arm",
+      "the head with its antennae"
+     ],
+     "pose": "reared up, both scythes raised toward the left"
+    },
+    {
+     "case": 5,
+     "id": "rempart",
+     "stade": 2,
+     "calques": [
+      "the two far legs",
+      "the tail",
+      "the body with its spines",
+      "the two near legs",
+      "the head"
+     ],
+     "pose": "crouched low toward the left, spines raised"
+    },
+    {
+     "case": 6,
+     "id": "rubis",
+     "stade": 2,
+     "calques": [
+      "the far arm (right)",
+      "the legs",
+      "the torso with its ruby spikes",
+      "the near arm (left)",
+      "the head"
+     ],
+     "pose": "stepping toward the left, near fist raised, spikes glowing"
+    }
+   ]
+  }
+ ]
+}

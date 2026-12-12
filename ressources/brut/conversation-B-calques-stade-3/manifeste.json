@@ -1,0 +1,302 @@
+{
+ "conversation": "B-calques-stade-3",
+ "titre": "les calques des 16 lignées au stade 3",
+ "rendus": 15,
+ "messages": [
+  {
+   "message": 1,
+   "dossier": "message-1",
+   "rendus": [
+    "1.png",
+    "2.png",
+    "3.png",
+    "4.png",
+    "5.png"
+   ],
+   "etape": "etape-35a",
+   "type": "calques",
+   "images": [
+    "1.png : calque 1 (de l’arrière vers l’avant)",
+    "2.png : calque 2 (de l’arrière vers l’avant)",
+    "3.png : calque 3 (de l’arrière vers l’avant)",
+    "4.png : calque 4 (de l’arrière vers l’avant)",
+    "5.png : calque 5 (de l’arrière vers l’avant)"
+   ],
+   "grille": {
+    "colonnes": 3,
+    "rangees": 2,
+    "case": 768,
+    "agrandi": 6,
+    "fond": "#FF00FF"
+   },
+   "cases": [
+    {
+     "case": 1,
+     "id": "flammeche",
+     "stade": 3,
+     "calques": [
+      "the far arm (right)",
+      "the legs",
+      "the torso",
+      "the near arm (left)",
+      "the head with its glowing slit"
+     ],
+     "pose": "stepping toward the left, near fist raised high, flames blown back"
+    },
+    {
+     "case": 2,
+     "id": "givre",
+     "stade": 3,
+     "calques": [
+      "the floating crystal shards behind",
+      "the pink ribbons and the lower robe",
+      "the armored torso",
+      "the arms",
+      "the smooth ice mask"
+     ],
+     "pose": "leaning toward the left, one arm thrust forward, shards swept back"
+    },
+    {
+     "case": 3,
+     "id": "maree",
+     "stade": 3,
+     "calques": [
+      "the far arm and the far side of the water robe",
+      "the lower water robe",
+      "the torso",
+      "the near arm",
+      "the shell hood with its glowing core"
+     ],
+     "pose": "both arms raised toward the left, the water robe swirling"
+    },
+    {
+     "case": 4,
+     "id": "orage",
+     "stade": 3,
+     "calques": [
+      "the lightning blades in the back",
+      "the lower body",
+      "the torso",
+      "the arms",
+      "the coil head"
+     ],
+     "pose": "leaning toward the left, arms forward, blades flared"
+    },
+    {
+     "case": 5,
+     "id": "spectre",
+     "stade": 3,
+     "calques": [
+      "the two far swords",
+      "the cloak and the lower body",
+      "the torso",
+      "the two near swords",
+      "the hood with its green flame"
+     ],
+     "pose": "swept toward the left, the four swords pointing forward"
+    },
+    {
+     "case": 6,
+     "id": "aigle",
+     "stade": 3,
+     "calques": [
+      "the far wing",
+      "the tail and the legs with talons",
+      "the body",
+      "the near wing",
+      "the head with beak and eyes"
+     ],
+     "pose": "diving toward the left, wings raised, talons forward"
+    }
+   ]
+  },
+  {
+   "message": 2,
+   "dossier": "message-2",
+   "rendus": [
+    "6.png",
+    "7.png",
+    "8.png",
+    "9.png",
+    "10.png"
+   ],
+   "etape": "etape-35b",
+   "type": "calques",
+   "images": [
+    "1.png : calque 1 (de l’arrière vers l’avant)",
+    "2.png : calque 2 (de l’arrière vers l’avant)",
+    "3.png : calque 3 (de l’arrière vers l’avant)",
+    "4.png : calque 4 (de l’arrière vers l’avant)",
+    "5.png : calque 5 (de l’arrière vers l’avant)"
+   ],
+   "grille": {
+    "colonnes": 3,
+    "rangees": 2,
+    "case": 768,
+    "agrandi": 6,
+    "fond": "#FF00FF"
+   },
+   "cases": [
+    {
+     "case": 1,
+     "id": "cobra",
+     "stade": 3,
+     "calques": [
+      "the tail",
+      "the coils",
+      "the neck",
+      "the hood with its spikes",
+      "the head with open jaws and eyes"
+     ],
+     "pose": "striking toward the left, jaws wide, hood flared"
+    },
+    {
+     "case": 2,
+     "id": "loup",
+     "stade": 3,
+     "calques": [
+      "the two far legs",
+      "the tail with its crystal flame",
+      "the body with the crystals",
+      "the two near legs",
+      "the head with its blue eyes"
+     ],
+     "pose": "crouched low, head lowered toward the left, ready to pounce"
+    },
+    {
+     "case": 3,
+     "id": "paladin",
+     "stade": 3,
+     "calques": [
+      "the golden wing plates behind",
+      "the legs",
+      "the torso",
+      "the arm with the sword and the arm with the shield",
+      "the helmet with its visor"
+     ],
+     "pose": "sword raised toward the left, shield forward, leaning in"
+    },
+    {
+     "case": 4,
+     "id": "prisme",
+     "stade": 3,
+     "calques": [
+      "the crystal wings",
+      "the legs and the cape",
+      "the torso",
+      "the arms with the crystal lance",
+      "the head"
+     ],
+     "pose": "lance thrust toward the left, wings swept back"
+    },
+    {
+     "case": 5,
+     "id": "azur",
+     "stade": 3,
+     "calques": [
+      "the wings of blue light shards",
+      "the legs",
+      "the torso",
+      "the arms",
+      "the helmet"
+     ],
+     "pose": "leaning toward the left, wings flared, one arm raised"
+    },
+    {
+     "case": 6,
+     "id": "braise",
+     "stade": 3,
+     "calques": [
+      "the burning tail tip",
+      "the back coils",
+      "the front coils",
+      "the neck",
+      "the dragon head with its flame mane"
+     ],
+     "pose": "head thrust toward the left, flames roaring back"
+    }
+   ]
+  },
+  {
+   "message": 3,
+   "dossier": "message-3",
+   "rendus": [
+    "11.png",
+    "12.png",
+    "13.png",
+    "14.png",
+    "15.png"
+   ],
+   "etape": "etape-35c",
+   "type": "calques",
+   "images": [
+    "1.png : calque 1 (de l’arrière vers l’avant)",
+    "2.png : calque 2 (de l’arrière vers l’avant)",
+    "3.png : calque 3 (de l’arrière vers l’avant)",
+    "4.png : calque 4 (de l’arrière vers l’avant)",
+    "5.png : calque 5 (de l’arrière vers l’avant)"
+   ],
+   "grille": {
+    "colonnes": 2,
+    "rangees": 2,
+    "case": 768,
+    "agrandi": 6,
+    "fond": "#FF00FF"
+   },
+   "cases": [
+    {
+     "case": 1,
+     "id": "lames",
+     "stade": 3,
+     "calques": [
+      "the two far long blades",
+      "the legs",
+      "the armored torso",
+      "the two near long blades",
+      "the pointed helmet"
+     ],
+     "pose": "four blades crossed toward the left, leaning forward"
+    },
+    {
+     "case": 2,
+     "id": "mante",
+     "stade": 3,
+     "calques": [
+      "the four wings",
+      "the lower body and the robe",
+      "the torso",
+      "the arms with the two golden blades",
+      "the head with its crest"
+     ],
+     "pose": "reared up, both golden blades raised toward the left"
+    },
+    {
+     "case": 3,
+     "id": "rempart",
+     "stade": 3,
+     "calques": [
+      "the two far legs",
+      "the tail",
+      "the body with the green crystal spines",
+      "the two near legs",
+      "the head"
+     ],
+     "pose": "lowered toward the left, spines raised, ready to charge"
+    },
+    {
+     "case": 4,
+     "id": "rubis",
+     "stade": 3,
+     "calques": [
+      "the ruby crystal wings",
+      "the tail and the far legs",
+      "the body",
+      "the arms and the near legs",
+      "the head"
+     ],
+     "pose": "rearing toward the left, wings spread, claws forward"
+    }
+   ]
+  }
+ ]
+}

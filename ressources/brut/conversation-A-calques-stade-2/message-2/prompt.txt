@@ -1,0 +1,25 @@
+NEW REQUEST IN THE SAME CONVERSATION. Work only from the files attached to THIS message: forget the creatures and sheets of the previous messages, never mix their pieces in.
+
+I attach 2 files:
+- 1-bible.png: the art bible of the game (palette, pixel density, hard pixel edges).
+- 2-planche.png: a sheet of 6 pixel art creatures on a flat magenta background (#FF00FF), in 2 rows of 3 square cells. Cells are numbered 1 to 6, left to right, top row first.
+
+TASK: split every creature into separate layers, so each piece can later be moved by a few pixels for an idle animation. Return 5 IMAGES, one after the other in this same answer, one per depth: image 1 holds the backmost layer of every creature, image 5 the frontmost.
+
+RULES FOR THE 5 IMAGES:
+- Exactly the same size, the same 6 cells and the same flat magenta background (#FF00FF) as 2-planche.png.
+- Every piece stays at exactly the same position, size and orientation as in 2-planche.png. Do not move, redraw, restyle, recolor or improve anything visible.
+- Complete the hidden part of each piece (the part covered by a piece in front of it) in the same style, so nothing leaves a hole when a piece moves by 2 pixels.
+- Same pixel grid, same palette, hard pixel edges, no blur, no anti-aliasing, no shadows, no glow added.
+- No text, no numbers, no grid lines.
+- Living creatures (Follets and Shadows) have NO EYES: never add any. Robots keep their eyes or visor exactly as they are.
+
+THE LAYERS OF EACH CELL, FROM BACK (1) TO FRONT (5):
+1. Dark hooded shroud with green flames for hands, an empty hood (living: no eyes): (1) the far green flame and the small floating flame (right), (2) the green flame trail at the bottom, (3) the dark shroud body, (4) the near green flame hand (left), (5) the empty hood.
+2. Robot eagle with spread metal wings, sand and white plates (robot: keep its eyes): (1) the far wing (up, right), (2) the tail feathers and the legs with talons, (3) the body, (4) the near wing, (5) the head with beak and eyes.
+3. White robot cobra raised with an open hood, red lines (robot: keep its red eyes): (1) the tail tip with its spike, (2) the coiled lower body, (3) the raised neck, (4) the hood plates, (5) the head with its red eyes.
+4. White robot wolf with blue lights (robot: keep its blue eyes): (1) the two far legs, (2) the tail with its blue light, (3) the body, (4) the two near legs, (5) the head with its blue eyes.
+5. Sand and gold robot knight with a lance (left) and a kite shield (right of the image) (robot: keep its visor): (1) the legs, (2) the torso, (3) the arm with the lance, (4) the kite shield with the arm holding it, (5) the helmet with its visor.
+6. Crystal robot lancer with violet crystal wings and a crystal lance (robot: keep its eyes): (1) the crystal wings behind, (2) the legs, (3) the torso, (4) the arms with the crystal lance, (5) the head.
+
+If you have to stop before the last image, I will answer "continue": then go on with the next image, without redoing the previous ones.

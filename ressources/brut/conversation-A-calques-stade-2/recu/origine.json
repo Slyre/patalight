@@ -1,0 +1,66 @@
+{
+ "reçu_le": "2026-12-12",
+ "critere": "ordre de téléchargement (date du fichier, puis suffixe (1), (2)…), vérifié sur le contenu : calques de l'arrière vers l'avant (ailes et armes, bas du corps, torse, bras, tête) ; yeux : stade 2 puis 3, fermé (assombrit) puis touché (éclaircit) ; effets : ordre des prompts",
+ "fichiers": {
+  "1.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_n32jaun32jaun32j.jpeg",
+   "date_du_fichier": 1797076420
+  },
+  "2.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_n32jaun32jaun32j (1).jpeg",
+   "date_du_fichier": 1797076422
+  },
+  "3.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_n32jaun32jaun32j (2).jpeg",
+   "date_du_fichier": 1797076424
+  },
+  "4.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_n32jaun32jaun32j (3).jpeg",
+   "date_du_fichier": 1797076426
+  },
+  "5.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_n32jaun32jaun32j (4).jpeg",
+   "date_du_fichier": 1797076428
+  },
+  "6.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_3l74zd3l74zd3l74.jpeg",
+   "date_du_fichier": 1797077658
+  },
+  "7.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_3l74zd3l74zd3l74 (1).jpeg",
+   "date_du_fichier": 1797077660
+  },
+  "8.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_3l74zd3l74zd3l74 (2).jpeg",
+   "date_du_fichier": 1797077660
+  },
+  "9.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_3l74zd3l74zd3l74 (3).jpeg",
+   "date_du_fichier": 1797077662
+  },
+  "10.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_3l74zd3l74zd3l74 (4).jpeg",
+   "date_du_fichier": 1797077664
+  },
+  "11.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_79wsgz79wsgz79ws.jpeg",
+   "date_du_fichier": 1797077910
+  },
+  "12.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_79wsgz79wsgz79ws (1).jpeg",
+   "date_du_fichier": 1797077912
+  },
+  "13.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_79wsgz79wsgz79ws (2).jpeg",
+   "date_du_fichier": 1797077912
+  },
+  "14.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_79wsgz79wsgz79ws (3).jpeg",
+   "date_du_fichier": 1797077914
+  },
+  "15.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_79wsgz79wsgz79ws (4).jpeg",
+   "date_du_fichier": 1797077916
+  }
+ }
+}

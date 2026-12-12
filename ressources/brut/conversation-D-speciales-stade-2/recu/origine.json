@@ -1,0 +1,70 @@
+{
+ "reçu_le": "2026-12-12",
+ "critere": "ordre de téléchargement (date du fichier, puis suffixe (1), (2)…), vérifié sur le contenu : calques de l'arrière vers l'avant (ailes et armes, bas du corps, torse, bras, tête) ; yeux : stade 2 puis 3, fermé (assombrit) puis touché (éclaircit) ; effets : ordre des prompts",
+ "fichiers": {
+  "1.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_74qcsf74qcsf74qc.jpeg",
+   "date_du_fichier": 1797087988
+  },
+  "2.jpeg": {
+   "nom_d_origine": "Gemini_Generrrated_Image_74qcsf74qcsf74qc.jpeg",
+   "date_du_fichier": 1797087996
+  },
+  "3.jpeg": {
+   "nom_d_origine": "Gemini_Generatded_Image_74qcsf74qcsf74qc.jpeg",
+   "date_du_fichier": 1797088000
+  },
+  "4.jpeg": {
+   "nom_d_origine": "Gemini_Generatead_Image_74qcsf74qcsf74qc.jpeg",
+   "date_du_fichier": 1797088002
+  },
+  "5.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_plg76zplg76zplg7.jpeg",
+   "date_du_fichier": 1797088128
+  },
+  "6.jpeg": {
+   "nom_d_origine": "d.jpeg",
+   "date_du_fichier": 1797088132
+  },
+  "7.jpeg": {
+   "nom_d_origine": "e.jpeg",
+   "date_du_fichier": 1797088136
+  },
+  "8.jpeg": {
+   "nom_d_origine": "f.jpeg",
+   "date_du_fichier": 1797088142
+  },
+  "9.jpeg": {
+   "nom_d_origine": "aa.jpeg",
+   "date_du_fichier": 1797088294
+  },
+  "10.jpeg": {
+   "nom_d_origine": "bb.jpeg",
+   "date_du_fichier": 1797088296
+  },
+  "11.jpeg": {
+   "nom_d_origine": "cc.jpeg",
+   "date_du_fichier": 1797088300
+  },
+  "12.jpeg": {
+   "nom_d_origine": "dd.jpeg",
+   "date_du_fichier": 1797088304
+  },
+  "13.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_goejedgoejedgoej.jpeg",
+   "date_du_fichier": 1797088470
+  },
+  "14.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_goejedgoejedgoej (1).jpeg",
+   "date_du_fichier": 1797088474
+  },
+  "15.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_goejedgoejedgoej (2).jpeg",
+   "date_du_fichier": 1797088474
+  },
+  "16.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_goejedgoejedgoej (3).jpeg",
+   "date_du_fichier": 1797088476
+  }
+ }
+}

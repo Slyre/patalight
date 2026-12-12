@@ -1,0 +1,23 @@
+I attach 2 files:
+- 1-bible.png: the art bible of the game (palette, pixel density, hard pixel edges).
+- 2-planche.png: a sheet of 6 pixel art creatures on a flat magenta background (#FF00FF), in 2 rows of 3 square cells. Cells are numbered 1 to 6, left to right, top row first.
+
+TASK: split every creature into separate layers, so each piece can later be moved by a few pixels for an idle animation. Return 5 IMAGES, one after the other in this same answer, one per depth: image 1 holds the backmost layer of every creature, image 5 the frontmost.
+
+RULES FOR THE 5 IMAGES:
+- Exactly the same size, the same 6 cells and the same flat magenta background (#FF00FF) as 2-planche.png.
+- Every piece stays at exactly the same position, size and orientation as in 2-planche.png. Do not move, redraw, restyle, recolor or improve anything visible.
+- Complete the hidden part of each piece (the part covered by a piece in front of it) in the same style, so nothing leaves a hole when a piece moves by 2 pixels.
+- Same pixel grid, same palette, hard pixel edges, no blur, no anti-aliasing, no shadows, no glow added.
+- No text, no numbers, no grid lines.
+- Living creatures (Follets and Shadows) have NO EYES: never add any. Robots keep their eyes or visor exactly as they are.
+
+THE LAYERS OF EACH CELL, FROM BACK (1) TO FRONT (5):
+1. Huge golem of living flame and molten rock (living: no eyes; the glowing slit is fire): (1) the far arm (right), (2) the legs, (3) the torso, (4) the near arm (left), (5) the head with its glowing slit.
+2. Ice lord with floating crystal shards, pink ribbons, crystal armor with a golden heart (living: no eyes): (1) the floating crystal shards behind, (2) the pink ribbons and the lower robe, (3) the armored torso, (4) the arms, (5) the smooth ice mask.
+3. Tall water spirit in a flowing robe of water, shell hood with a glowing core (living: no eyes): (1) the far arm and the far side of the water robe, (2) the lower water robe, (3) the torso, (4) the near arm, (5) the shell hood with its glowing core.
+4. Very tall thin construct of energy with a coil head and huge violet lightning blades in the back (living: no eyes): (1) the lightning blades in the back, (2) the lower body, (3) the torso, (4) the arms, (5) the coil head.
+5. Hooded wraith with a green flame crown and four green swords of light around it (living: no eyes): (1) the two far swords, (2) the cloak and the lower body, (3) the torso, (4) the two near swords, (5) the hood with its green flame.
+6. Great robot eagle with wide metal wings (robot: keep its eyes): (1) the far wing, (2) the tail and the legs with talons, (3) the body, (4) the near wing, (5) the head with beak and eyes.
+
+If you have to stop before the last image, I will answer "continue": then go on with the next image, without redoing the previous ones.

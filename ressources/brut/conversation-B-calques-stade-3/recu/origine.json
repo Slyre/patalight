@@ -1,0 +1,66 @@
+{
+ "reçu_le": "2026-12-12",
+ "critere": "ordre de téléchargement (date du fichier, puis suffixe (1), (2)…), vérifié sur le contenu : calques de l'arrière vers l'avant (ailes et armes, bas du corps, torse, bras, tête) ; yeux : stade 2 puis 3, fermé (assombrit) puis touché (éclaircit) ; effets : ordre des prompts",
+ "fichiers": {
+  "1.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_j5c8qmj5c8qmj5c8.jpeg",
+   "date_du_fichier": 1797079986
+  },
+  "2.jpeg": {
+   "nom_d_origine": "Gemini_Generatedg_Image_j5c8qmj5c8qmj5c8.jpeg",
+   "date_du_fichier": 1797079996
+  },
+  "3.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_j5c8ggqmj5c8qmj5c8.jpeg",
+   "date_du_fichier": 1797080004
+  },
+  "4.jpeg": {
+   "nom_d_origine": "Gemini_Genzzerated_Image_j5c8qmj5c8qmj5c8.jpeg",
+   "date_du_fichier": 1797080008
+  },
+  "5.jpeg": {
+   "nom_d_origine": "Gemini_Generated_aaImage_j5c8qmj5c8qmj5c8.jpeg",
+   "date_du_fichier": 1797080012
+  },
+  "6.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_8nozth8nozth8noz.jpeg",
+   "date_du_fichier": 1797080200
+  },
+  "7.jpeg": {
+   "nom_d_origine": "zz.jpeg",
+   "date_du_fichier": 1797080206
+  },
+  "8.jpeg": {
+   "nom_d_origine": "eee.jpeg",
+   "date_du_fichier": 1797080210
+  },
+  "9.jpeg": {
+   "nom_d_origine": "ggg.jpeg",
+   "date_du_fichier": 1797080214
+  },
+  "10.jpeg": {
+   "nom_d_origine": "www.jpeg",
+   "date_du_fichier": 1797080218
+  },
+  "11.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_k4uf86k4uf86k4uf.jpeg",
+   "date_du_fichier": 1797080546
+  },
+  "12.jpeg": {
+   "nom_d_origine": "sss.jpeg",
+   "date_du_fichier": 1797080558
+  },
+  "13.jpeg": {
+   "nom_d_origine": "vfvvf.jpeg",
+   "date_du_fichier": 1797080562
+  },
+  "14.jpeg": {
+   "nom_d_origine": "gregreg.jpeg",
+   "date_du_fichier": 1797080566
+  },
+  "15.jpeg": {
+   "nom_d_origine": "hrereher.jpeg",
+   "date_du_fichier": 1797080568
+  }
+ }
+}

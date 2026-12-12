@@ -1,0 +1,29 @@
+Return FOUR images. Each one is an exact copy of one of the attached sheets where ONLY THE EYES change.
+
+ATTACHED FILES:
+- 1-bible.png: the art bible (palette, pixel density, hard pixel edges).
+- 2-mechas-stade2.png and 3-mechas-stade3.png: five robot creatures each, on a flat magenta background (#FF00FF), in 2 rows of square cells (3 on top, 2 below, the last cell empty), numbered left to right, top row first:
+1. a robot eagle with two small glowing eyes
+2. a robot cobra with red eyes
+3. a robot wolf with blue eyes
+4. a robot knight with a visor
+5. a crystal robot with a visor or eye slits
+  (3-mechas-stade3.png shows the same five robots, bigger and more evolved, in the same order.)
+
+THE FOUR IMAGES, in this order:
+1. 2-mechas-stade2.png with the eyes CLOSED.
+2. 2-mechas-stade2.png with the eyes HIT.
+3. 3-mechas-stade3.png with the eyes CLOSED.
+4. 3-mechas-stade3.png with the eyes HIT.
+
+RULES FOR EVERY IMAGE:
+- Same size, same magenta background, same creatures at exactly the same place, scale and pose as the sheet it copies, pixel for pixel.
+- Change ONLY the pixels of the eyes or visor. Do not touch the body, the outline, the colors, the weapons or anything else.
+- Pixel art: hard pixel edges, no blur, no anti-aliasing, no glow added outside the eyes.
+- No text, no numbers, no grid lines, no new parts.
+
+"Eyes closed" (used for a blink): each eye or visor is switched off: replace the lit eye with a thin dark horizontal line, 1 to 2 pixels high, in the darkest color of the creature, as if a metal shutter closed. Same width as the open eye.
+
+"Eyes hit" (used when the robot takes a blow): each eye is squeezed shut in pain the robot way: a small bright chevron or flattened slit, pointing inward, in a whiter and hotter version of the eye's own color (blue turns pale cyan-white, red turns pale pink-white). A visor becomes a narrow bright slit. The eyes stay mechanical and hard-looking, never round, never cute, never human.
+
+If you have to stop before the last image, I will answer "continue": then go on with the next image, without redoing the previous ones.

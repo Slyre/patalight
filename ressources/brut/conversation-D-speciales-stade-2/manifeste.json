@@ -1,0 +1,341 @@
+{
+ "conversation": "D-speciales-stade-2",
+ "titre": "les 16 spéciales du stade 2",
+ "rendus": 16,
+ "messages": [
+  {
+   "message": 1,
+   "dossier": "message-1",
+   "rendus": [
+    "1.png",
+    "2.png",
+    "3.png",
+    "4.png"
+   ],
+   "etape": "etape-38",
+   "type": "speciales-stade-2",
+   "grille": {
+    "colonnes": 4,
+    "rangees": 2,
+    "images_par_planche": 8,
+    "fond": "#000000"
+   },
+   "images": [
+    {
+     "fichier": "1.png",
+     "id": "givre",
+     "stade": 2,
+     "nom": "Éclats de verglas",
+     "lecture": {
+      "ou": "cibles",
+      "origine": [
+       0.5,
+       0.55
+      ],
+      "echelle": 0.55,
+      "sol": false,
+      "miroir": true
+     }
+    },
+    {
+     "fichier": "2.png",
+     "id": "spectre",
+     "stade": 2,
+     "nom": "Linceul vert",
+     "lecture": {
+      "ou": "cibles",
+      "origine": [
+       0.5,
+       0.55
+      ],
+      "echelle": 0.55,
+      "sol": false,
+      "miroir": true
+     }
+    },
+    {
+     "fichier": "3.png",
+     "id": "orage",
+     "stade": 2,
+     "nom": "Bobine relais",
+     "lecture": {
+      "ou": "soi",
+      "origine": [
+       0.5,
+       0.9
+      ],
+      "echelle": 0.6,
+      "sol": true
+     },
+     "secondaire": "l’arc qui frappe la colonne avant ennemie rejoue l’impact de foudre des coups ordinaires (étape 18) sur chaque ennemi touché"
+    },
+    {
+     "fichier": "4.png",
+     "id": "maree",
+     "stade": 2,
+     "nom": "Chant de la conque",
+     "lecture": {
+      "ou": "allies",
+      "origine": [
+       0.5,
+       0.9
+      ],
+      "echelle": 0.6,
+      "sol": true
+     }
+    }
+   ]
+  },
+  {
+   "message": 2,
+   "dossier": "message-2",
+   "rendus": [
+    "5.png",
+    "6.png",
+    "7.png",
+    "8.png"
+   ],
+   "etape": "etape-39",
+   "type": "speciales-stade-2",
+   "grille": {
+    "colonnes": 4,
+    "rangees": 2,
+    "images_par_planche": 8,
+    "fond": "#000000"
+   },
+   "images": [
+    {
+     "fichier": "5.png",
+     "id": "flammeche",
+     "stade": 2,
+     "nom": "Gueule du brasero",
+     "lecture": {
+      "ou": "soi",
+      "origine": [
+       0.5,
+       0.9
+      ],
+      "echelle": 0.6,
+      "sol": true
+     }
+    },
+    {
+     "fichier": "6.png",
+     "id": "prisme",
+     "stade": 2,
+     "nom": "Lance réfractée",
+     "lecture": {
+      "ou": "cibles",
+      "origine": [
+       0.5,
+       0.55
+      ],
+      "echelle": 0.55,
+      "sol": false,
+      "miroir": true
+     }
+    },
+    {
+     "fichier": "7.png",
+     "id": "paladin",
+     "stade": 2,
+     "nom": "Charge du serment",
+     "lecture": {
+      "ou": "cibles",
+      "origine": [
+       0.5,
+       0.55
+      ],
+      "echelle": 0.55,
+      "sol": false,
+      "miroir": true
+     },
+     "secondaire": "après la frappe, Rempart doré (étape 30) se rejoue sur Chevalor pour la Provocation et le Bouclier"
+    },
+    {
+     "fichier": "8.png",
+     "id": "loup",
+     "stade": 2,
+     "nom": "Traque",
+     "lecture": {
+      "ou": "cibles",
+      "origine": [
+       0.5,
+       0.55
+      ],
+      "echelle": 0.55,
+      "sol": false,
+      "miroir": true
+     }
+    }
+   ]
+  },
+  {
+   "message": 3,
+   "dossier": "message-3",
+   "rendus": [
+    "9.png",
+    "10.png",
+    "11.png",
+    "12.png"
+   ],
+   "etape": "etape-40",
+   "type": "speciales-stade-2",
+   "grille": {
+    "colonnes": 4,
+    "rangees": 2,
+    "images_par_planche": 8,
+    "fond": "#000000"
+   },
+   "images": [
+    {
+     "fichier": "9.png",
+     "id": "aigle",
+     "stade": 2,
+     "nom": "Vol d'escorte",
+     "lecture": {
+      "ou": "allies",
+      "origine": [
+       0.5,
+       0.9
+      ],
+      "echelle": 0.6,
+      "sol": true
+     }
+    },
+    {
+     "fichier": "10.png",
+     "id": "cobra",
+     "stade": 2,
+     "nom": "Capuchon d'alerte",
+     "lecture": {
+      "ou": "cibles",
+      "origine": [
+       0.5,
+       0.55
+      ],
+      "echelle": 0.55,
+      "sol": false,
+      "miroir": true
+     }
+    },
+    {
+     "fichier": "11.png",
+     "id": "braise",
+     "stade": 2,
+     "nom": "Ruban de flammes",
+     "lecture": {
+      "ou": "cibles",
+      "origine": [
+       0.5,
+       0.55
+      ],
+      "echelle": 0.55,
+      "sol": false,
+      "miroir": true
+     }
+    },
+    {
+     "fichier": "12.png",
+     "id": "rubis",
+     "stade": 2,
+     "nom": "Hérisse-rubis",
+     "lecture": {
+      "ou": "cibles",
+      "origine": [
+       0.5,
+       0.55
+      ],
+      "echelle": 0.55,
+      "sol": false,
+      "miroir": true
+     },
+     "secondaire": "la Riposte que Carmagol se donne passe par l’animation du statut (étape 37, image 4), teintée onde"
+    }
+   ]
+  },
+  {
+   "message": 4,
+   "dossier": "message-4",
+   "rendus": [
+    "13.png",
+    "14.png",
+    "15.png",
+    "16.png"
+   ],
+   "etape": "etape-41",
+   "type": "speciales-stade-2",
+   "grille": {
+    "colonnes": 4,
+    "rangees": 2,
+    "images_par_planche": 8,
+    "fond": "#000000"
+   },
+   "images": [
+    {
+     "fichier": "13.png",
+     "id": "lames",
+     "stade": 2,
+     "nom": "Tourbillon",
+     "lecture": {
+      "ou": "cibles",
+      "origine": [
+       0.5,
+       0.55
+      ],
+      "echelle": 0.55,
+      "sol": false,
+      "miroir": true
+     },
+     "secondaire": "chaque rebond rejoue l’impact de foudre des coups ordinaires sur l’ennemi touché"
+    },
+    {
+     "fichier": "14.png",
+     "id": "azur",
+     "stade": 2,
+     "nom": "Flamme gardienne",
+     "lecture": {
+      "ou": "allies",
+      "origine": [
+       0.5,
+       0.9
+      ],
+      "echelle": 0.6,
+      "sol": true
+     }
+    },
+    {
+     "fichier": "15.png",
+     "id": "mante",
+     "stade": 2,
+     "nom": "Double faux",
+     "lecture": {
+      "ou": "cibles",
+      "origine": [
+       0.5,
+       0.55
+      ],
+      "echelle": 0.55,
+      "sol": false,
+      "miroir": true
+     }
+    },
+    {
+     "fichier": "16.png",
+     "id": "rempart",
+     "stade": 2,
+     "nom": "Dos d'épines",
+     "lecture": {
+      "ou": "soi",
+      "origine": [
+       0.5,
+       0.9
+      ],
+      "echelle": 0.6,
+      "sol": true
+     }
+    }
+   ]
+  }
+ ]
+}

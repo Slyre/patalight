@@ -1,0 +1,55 @@
+{
+ "conversation": "C-yeux",
+ "titre": "les yeux des cinq Méchas aux stades 2 et 3",
+ "rendus": 4,
+ "messages": [
+  {
+   "message": 1,
+   "dossier": "message-1",
+   "rendus": [
+    "1.png",
+    "2.png",
+    "3.png",
+    "4.png"
+   ],
+   "etape": "etape-34-36",
+   "type": "yeux",
+   "images": [
+    "1.png : stade 2, yeux fermés",
+    "2.png : stade 2, yeux touchés",
+    "3.png : stade 3, yeux fermés",
+    "4.png : stade 3, yeux touchés"
+   ],
+   "grille": {
+    "colonnes": 3,
+    "rangees": 2,
+    "case": 768,
+    "agrandi": 6,
+    "fond": "#FF00FF"
+   },
+   "cases": [
+    {
+     "case": 1,
+     "id": "aigle"
+    },
+    {
+     "case": 2,
+     "id": "cobra"
+    },
+    {
+     "case": 3,
+     "id": "loup"
+    },
+    {
+     "case": 4,
+     "id": "paladin"
+    },
+    {
+     "case": 5,
+     "id": "prisme"
+    }
+   ],
+   "calque_des_yeux": 5
+  }
+ ]
+}

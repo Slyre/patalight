@@ -1,0 +1,22 @@
+{
+ "reçu_le": "2026-12-12",
+ "critere": "ordre de téléchargement (date du fichier, puis suffixe (1), (2)…), vérifié sur le contenu : calques de l'arrière vers l'avant (ailes et armes, bas du corps, torse, bras, tête) ; yeux : stade 2 puis 3, fermé (assombrit) puis touché (éclaircit) ; effets : ordre des prompts",
+ "fichiers": {
+  "1.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_er0w8wer0w8wer0w.jpeg",
+   "date_du_fichier": 1797087832
+  },
+  "2.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_er0w8wer0w8wer0aw.jpeg",
+   "date_du_fichier": 1797087838
+  },
+  "3.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Imabge_er0w8wer0w8wer0w.jpeg",
+   "date_du_fichier": 1797087844
+  },
+  "4.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_er0w8cwer0w8wer0w.jpeg",
+   "date_du_fichier": 1797087848
+  }
+ }
+}
