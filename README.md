@@ -4,6 +4,8 @@ Idle auto-battler de collection : on réunit de petites créatures porteuses de 
 
 Le plan du jeu fait référence : <https://claude.ai/artifact/LRS98TsnQCakmEjjUogkkq>.
 
+**Jouer en ligne** : <https://slyre.github.io/patalight/> — le jeu est construit et publié à chaque envoi sur `main` (`.github/workflows/pages.yml`).
+
 ![Le défi de la semaine sur la Route](docs/patalight-defi.png)
 
 ## Ce qu'il y a dans le jeu
