@@ -1,0 +1,34 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`les combats de référence > deux duels qui passent par le lot 3 et par Jet de braises sur une colonne arrière pleine 1`] = `
+[
+  "paladin+loup+braise+spectre+azur contre rempart+paladin+azur+maree+givre : joueur en 39 actions · action 39, bonus 5, bouclier 6, brulure 1, debut 1, degats 33, energie 77, fin 1, ko 5, passif 7, soin 20, statut 9, statut_fin 5, tour 39 · a0288947",
+  "rempart+loup+spectre+braise+maree contre paladin+cobra+azur+maree+rubis : adversaire en 30 actions · action 30, bonus 7, bouclier 2, brulure 4, debut 1, degats 24, energie 53, fin 1, ko 7, passif 1, soin 14, statut 4, statut_fin 2, tour 30 · 6850d87f",
+]
+`;
+
+exports[`les combats de référence > quatre duels à cinq contre cinq entre les onze créatures 1`] = `
+[
+  "rempart+flammeche+braise+givre+azur contre prisme+mante+cobra+rubis+maree : joueur en 27 actions · action 27, bonus 3, bouclier 1, brulure 1, debut 1, degats 25, energie 49, fin 1, ko 6, passif 3, soin 6, statut 8, statut_fin 2, tour 27 · 88e03c9e",
+  "mante+rubis+aigle+cobra+maree contre rempart+braise+prisme+givre+azur : joueur en 26 actions · action 26, bonus 4, bouclier 1, debut 1, degats 23, energie 48, fin 1, ko 7, passif 2, soin 5, statut 4, statut_fin 4, tour 26 · f021233c",
+  "rempart+prisme+aigle+givre+maree contre flammeche+rubis+braise+cobra+azur : joueur en 37 actions · action 37, bonus 4, bouclier 2, brulure 2, debut 1, degats 32, energie 67, fin 1, ko 8, passif 4, soin 9, statut 11, statut_fin 4, tour 37 · 3571fc42",
+  "mante+flammeche+aigle+rubis+azur contre rempart+cobra+prisme+braise+givre : adversaire en 27 actions · action 27, bouclier 2, brulure 3, debut 1, degats 26, energie 46, fin 1, ko 8, passif 7, soin 4, statut 9, statut_fin 1, tour 27 · 3a5a3533",
+]
+`;
+
+exports[`les combats de référence > une étape sur trois de la Route et les trois Gardiens, équipe de départ deux niveaux au-dessus 1`] = `
+[
+  "1-1 La lisière : joueur en 14 actions · action 14, bonus 1, bouclier 1, brulure 2, debut 1, degats 12, energie 24, fin 1, ko 3, passif 1, soin 4, statut 1, statut_fin 1, tour 14 · 372c1e86",
+  "1-4 Le cercle de pierres : joueur en 16 actions · action 16, bonus 1, bouclier 1, debut 1, degats 14, energie 27, fin 1, ko 3, soin 7, statut 1, tour 16 · 1d70650f",
+  "1-7 Les dolmens : joueur en 25 actions · action 25, bonus 1, bouclier 2, debut 1, degats 22, energie 41, fin 1, ko 6, soin 9, statut 1, statut_fin 1, tour 25 · 01dc003a",
+  "1-10 Le Gardien de la lande : adversaire en 17 actions · action 17, bouclier 1, debut 1, degats 16, energie 29, fin 1, ko 4, mecanique 1, passif 1, soin 5, statut 1, tour 17 · 2090283c",
+  "2-3 L'eau dormante : adversaire en 14 actions · action 14, bonus 2, bouclier 1, debut 1, degats 13, energie 24, fin 1, ko 3, passif 1, soin 7, statut 3, tour 14 · 173b3777",
+  "2-6 Les nénuphars : adversaire en 23 actions · action 23, bonus 3, bouclier 3, debut 1, degats 18, energie 41, fin 1, ko 4, soin 12, statut 5, statut_fin 2, tour 23 · f554068f",
+  "2-9 La brume basse : adversaire en 16 actions · action 16, bonus 1, bouclier 1, debut 1, degats 15, energie 28, fin 1, ko 3, soin 4, statut 3, statut_fin 1, tour 16 · b4e2159f",
+  "2-10 Le Gardien du marais : adversaire en 17 actions · action 16, bonus 1, bouclier 1, debut 1, degats 15, energie 33, fin 1, ko 3, mecanique 1, soin 9, statut 2, statut_fin 1, tour 17 · d530cdda",
+  "3-2 Les lamelles : adversaire en 30 actions · action 30, bonus 5, bouclier 3, debut 1, degats 24, energie 53, fin 1, ko 5, passif 2, soin 14, statut 2, statut_fin 2, tour 30 · aa3d036f",
+  "3-5 Les spores bleues : adversaire en 21 actions · action 20, bouclier 2, debut 1, degats 18, energie 35, fin 1, ko 3, passe 1, passif 2, soin 11, statut 2, statut_fin 1, tour 21 · 0c0e5903",
+  "3-8 Le tapis de mousse : adversaire en 22 actions · action 22, bonus 3, bouclier 1, debut 1, degats 19, energie 43, fin 1, ko 3, passif 2, soin 11, statut 2, tour 22 · 192e43d3",
+  "3-10 Le Gardien de la forêt : adversaire en 14 actions · action 14, bonus 1, bouclier 1, debut 1, degats 13, energie 24, fin 1, ko 3, passif 2, soin 1, statut 1, tour 14 · 9a6f0f04",
+]
+`;

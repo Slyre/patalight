@@ -1,0 +1,316 @@
+{
+  "nom": "Le marais des Pontons",
+  "element_dominant": "onde",
+  "decor": "marais",
+  "etapes": [
+    {
+      "nom": "Le premier ponton",
+      "flamme": 15,
+      "lueur": 12,
+      "adversaires": [
+        [
+          "givre",
+          "avant",
+          1
+        ],
+        [
+          "rempart",
+          "avant",
+          2
+        ],
+        [
+          "azur",
+          "arriere",
+          0
+        ],
+        [
+          "maree",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "Les roseaux",
+      "flamme": 16,
+      "lueur": 13,
+      "adversaires": [
+        [
+          "flammeche",
+          "avant",
+          1
+        ],
+        [
+          "givre",
+          "arriere",
+          0
+        ],
+        [
+          "maree",
+          "arriere",
+          1
+        ],
+        [
+          "azur",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "L'eau dormante",
+      "flamme": 17,
+      "lueur": 14,
+      "adversaires": [
+        [
+          "rempart",
+          "avant",
+          0
+        ],
+        [
+          "givre",
+          "avant",
+          2
+        ],
+        [
+          "azur",
+          "arriere",
+          0
+        ],
+        [
+          "cobra",
+          "arriere",
+          1
+        ],
+        [
+          "maree",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "Le gué des saules",
+      "flamme": 18,
+      "lueur": 15,
+      "adversaires": [
+        [
+          "rubis",
+          "avant",
+          1
+        ],
+        [
+          "givre",
+          "arriere",
+          0
+        ],
+        [
+          "maree",
+          "arriere",
+          1
+        ],
+        [
+          "azur",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "La cabane engloutie",
+      "flamme": 19,
+      "lueur": 16,
+      "adversaires": [
+        [
+          "flammeche",
+          "avant",
+          0
+        ],
+        [
+          "mante",
+          "avant",
+          2
+        ],
+        [
+          "givre",
+          "arriere",
+          0
+        ],
+        [
+          "azur",
+          "arriere",
+          1
+        ],
+        [
+          "maree",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "Les nénuphars",
+      "flamme": 20,
+      "lueur": 17,
+      "adversaires": [
+        [
+          "rempart",
+          "avant",
+          1
+        ],
+        [
+          "prisme",
+          "avant",
+          2
+        ],
+        [
+          "givre",
+          "arriere",
+          0
+        ],
+        [
+          "azur",
+          "arriere",
+          1
+        ],
+        [
+          "maree",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "La passerelle brisée",
+      "flamme": 21,
+      "lueur": 19,
+      "adversaires": [
+        [
+          "flammeche",
+          "avant",
+          0
+        ],
+        [
+          "rempart",
+          "avant",
+          2
+        ],
+        [
+          "givre",
+          "arriere",
+          0
+        ],
+        [
+          "aigle",
+          "arriere",
+          1
+        ],
+        [
+          "maree",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "Le bras mort",
+      "flamme": 22,
+      "lueur": 20,
+      "adversaires": [
+        [
+          "mante",
+          "avant",
+          0
+        ],
+        [
+          "rubis",
+          "avant",
+          2
+        ],
+        [
+          "givre",
+          "arriere",
+          0
+        ],
+        [
+          "azur",
+          "arriere",
+          1
+        ],
+        [
+          "maree",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "La brume basse",
+      "flamme": 23,
+      "lueur": 22,
+      "adversaires": [
+        [
+          "rempart",
+          "avant",
+          0
+        ],
+        [
+          "flammeche",
+          "avant",
+          2
+        ],
+        [
+          "givre",
+          "arriere",
+          0
+        ],
+        [
+          "azur",
+          "arriere",
+          1
+        ],
+        [
+          "maree",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "Le Gardien du marais",
+      "flamme": 23,
+      "lueur": 70,
+      "adversaires": [
+        [
+          "maree",
+          "avant",
+          1
+        ],
+        [
+          "rempart",
+          "avant",
+          0
+        ],
+        [
+          "flammeche",
+          "avant",
+          2
+        ],
+        [
+          "givre",
+          "arriere",
+          0
+        ],
+        [
+          "azur",
+          "arriere",
+          2
+        ]
+      ],
+      "gardien": {
+        "case": 0,
+        "mecanique": "maree_montante"
+      }
+    }
+  ]
+}

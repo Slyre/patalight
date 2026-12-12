@@ -1,0 +1,296 @@
+[
+  {
+    "id": "flammeche",
+    "nom": "Flammèche",
+    "famille": "follets",
+    "lignee": "flammeche",
+    "element": "braise",
+    "role": "rempart",
+    "portee": "contact",
+    "temperament": "vaillant",
+    "rarete": "commune",
+    "base": {
+      "nom": "Coup de fonte",
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 0.9
+        }
+      ],
+      "texte": "0,9 × ATQ"
+    },
+    "speciale": {
+      "nom": "Brasier",
+      "cout": 100,
+      "cible": "soi",
+      "effets": [
+        {
+          "type": "statut",
+          "statut": "provocation",
+          "tours": 2
+        },
+        {
+          "type": "bouclier",
+          "pct": 20
+        }
+      ],
+      "texte": "Provocation 2 tours, et Bouclier de 20 % de ses PV max"
+    },
+    "passif": {
+      "nom": "Four vivant",
+      "type": "riposte_contact",
+      "statut": "brulure",
+      "tours": 2,
+      "texte": "inflige Brûlure 2 tours aux ennemis qui le frappent au contact"
+    }
+  },
+  {
+    "id": "braise",
+    "nom": "Tisonnet",
+    "famille": "ombres",
+    "lignee": "braise",
+    "element": "braise",
+    "role": "assaillant",
+    "portee": "distance",
+    "temperament": "sournois",
+    "rarete": "commune",
+    "base": {
+      "nom": "Tison",
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 0.9
+        }
+      ],
+      "texte": "0,9 × ATQ"
+    },
+    "speciale": {
+      "nom": "Jet de braises",
+      "cout": 100,
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 1.6
+        },
+        {
+          "type": "statut",
+          "statut": "brulure",
+          "tours": 2
+        },
+        {
+          "type": "autour",
+          "zone": "voisins",
+          "effets": [
+            {
+              "type": "statut",
+              "statut": "brulure",
+              "tours": 2
+            }
+          ]
+        }
+      ],
+      "texte": "1,6 × ATQ et Brûlure 2 tours à la cible et à ses voisins"
+    },
+    "passif": {
+      "nom": "Souffle sur les braises",
+      "type": "bonus_contre_statut",
+      "statut": "brulure",
+      "pct": 20,
+      "texte": "+20 % de dégâts contre une cible qui brûle"
+    }
+  },
+  {
+    "id": "givre",
+    "nom": "Grésil",
+    "famille": "follets",
+    "lignee": "givre",
+    "element": "onde",
+    "role": "entraveur",
+    "portee": "distance",
+    "temperament": "malin",
+    "rarete": "commune",
+    "base": {
+      "nom": "Bise",
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 0.75
+        },
+        {
+          "type": "statut",
+          "statut": "ralentissement",
+          "tours": 1
+        }
+      ],
+      "texte": "0,75 × ATQ, et Ralentissement 1 tour"
+    },
+    "speciale": {
+      "nom": "Blizzard",
+      "cout": 100,
+      "cible": "colonne_arriere_ennemie",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 0.6
+        },
+        {
+          "type": "statut",
+          "statut": "ralentissement",
+          "tours": 2
+        }
+      ],
+      "texte": "0,6 × ATQ et Ralentissement 2 tours à tous les ennemis de la colonne arrière (à tous si elle est vide)"
+    },
+    "passif": {
+      "nom": "Verglas",
+      "type": "aura_degats_subis",
+      "statut": "ralentissement",
+      "pct": 8,
+      "texte": "les ennemis ralentis subissent +8 % de dégâts"
+    }
+  },
+  {
+    "id": "azur",
+    "nom": "Azurin",
+    "famille": "ombres",
+    "lignee": "azur",
+    "element": "onde",
+    "role": "guerisseur",
+    "portee": "distance",
+    "temperament": "bienveillant",
+    "rarete": "commune",
+    "base": {
+      "nom": "Flamme bleue",
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 1.1
+        }
+      ],
+      "texte": "1,1 × ATQ"
+    },
+    "speciale": {
+      "nom": "Flamme pansante",
+      "cout": 40,
+      "cible": "allie_plus_blesse",
+      "effets": [
+        {
+          "type": "soin",
+          "coef": 2.6
+        },
+        {
+          "type": "bouclier",
+          "pct": 30
+        }
+      ],
+      "texte": "soigne l'allié le plus blessé de 2,6 × ATQ et lui donne un Bouclier de 30 % de ses PV max"
+    },
+    "passif": {
+      "nom": "Veille bleue",
+      "type": "allie_devant_soin",
+      "pct": 7,
+      "texte": "l'allié devant lui récupère 7 % de ses PV max au début de son tour"
+    }
+  },
+  {
+    "id": "rempart",
+    "nom": "Écaillon",
+    "famille": "ombres",
+    "lignee": "rempart",
+    "element": "seve",
+    "role": "rempart",
+    "portee": "contact",
+    "temperament": "vaillant",
+    "rarete": "commune",
+    "base": {
+      "nom": "Coup de queue",
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 0.8
+        }
+      ],
+      "texte": "0,8 × ATQ"
+    },
+    "speciale": {
+      "nom": "Carapace",
+      "cout": 100,
+      "cible": "soi",
+      "effets": [
+        {
+          "type": "bonus",
+          "stat": "def",
+          "pct": 40,
+          "tours": 3
+        },
+        {
+          "type": "statut",
+          "statut": "provocation",
+          "tours": 2
+        }
+      ],
+      "texte": "+40 % de DEF pendant 3 tours, et Provocation 2 tours"
+    },
+    "passif": {
+      "nom": "Sève lente",
+      "type": "regen_tour",
+      "pct": 3,
+      "texte": "récupère 3 % de ses PV max au début de son tour"
+    }
+  },
+  {
+    "id": "aigle",
+    "nom": "Aiglot",
+    "famille": "mechas",
+    "lignee": "aigle",
+    "element": "foudre",
+    "role": "soutien",
+    "portee": "distance",
+    "temperament": "bienveillant",
+    "rarete": "rare",
+    "base": {
+      "nom": "Serre",
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 0.9
+        }
+      ],
+      "texte": "0,9 × ATQ"
+    },
+    "speciale": {
+      "nom": "Piqué éclaireur",
+      "cout": 50,
+      "cible": "allie_plus_forte_atq",
+      "effets": [
+        {
+          "type": "energie",
+          "montant": 30
+        },
+        {
+          "type": "bonus",
+          "stat": "atq",
+          "pct": 15,
+          "tours": 2
+        },
+        {
+          "type": "rejouer"
+        }
+      ],
+      "texte": "l'allié qui a la plus haute ATQ gagne 30 d'énergie et +15 % d'ATQ pendant 2 tours, et rejoue aussitôt"
+    },
+    "passif": {
+      "nom": "Vent arrière",
+      "type": "allie_devant_vit",
+      "points": 15,
+      "texte": "l'allié devant lui gagne +15 de VIT"
+    }
+  }
+]

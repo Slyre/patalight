@@ -1,0 +1,59 @@
+{
+  "flammeche": { "calques": 4, "pieces": [
+    { "calque": [2, 3, 4], "preset": "respiration" },
+    { "calque": [1], "preset": "balancement", "phase": 1.5 },
+    { "calque": [3], "preset": "cisaillement", "phase": 0.8 },
+    { "calque": [4], "preset": "pulsation" },
+    { "calque": [1, 2, 3, 4], "preset": "flottement", "phase": 0.4 } ] },
+  "rempart": { "calques": 5, "pieces": [
+    { "calque": [3, 5], "preset": "respiration" },
+    { "calque": [2], "preset": "balancement", "phase": 2 },
+    { "calque": [5], "preset": "balancement", "phase": 4, "amplitude": 1 } ] },
+  "braise": { "calques": 5, "pieces": [
+    { "calque": [3], "preset": "balancement", "phase": 0.5 },
+    { "calque": [3], "preset": "respiration" },
+    { "calque": [4], "preset": "cisaillement", "phase": 1.2 },
+    { "calque": [5], "preset": "pulsation", "phase": 2 } ] },
+  "givre": { "calques": 5, "pieces": [
+    { "calque": [1], "preset": "balancement", "phase": 0 },
+    { "calque": [4], "preset": "balancement", "phase": 3.1 },
+    { "calque": [3], "preset": "respiration", "phase": 0.6 },
+    { "calque": [5], "preset": "pulsation" },
+    { "calque": [1, 2, 3, 4, 5], "preset": "flottement" } ] },
+  "azur": { "calques": 4, "pieces": [
+    { "calque": [1], "preset": "orbite" },
+    { "calque": [3], "preset": "cisaillement", "phase": 1 },
+    { "calque": [4], "preset": "balancement", "phase": 2.5 },
+    { "calque": [1, 2, 3, 4], "preset": "flottement", "phase": 0.3 } ] },
+  "aigle": { "calques": 5, "pieces": [
+    { "calque": [3, 4, 5], "preset": "respiration" },
+    { "calque": [1], "preset": "balancement", "phase": 1.8 },
+    { "calque": [5], "preset": "balancement", "phase": 4.2 } ] },
+  "maree": { "calques": 5, "pieces": [
+    { "calque": [1], "preset": "balancement", "phase": 0 },
+    { "calque": [4], "preset": "balancement", "phase": 3.1 },
+    { "calque": [3], "preset": "pulsation", "phase": 1 },
+    { "calque": [5], "preset": "orbite", "phase": 0.7 },
+    { "calque": [1, 2, 3, 4, 5], "preset": "flottement" } ] },
+  "prisme": { "calques": 5, "pieces": [
+    { "calque": [2], "preset": "tremblement" },
+    { "calque": [1], "preset": "balancement", "phase": 0.5 },
+    { "calque": [4], "preset": "balancement", "phase": 3.6 },
+    { "calque": [3, 4, 5], "preset": "respiration", "phase": 1 },
+    { "calque": [1, 2, 3, 4, 5], "preset": "flottement" } ] },
+  "cobra": { "calques": 4, "pieces": [
+    { "calque": [3, 4], "preset": "respiration" },
+    { "calque": [4], "preset": "balancement", "phase": 1.4 },
+    { "calque": [1], "preset": "balancement", "phase": 3.5 } ] },
+  "mante": { "calques": 4, "pieces": [
+    { "calque": [1], "preset": "tremblement" },
+    { "calque": [3], "preset": "tremblement", "phase": 6 },
+    { "calque": [4], "preset": "cisaillement", "phase": 1 },
+    { "calque": [1, 2, 3, 4], "preset": "flottement" } ] },
+  "rubis": { "calques": 4, "pieces": [
+    { "calque": [2], "preset": "orbite", "phase": 0 },
+    { "calque": [4], "preset": "orbite", "phase": 3.1 },
+    { "calque": [1], "preset": "balancement", "phase": 1.5 },
+    { "calque": [3], "preset": "pulsation" },
+    { "calque": [1, 2, 3, 4], "preset": "flottement" } ] }
+}

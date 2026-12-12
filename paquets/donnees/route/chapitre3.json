@@ -1,0 +1,321 @@
+{
+  "nom": "La forêt des Grands Chapeaux",
+  "element_dominant": "seve",
+  "decor": "champignons",
+  "etapes": [
+    {
+      "nom": "L'orée moussue",
+      "flamme": 28,
+      "lueur": 25,
+      "adversaires": [
+        [
+          "rempart",
+          "avant",
+          1
+        ],
+        [
+          "cobra",
+          "arriere",
+          0
+        ],
+        [
+          "mante",
+          "avant",
+          2
+        ],
+        [
+          "azur",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "Les lamelles",
+      "flamme": 29,
+      "lueur": 27,
+      "adversaires": [
+        [
+          "rempart",
+          "avant",
+          0
+        ],
+        [
+          "mante",
+          "avant",
+          2
+        ],
+        [
+          "cobra",
+          "arriere",
+          1
+        ],
+        [
+          "maree",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "Le cercle des vesses",
+      "flamme": 30,
+      "lueur": 29,
+      "adversaires": [
+        [
+          "rempart",
+          "avant",
+          1
+        ],
+        [
+          "mante",
+          "avant",
+          2
+        ],
+        [
+          "cobra",
+          "arriere",
+          0
+        ],
+        [
+          "aigle",
+          "arriere",
+          1
+        ],
+        [
+          "azur",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "La souche creuse",
+      "flamme": 30,
+      "lueur": 32,
+      "adversaires": [
+        [
+          "rempart",
+          "avant",
+          0
+        ],
+        [
+          "prisme",
+          "avant",
+          2
+        ],
+        [
+          "cobra",
+          "arriere",
+          0
+        ],
+        [
+          "givre",
+          "arriere",
+          1
+        ],
+        [
+          "maree",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "Les spores bleues",
+      "flamme": 32,
+      "lueur": 34,
+      "adversaires": [
+        [
+          "mante",
+          "avant",
+          0
+        ],
+        [
+          "rempart",
+          "avant",
+          2
+        ],
+        [
+          "cobra",
+          "arriere",
+          0
+        ],
+        [
+          "braise",
+          "arriere",
+          1
+        ],
+        [
+          "azur",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "Le pied géant",
+      "flamme": 32,
+      "lueur": 37,
+      "adversaires": [
+        [
+          "rempart",
+          "avant",
+          1
+        ],
+        [
+          "rubis",
+          "avant",
+          2
+        ],
+        [
+          "cobra",
+          "arriere",
+          0
+        ],
+        [
+          "aigle",
+          "arriere",
+          1
+        ],
+        [
+          "maree",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "La clairière des lucioles",
+      "flamme": 31,
+      "lueur": 40,
+      "adversaires": [
+        [
+          "mante",
+          "avant",
+          0
+        ],
+        [
+          "rempart",
+          "avant",
+          2
+        ],
+        [
+          "cobra",
+          "arriere",
+          0
+        ],
+        [
+          "givre",
+          "arriere",
+          1
+        ],
+        [
+          "azur",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "Le tapis de mousse",
+      "flamme": 34,
+      "lueur": 43,
+      "adversaires": [
+        [
+          "rempart",
+          "avant",
+          0
+        ],
+        [
+          "mante",
+          "avant",
+          2
+        ],
+        [
+          "cobra",
+          "arriere",
+          0
+        ],
+        [
+          "braise",
+          "arriere",
+          1
+        ],
+        [
+          "maree",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "Le chapeau du roi",
+      "flamme": 35,
+      "lueur": 47,
+      "adversaires": [
+        [
+          "rempart",
+          "avant",
+          0
+        ],
+        [
+          "mante",
+          "avant",
+          1
+        ],
+        [
+          "prisme",
+          "avant",
+          2
+        ],
+        [
+          "cobra",
+          "arriere",
+          0
+        ],
+        [
+          "azur",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "Le Gardien de la forêt",
+      "flamme": 36,
+      "lueur": 151,
+      "adversaires": [
+        [
+          "mante",
+          "avant",
+          1
+        ],
+        [
+          "rempart",
+          "avant",
+          0
+        ],
+        [
+          "rubis",
+          "avant",
+          2
+        ],
+        [
+          "cobra",
+          "arriere",
+          0
+        ],
+        [
+          "maree",
+          "arriere",
+          2
+        ]
+      ],
+      "gardien": {
+        "case": 0,
+        "mecanique": "sporee"
+      }
+    }
+  ]
+}

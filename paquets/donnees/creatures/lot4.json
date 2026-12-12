@@ -1,0 +1,102 @@
+[
+  {
+    "id": "orage",
+    "nom": "Crépitin",
+    "famille": "follets",
+    "lignee": "orage",
+    "element": "foudre",
+    "role": "soutien",
+    "portee": "distance",
+    "temperament": "bienveillant",
+    "rarete": "legendaire",
+    "base": {
+      "nom": "Crépitement",
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 0.8
+        }
+      ],
+      "texte": "0,8 × ATQ"
+    },
+    "speciale": {
+      "nom": "Surcharge",
+      "cout": 100,
+      "cible": "autres_allies",
+      "effets": [
+        {
+          "type": "energie",
+          "montant": 50
+        }
+      ],
+      "suite": [
+        {
+          "cible": "tous_allies",
+          "effets": [
+            {
+              "type": "bonus",
+              "stat": "vit",
+              "pct": 15,
+              "tours": 2
+            }
+          ]
+        }
+      ],
+      "texte": "+50 d'énergie aux autres alliés, et +15 % de VIT à toute l'équipe pendant 2 tours"
+    },
+    "passif": {
+      "nom": "Haute tension",
+      "type": "energie_adjacents_debut",
+      "montant": 30,
+      "texte": "au début du combat, les alliés adjacents gagnent 30 d'énergie"
+    }
+  },
+  {
+    "id": "lames",
+    "nom": "Lamille",
+    "famille": "ombres",
+    "lignee": "lames",
+    "element": "foudre",
+    "role": "assaillant",
+    "portee": "contact",
+    "temperament": "vaillant",
+    "rarete": "legendaire",
+    "base": {
+      "nom": "Entaille",
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 0.9
+        }
+      ],
+      "texte": "0,9 × ATQ"
+    },
+    "speciale": {
+      "nom": "Double entaille",
+      "cout": 100,
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 1.4
+        },
+        {
+          "type": "rebond",
+          "nombre": 2,
+          "coef": 0.6
+        }
+      ],
+      "texte": "1,4 × ATQ sur la cible, puis rebondit sur 2 autres ennemis à 0,6 × ATQ"
+    },
+    "passif": {
+      "nom": "Danse des lames",
+      "type": "danse_des_lames",
+      "vit": 0,
+      "atqParKo": 15,
+      "max": 3,
+      "texte": "après chaque K.O. qu'il inflige, +15 % d'ATQ jusqu'à la fin du combat, 3 fois au plus"
+    }
+  }
+]

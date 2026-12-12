@@ -1,0 +1,1 @@
+Sépare ce décor en calques transparents distincts, de l'arrière vers l'avant : ciel et étoiles, lointains, plan moyen, sol, premier plan avec le réverbère. Complète les zones cachées de chaque calque. Garde exactement la même grille de pixels et la même palette.

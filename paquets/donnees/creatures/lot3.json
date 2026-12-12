@@ -1,0 +1,101 @@
+[
+  {
+    "id": "loup",
+    "nom": "Ferlou",
+    "famille": "mechas",
+    "lignee": "loup",
+    "element": "onde",
+    "role": "assaillant",
+    "portee": "contact",
+    "temperament": "feroce",
+    "rarete": "epique",
+    "base": {
+      "nom": "Morsure",
+      "cible": "temperament",
+      "effets": [{ "type": "degats", "coef": 1.1 }],
+      "texte": "1,1 × ATQ"
+    },
+    "speciale": {
+      "nom": "Curée",
+      "cout": 100,
+      "cible": "temperament",
+      "effets": [{ "type": "degats", "coef": 2.2, "critiqueSous": 0.5 }],
+      "texte": "2,2 × ATQ ; critique garanti si la cible est sous 50 % de ses PV"
+    },
+    "passif": {
+      "nom": "Meute",
+      "type": "energie_par_ko_ennemi",
+      "montant": 25,
+      "texte": "gagne 25 d'énergie chaque fois qu'un ennemi est mis K.O."
+    }
+  },
+  {
+    "id": "paladin",
+    "nom": "Écuyor",
+    "famille": "mechas",
+    "lignee": "paladin",
+    "element": "braise",
+    "role": "rempart",
+    "portee": "contact",
+    "temperament": "vaillant",
+    "rarete": "epique",
+    "base": {
+      "nom": "Coup de bouclier",
+      "cible": "temperament",
+      "effets": [{ "type": "degats", "coef": 0.9 }],
+      "texte": "0,9 × ATQ"
+    },
+    "speciale": {
+      "nom": "Rempart doré",
+      "cout": 100,
+      "cible": "soi",
+      "effets": [
+        { "type": "statut", "statut": "provocation", "tours": 2 },
+        { "type": "reduction", "pct": 25, "tours": 2 },
+        { "type": "soin_pct", "pct": 15 }
+      ],
+      "texte": "Provocation 2 tours, −25 % de dégâts subis pendant 2 tours, et se soigne de 15 % de ses PV max"
+    },
+    "passif": {
+      "nom": "Dernier rempart",
+      "type": "bouclier_sous_seuil",
+      "seuil": 50,
+      "pct": 25,
+      "texte": "une fois par combat, sous 50 % de ses PV, gagne un Bouclier de 25 % de ses PV max"
+    }
+  },
+  {
+    "id": "spectre",
+    "nom": "Brumet",
+    "famille": "follets",
+    "lignee": "spectre",
+    "element": "seve",
+    "role": "assaillant",
+    "portee": "distance",
+    "temperament": "sournois",
+    "rarete": "epique",
+    "base": {
+      "nom": "Lame errante",
+      "cible": "temperament",
+      "effets": [{ "type": "degats", "coef": 0.9 }],
+      "texte": "0,9 × ATQ"
+    },
+    "speciale": {
+      "nom": "Ballet des lames",
+      "cout": 80,
+      "cible": "temperament",
+      "effets": [
+        { "type": "degats", "coef": 1.8 },
+        { "type": "statut", "statut": "marque", "tours": 2 }
+      ],
+      "texte": "1,8 × ATQ, et Marque 2 tours"
+    },
+    "passif": {
+      "nom": "Hantise",
+      "type": "bonus_contre_statut",
+      "statut": "marque",
+      "pct": 20,
+      "texte": "+20 % de dégâts contre une cible Marquée"
+    }
+  }
+]

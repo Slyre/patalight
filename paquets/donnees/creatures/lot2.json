@@ -1,0 +1,253 @@
+[
+  {
+    "id": "maree",
+    "nom": "Gouttelin",
+    "famille": "follets",
+    "lignee": "maree",
+    "element": "onde",
+    "role": "guerisseur",
+    "portee": "distance",
+    "temperament": "bienveillant",
+    "rarete": "rare",
+    "base": {
+      "nom": "Goutte",
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 1.0
+        },
+        {
+          "type": "bonus",
+          "stat": "def",
+          "pct": -15,
+          "tours": 2
+        }
+      ],
+      "texte": "1,0 × ATQ, et −15 % de DEF pendant 2 tours"
+    },
+    "speciale": {
+      "nom": "Ressac apaisant",
+      "cout": 50,
+      "cible": "tous_allies",
+      "effets": [
+        {
+          "type": "soin",
+          "coef": 1.6
+        }
+      ],
+      "texte": "soigne tous les alliés de 1,6 × ATQ"
+    },
+    "passif": {
+      "nom": "Eau vive",
+      "type": "soins_donnent_energie",
+      "montant": 15,
+      "texte": "ses soins donnent aussi 15 d'énergie à la cible"
+    }
+  },
+  {
+    "id": "prisme",
+    "nom": "Prismot",
+    "famille": "mechas",
+    "lignee": "prisme",
+    "element": "foudre",
+    "role": "assaillant",
+    "portee": "contact",
+    "temperament": "feroce",
+    "rarete": "rare",
+    "base": {
+      "nom": "Taille prismatique",
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 1.0
+        }
+      ],
+      "texte": "1,0 × ATQ"
+    },
+    "speciale": {
+      "nom": "Volte",
+      "cout": 100,
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 1.0
+        },
+        {
+          "type": "degats",
+          "coef": 1.0
+        }
+      ],
+      "texte": "frappe 2 fois à 1,0 × ATQ"
+    },
+    "passif": {
+      "nom": "Réfraction",
+      "type": "critique",
+      "points": 10,
+      "energieParCritique": 10,
+      "texte": "+10 points de critique ; chacun de ses critiques lui donne 10 d'énergie"
+    }
+  },
+  {
+    "id": "cobra",
+    "nom": "Serpinet",
+    "famille": "mechas",
+    "lignee": "cobra",
+    "element": "seve",
+    "role": "entraveur",
+    "portee": "distance",
+    "temperament": "malin",
+    "rarete": "commune",
+    "base": {
+      "nom": "Crachat",
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 0.8
+        }
+      ],
+      "texte": "0,8 × ATQ"
+    },
+    "speciale": {
+      "nom": "Venin",
+      "cout": 100,
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 1.0
+        },
+        {
+          "type": "bonus",
+          "stat": "atq",
+          "pct": -20,
+          "tours": 2
+        },
+        {
+          "type": "autour",
+          "zone": "voisins",
+          "effets": [
+            {
+              "type": "bonus",
+              "stat": "atq",
+              "pct": -20,
+              "tours": 2
+            }
+          ]
+        }
+      ],
+      "texte": "1,0 × ATQ ; −20 % d'ATQ pendant 2 tours pour la cible et ses voisins"
+    },
+    "passif": {
+      "nom": "Détection thermique",
+      "type": "marque_debut",
+      "tours": 2,
+      "texte": "au début du combat, Marque pendant 2 tours l'ennemi qui a la plus haute ATQ"
+    }
+  },
+  {
+    "id": "mante",
+    "nom": "Bourdonnet",
+    "famille": "ombres",
+    "lignee": "mante",
+    "element": "seve",
+    "role": "entraveur",
+    "portee": "contact",
+    "temperament": "malin",
+    "rarete": "rare",
+    "base": {
+      "nom": "Fauche",
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 0.9
+        }
+      ],
+      "texte": "0,9 × ATQ"
+    },
+    "speciale": {
+      "nom": "Prise de la mante",
+      "cout": 100,
+      "cible": "ennemi_plus_forte_atq",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 1.2
+        },
+        {
+          "type": "statut",
+          "statut": "etourdissement",
+          "tours": 1
+        }
+      ],
+      "texte": "1,2 × ATQ et Étourdissement 1 tour sur l'ennemi qui a la plus haute ATQ, Garde et Provocation ignorées"
+    },
+    "passif": {
+      "nom": "Affût",
+      "type": "energie_initiale",
+      "montant": 40,
+      "texte": "commence le combat avec 40 d'énergie"
+    }
+  },
+  {
+    "id": "rubis",
+    "nom": "Rubiclat",
+    "famille": "ombres",
+    "lignee": "rubis",
+    "element": "braise",
+    "role": "entraveur",
+    "portee": "contact",
+    "temperament": "vaillant",
+    "rarete": "rare",
+    "base": {
+      "nom": "Éclat de rubis",
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 1.0
+        }
+      ],
+      "texte": "1,0 × ATQ"
+    },
+    "speciale": {
+      "nom": "Cristallisation",
+      "cout": 100,
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 1.4
+        },
+        {
+          "type": "statut",
+          "statut": "etourdissement",
+          "tours": 1
+        },
+        {
+          "type": "autour",
+          "zone": "derriere",
+          "effets": [
+            {
+              "type": "statut",
+              "statut": "ralentissement",
+              "tours": 2
+            }
+          ]
+        }
+      ],
+      "texte": "1,4 × ATQ et Étourdissement 1 tour ; l'ennemi derrière la cible est ralenti 2 tours"
+    },
+    "passif": {
+      "nom": "Épines de cristal",
+      "type": "riposte_contact",
+      "statut": "ralentissement",
+      "tours": 1,
+      "texte": "les ennemis qui le frappent au contact sont ralentis 1 tour"
+    }
+  }
+]

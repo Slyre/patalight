@@ -1,0 +1,942 @@
+{
+ "orage": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "preset": "flottement"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 1
+   },
+   {
+    "calque": [
+     4
+    ],
+    "preset": "balancement",
+    "phase": 4
+   }
+  ]
+ },
+ "lames": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "flammeche-s2": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "preset": "flottement"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 1
+   },
+   {
+    "calque": [
+     4
+    ],
+    "preset": "balancement",
+    "phase": 4
+   }
+  ]
+ },
+ "givre-s2": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "preset": "flottement"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 1
+   },
+   {
+    "calque": [
+     4
+    ],
+    "preset": "balancement",
+    "phase": 4
+   }
+  ]
+ },
+ "maree-s2": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "preset": "flottement"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 1
+   },
+   {
+    "calque": [
+     4
+    ],
+    "preset": "balancement",
+    "phase": 4
+   }
+  ]
+ },
+ "orage-s2": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "preset": "flottement"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 1
+   },
+   {
+    "calque": [
+     4
+    ],
+    "preset": "balancement",
+    "phase": 4
+   }
+  ]
+ },
+ "spectre-s2": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "preset": "flottement"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 1
+   },
+   {
+    "calque": [
+     4
+    ],
+    "preset": "balancement",
+    "phase": 4
+   }
+  ]
+ },
+ "aigle-s2": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "cobra-s2": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "loup-s2": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "paladin-s2": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "prisme-s2": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "azur-s2": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "braise-s2": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "lames-s2": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "mante-s2": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "rempart-s2": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "rubis-s2": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "flammeche-s3": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "preset": "flottement"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 1
+   },
+   {
+    "calque": [
+     4
+    ],
+    "preset": "balancement",
+    "phase": 4
+   }
+  ]
+ },
+ "givre-s3": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "preset": "flottement"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 1
+   },
+   {
+    "calque": [
+     4
+    ],
+    "preset": "balancement",
+    "phase": 4
+   }
+  ]
+ },
+ "maree-s3": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "preset": "flottement"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 1
+   },
+   {
+    "calque": [
+     4
+    ],
+    "preset": "balancement",
+    "phase": 4
+   }
+  ]
+ },
+ "orage-s3": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "preset": "flottement"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 1
+   },
+   {
+    "calque": [
+     4
+    ],
+    "preset": "balancement",
+    "phase": 4
+   }
+  ]
+ },
+ "spectre-s3": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "preset": "flottement"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 1
+   },
+   {
+    "calque": [
+     4
+    ],
+    "preset": "balancement",
+    "phase": 4
+   }
+  ]
+ },
+ "aigle-s3": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "cobra-s3": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "loup-s3": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "paladin-s3": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "prisme-s3": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "azur-s3": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "braise-s3": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "lames-s3": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "mante-s3": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "rempart-s3": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ },
+ "rubis-s3": {
+  "calques": 5,
+  "pieces": [
+   {
+    "calque": [
+     3,
+     4,
+     5
+    ],
+    "preset": "respiration"
+   },
+   {
+    "calque": [
+     1
+    ],
+    "preset": "balancement",
+    "phase": 2
+   },
+   {
+    "calque": [
+     5
+    ],
+    "preset": "balancement",
+    "phase": 4.2
+   }
+  ]
+ }
+}

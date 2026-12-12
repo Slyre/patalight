@@ -1,0 +1,273 @@
+{
+  "nom": "La lande des Veilleurs",
+  "element_dominant": "braise",
+  "decor": "lande",
+  "equipe_joueur": [
+    [
+      "rempart",
+      "avant",
+      1
+    ],
+    [
+      "braise",
+      "arriere",
+      0
+    ],
+    [
+      "azur",
+      "arriere",
+      2
+    ]
+  ],
+  "etapes": [
+    {
+      "nom": "La lisière",
+      "flamme": 1,
+      "lueur": 5,
+      "adversaires": [
+        [
+          "flammeche",
+          "avant",
+          1
+        ],
+        [
+          "braise",
+          "arriere",
+          0
+        ],
+        [
+          "aigle",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "Les bruyères",
+      "flamme": 2,
+      "lueur": 6,
+      "adversaires": [
+        [
+          "flammeche",
+          "avant",
+          1
+        ],
+        [
+          "braise",
+          "arriere",
+          0
+        ],
+        [
+          "cobra",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "Le sentier des ajoncs",
+      "flamme": 4,
+      "lueur": 6,
+      "adversaires": [
+        [
+          "rubis",
+          "avant",
+          0
+        ],
+        [
+          "flammeche",
+          "avant",
+          2
+        ],
+        [
+          "braise",
+          "arriere",
+          1
+        ]
+      ]
+    },
+    {
+      "nom": "Le cercle de pierres",
+      "flamme": 6,
+      "lueur": 7,
+      "adversaires": [
+        [
+          "rempart",
+          "avant",
+          1
+        ],
+        [
+          "rubis",
+          "avant",
+          2
+        ],
+        [
+          "braise",
+          "arriere",
+          0
+        ]
+      ]
+    },
+    {
+      "nom": "La tourbière sèche",
+      "flamme": 9,
+      "lueur": 7,
+      "adversaires": [
+        [
+          "flammeche",
+          "avant",
+          0
+        ],
+        [
+          "rubis",
+          "avant",
+          2
+        ],
+        [
+          "braise",
+          "arriere",
+          1
+        ]
+      ]
+    },
+    {
+      "nom": "Le vieux lampadaire",
+      "flamme": 11,
+      "lueur": 8,
+      "adversaires": [
+        [
+          "flammeche",
+          "avant",
+          1
+        ],
+        [
+          "prisme",
+          "avant",
+          2
+        ],
+        [
+          "braise",
+          "arriere",
+          0
+        ],
+        [
+          "maree",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "Les dolmens",
+      "flamme": 13,
+      "lueur": 9,
+      "adversaires": [
+        [
+          "rempart",
+          "avant",
+          0
+        ],
+        [
+          "rubis",
+          "avant",
+          2
+        ],
+        [
+          "braise",
+          "arriere",
+          0
+        ],
+        [
+          "azur",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "Le col venteux",
+      "flamme": 14,
+      "lueur": 9,
+      "adversaires": [
+        [
+          "flammeche",
+          "avant",
+          0
+        ],
+        [
+          "rubis",
+          "avant",
+          1
+        ],
+        [
+          "mante",
+          "avant",
+          2
+        ],
+        [
+          "braise",
+          "arriere",
+          0
+        ]
+      ]
+    },
+    {
+      "nom": "La dernière borne",
+      "flamme": 15,
+      "lueur": 10,
+      "adversaires": [
+        [
+          "flammeche",
+          "avant",
+          0
+        ],
+        [
+          "rubis",
+          "avant",
+          2
+        ],
+        [
+          "braise",
+          "arriere",
+          0
+        ],
+        [
+          "azur",
+          "arriere",
+          2
+        ]
+      ]
+    },
+    {
+      "nom": "Le Gardien de la lande",
+      "flamme": 12,
+      "lueur": 32,
+      "adversaires": [
+        [
+          "rubis",
+          "avant",
+          1
+        ],
+        [
+          "flammeche",
+          "avant",
+          0
+        ],
+        [
+          "rempart",
+          "avant",
+          2
+        ],
+        [
+          "braise",
+          "arriere",
+          0
+        ]
+      ],
+      "gardien": {
+        "case": 0,
+        "mecanique": "veille_des_pierres"
+      }
+    }
+  ]
+}

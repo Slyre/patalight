@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Patalight</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="./icones-app/icone-192.png" />
+    <link rel="apple-touch-icon" href="./icones-app/apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#1a1a31" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="description" content="Un idle auto-battler de petites créatures de lumière. Rien de payant, jamais." />
+    <style>
+      @font-face { font-family: 'Jersey 10'; font-weight: 400; src: url('./polices/jersey-10-latin-400-normal.woff2') format('woff2'); }
+      @font-face { font-family: 'Jersey 15'; font-weight: 400; src: url('./polices/jersey-15-latin-400-normal.woff2') format('woff2'); }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        overflow: hidden;
+        background: #0e0d1c;
+      }
+      #jeu canvas {
+        position: absolute;
+        image-rendering: pixelated;
+      }
+      #legende {
+        position: fixed;
+        left: 8px;
+        bottom: 6px;
+        margin: 0;
+        font: 12px/1.4 ui-monospace, Menlo, Consolas, monospace;
+        color: #586b95;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="jeu"></div>
+    <p id="legende"></p>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

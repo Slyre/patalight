@@ -1,0 +1,17 @@
+{
+  "nom": "Veille 48",
+  "contour": "#0e0d1c",
+  "rampes": [
+    { "id": "nuit", "nom": "Nuit", "couleurs": ["#0e0d1c", "#1a1a31", "#292d4e", "#3d4870", "#586b95", "#7f97bb"] },
+    { "id": "parchemin", "nom": "Parchemin", "couleurs": ["#ab9476", "#d6c5a7", "#f3ebd5"] },
+    { "id": "pierre", "nom": "Pierre", "couleurs": ["#484e55", "#7d848c", "#b8bfc5"] },
+    { "id": "terre", "nom": "Terre", "couleurs": ["#3d241e", "#66402e", "#916343", "#b98f67", "#dac09d"] },
+    { "id": "braise", "nom": "Braise", "couleurs": ["#5b161f", "#a51f1e", "#df500c", "#f8962d", "#fdd990"] },
+    { "id": "onde", "nom": "Onde", "couleurs": ["#162c55", "#085491", "#028cbc", "#46c7df", "#baf0f3"] },
+    { "id": "seve", "nom": "Sève", "couleurs": ["#013a2a", "#03663b", "#2b9c3f", "#85cf4c", "#d7f296"] },
+    { "id": "foudre", "nom": "Foudre", "couleurs": ["#5e4205", "#937706", "#c9b200", "#eae142", "#f7f7b0"] },
+    { "id": "lune", "nom": "Lune", "couleurs": ["#382551", "#5f4193", "#8b6ed0", "#b8abf5", "#e3e1ff"] },
+    { "id": "aube", "nom": "Aube", "couleurs": ["#652139", "#aa3458", "#e1627c", "#faa29f", "#ffdccd"] },
+    { "id": "blanc", "nom": "Blanc", "couleurs": ["#ffffff"] }
+  ]
+}

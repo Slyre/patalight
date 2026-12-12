@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+# sorties des outils : on garde l'image propre et ses mesures, pas les images de contrôle
+ressources/propre/*.trame.png
+ressources/propre/*.x8.png
+__pycache__/
+*.pyc

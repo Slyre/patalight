@@ -1,0 +1,1 @@
+Sépare ce sprite en calques transparents distincts, de l'arrière vers l'avant : pattes de roche, corps de roche, prismes du dos, bras de roche, prisme du cœur. Complète les zones cachées de chaque pièce pour qu'on puisse la bouger sans trou. Garde exactement la même grille de pixels et la même palette.

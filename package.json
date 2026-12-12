@@ -1,0 +1,27 @@
+{
+  "name": "patalight",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Patalight : idle gacha auto-battler de créatures porteuses de lumière",
+  "type": "module",
+  "workspaces": [
+    "paquets/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "npm run dev --workspace @patalight/jeu --",
+    "build": "npm run build --workspace @patalight/jeu --",
+    "preview": "npm run preview --workspace @patalight/jeu --",
+    "test": "vitest run",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "outil": "tsx paquets/outils/src/cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

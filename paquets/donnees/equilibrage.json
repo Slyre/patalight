@@ -1,0 +1,52 @@
+{
+  "stats": {
+    "croissance_par_niveau": 1.05,
+    "bonus_par_etoile": 0.06,
+    "rarete": {
+      "commune": 1.0,
+      "rare": 1.05,
+      "epique": 1.1,
+      "legendaire": 1.16
+    }
+  },
+  "economie": {
+    "lueur_par_minute_base": 10,
+    "lueur_croissance_par_etape": 1.08,
+    "flamme_cout_base": 30,
+    "flamme_croissance_du_cout": 1.18,
+    "cire_par_appel": 100
+  },
+  "roles": {
+    "rempart": {
+      "pv": 180,
+      "atq": 36,
+      "def": 60,
+      "vit": 92
+    },
+    "assaillant": {
+      "pv": 115,
+      "atq": 62,
+      "def": 30,
+      "vit": 104
+    },
+    "guerisseur": {
+      "pv": 113,
+      "atq": 52,
+      "def": 28,
+      "vit": 105
+    },
+    "entraveur": {
+      "pv": 115,
+      "atq": 50,
+      "def": 30,
+      "vit": 108
+    },
+    "soutien": {
+      "pv": 119,
+      "atq": 50,
+      "def": 35,
+      "vit": 106
+    }
+  },
+  "assaillant_a_distance_pv": 0.9
+}

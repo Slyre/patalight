@@ -1,0 +1,5 @@
+{
+  "loup": { "calques": 5, "pieces": [{ "calque": [3, 4, 5], "preset": "respiration" }, { "calque": [2], "preset": "balancement", "phase": 1.2 }, { "calque": [5], "preset": "balancement", "phase": 3.6 }] },
+  "paladin": { "calques": 5, "pieces": [{ "calque": [1, 3, 4, 5], "preset": "respiration" }, { "calque": [4], "preset": "balancement", "phase": 2 }, { "calque": [5], "preset": "balancement", "phase": 4.2 }] },
+  "spectre": { "calques": 4, "pieces": [{ "calque": [1, 2, 3, 4], "preset": "flottement" }, { "calque": [3], "preset": "cisaillement", "phase": 0.8 }, { "calque": [1], "preset": "balancement", "phase": 2.2 }, { "calque": [4], "preset": "pulsation" }, { "calque": [4], "preset": "balancement", "phase": 1 }] }
+}

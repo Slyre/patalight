@@ -1,0 +1,1096 @@
+[
+  {
+    "id": "givre-s2",
+    "lignee": "givre",
+    "stade": 2,
+    "nom": "Givrelame",
+    "speciale": {
+      "nom": "Éclats de verglas",
+      "texte": "1,3 × ATQ à la cible et à l'ennemi de la même rangée dans l'autre colonne, et Ralentissement 2 tours aux deux.",
+      "cout": 100,
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 1.3
+        },
+        {
+          "type": "statut",
+          "statut": "ralentissement",
+          "tours": 2
+        },
+        {
+          "type": "autour",
+          "zone": "en_face",
+          "effets": [
+            {
+              "type": "degats",
+              "coef": 1.3
+            },
+            {
+              "type": "statut",
+              "statut": "ralentissement",
+              "tours": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "givre-s3",
+    "lignee": "givre",
+    "stade": 3,
+    "nom": "Blizzarque",
+    "speciale": {
+      "nom": "Hiver souverain",
+      "texte": "0,5 × ATQ et Ralentissement 2 tours à tous les ennemis ; parmi ceux qui étaient déjà ralentis, celui qui a la plus haute ATQ subit aussi Étourdissement 1 tour.",
+      "cout": 100,
+      "cible": "ennemi_ralenti_plus_forte_atq",
+      "effets": [
+        {
+          "type": "statut",
+          "statut": "etourdissement",
+          "tours": 1
+        }
+      ],
+      "suite": [
+        {
+          "cible": "tous_ennemis",
+          "effets": [
+            {
+              "type": "degats",
+              "coef": 0.5
+            },
+            {
+              "type": "statut",
+              "statut": "ralentissement",
+              "tours": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "spectre-s2",
+    "lignee": "spectre",
+    "stade": 2,
+    "nom": "Linceul",
+    "speciale": {
+      "nom": "Linceul vert",
+      "texte": "1,4 × ATQ à la cible seule, et Marque 2 tours sur la cible et ses voisins.",
+      "cout": 100,
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 1.4
+        },
+        {
+          "type": "statut",
+          "statut": "marque",
+          "tours": 2
+        },
+        {
+          "type": "autour",
+          "zone": "voisins",
+          "effets": [
+            {
+              "type": "statut",
+              "statut": "marque",
+              "tours": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "spectre-s3",
+    "lignee": "spectre",
+    "stade": 3,
+    "nom": "Hantelame",
+    "speciale": {
+      "nom": "Ronde des quatre épées",
+      "texte": "Marque 2 tours sur la cible et ses voisins, puis quatre frappes de 0,6 × ATQ, chacune sur l'ennemi Marqué qui a le moins de PV (à défaut, l'ennemi qui a le moins de PV).",
+      "cout": 100,
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "statut",
+          "statut": "marque",
+          "tours": 2
+        },
+        {
+          "type": "autour",
+          "zone": "voisins",
+          "effets": [
+            {
+              "type": "statut",
+              "statut": "marque",
+              "tours": 2
+            }
+          ]
+        },
+        {
+          "type": "frappes",
+          "nombre": 4,
+          "coef": 0.6,
+          "vise": "marque_moins_de_pv"
+        }
+      ]
+    }
+  },
+  {
+    "id": "orage-s2",
+    "lignee": "orage",
+    "stade": 2,
+    "nom": "Bobineur",
+    "speciale": {
+      "nom": "Bobine relais",
+      "texte": "+50 d'énergie aux autres alliés et +15 % de VIT à toute l'équipe pendant 2 tours ; un arc frappe tous les ennemis de la colonne avant à 0,7 × ATQ.",
+      "cout": 100,
+      "cible": "autres_allies",
+      "effets": [
+        {
+          "type": "energie",
+          "montant": 50
+        }
+      ],
+      "suite": [
+        {
+          "cible": "tous_allies",
+          "effets": [
+            {
+              "type": "bonus",
+              "stat": "vit",
+              "pct": 15,
+              "tours": 2
+            }
+          ]
+        },
+        {
+          "cible": "colonne_avant_ennemie",
+          "effets": [
+            {
+              "type": "degats",
+              "coef": 0.7
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "orage-s3",
+    "lignee": "orage",
+    "stade": 3,
+    "nom": "Fulgurex",
+    "speciale": {
+      "nom": "Grand circuit",
+      "texte": "+30 d'énergie aux autres alliés et +20 % de VIT à toute l'équipe pendant 3 tours ; chaque ennemi perd 30 d'énergie.",
+      "cout": 100,
+      "cible": "autres_allies",
+      "effets": [
+        {
+          "type": "energie",
+          "montant": 30
+        }
+      ],
+      "suite": [
+        {
+          "cible": "tous_allies",
+          "effets": [
+            {
+              "type": "bonus",
+              "stat": "vit",
+              "pct": 20,
+              "tours": 3
+            }
+          ]
+        },
+        {
+          "cible": "tous_ennemis",
+          "effets": [
+            {
+              "type": "energie",
+              "montant": -30
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "maree-s2",
+    "lignee": "maree",
+    "stade": 2,
+    "nom": "Conquet",
+    "speciale": {
+      "nom": "Chant de la conque",
+      "texte": "soigne tous les alliés de 1,4 × ATQ et leur donne Régénération 3 tours.",
+      "cout": 40,
+      "cible": "tous_allies",
+      "effets": [
+        {
+          "type": "soin",
+          "coef": 1.4
+        },
+        {
+          "type": "statut",
+          "statut": "regeneration",
+          "tours": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "maree-s3",
+    "lignee": "maree",
+    "stade": 3,
+    "nom": "Grand-Ressac",
+    "speciale": {
+      "nom": "Grande marée",
+      "texte": "soigne tous les alliés de 2,0 × ATQ et donne aux alliés de la colonne avant un Bouclier de 10 % de leurs PV max ; Ralentissement 1 tour aux ennemis de la colonne avant.",
+      "cout": 50,
+      "cible": "tous_allies",
+      "effets": [
+        {
+          "type": "soin",
+          "coef": 2.0
+        }
+      ],
+      "suite": [
+        {
+          "cible": "colonne_avant_alliee",
+          "effets": [
+            {
+              "type": "bouclier",
+              "pct": 10
+            }
+          ]
+        },
+        {
+          "cible": "colonne_avant_ennemie",
+          "effets": [
+            {
+              "type": "statut",
+              "statut": "ralentissement",
+              "tours": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "flammeche-s2",
+    "lignee": "flammeche",
+    "stade": 2,
+    "nom": "Braséro",
+    "speciale": {
+      "nom": "Gueule du brasero",
+      "texte": "Provocation 2 tours et Bouclier de 20 % de ses PV max ; Brûlure 2 tours aux ennemis de la colonne avant.",
+      "cout": 100,
+      "cible": "soi",
+      "effets": [
+        {
+          "type": "statut",
+          "statut": "provocation",
+          "tours": 2
+        },
+        {
+          "type": "bouclier",
+          "pct": 20
+        }
+      ],
+      "suite": [
+        {
+          "cible": "colonne_avant_ennemie",
+          "effets": [
+            {
+              "type": "statut",
+              "statut": "brulure",
+              "tours": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "flammeche-s3",
+    "lignee": "flammeche",
+    "stade": 3,
+    "nom": "Fournaise",
+    "speciale": {
+      "nom": "Forge vivante",
+      "texte": "Provocation 2 tours, Bouclier de 20 % de ses PV max et Riposte 3 tours : tout ennemi qui le frappe, même à distance, subit Brûlure 2 tours.",
+      "cout": 100,
+      "cible": "soi",
+      "effets": [
+        {
+          "type": "statut",
+          "statut": "provocation",
+          "tours": 2
+        },
+        {
+          "type": "bouclier",
+          "pct": 20
+        },
+        {
+          "type": "riposte",
+          "statut": "brulure",
+          "tours": 2,
+          "duree": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "prisme-s2",
+    "lignee": "prisme",
+    "stade": 2,
+    "nom": "Prismalance",
+    "speciale": {
+      "nom": "Lance réfractée",
+      "texte": "1,6 × ATQ à la cible ; la lance la traverse et frappe l'ennemi derrière elle à 1,0 × ATQ.",
+      "cout": 100,
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 1.6
+        },
+        {
+          "type": "autour",
+          "zone": "derriere",
+          "effets": [
+            {
+              "type": "degats",
+              "coef": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "prisme-s3",
+    "lignee": "prisme",
+    "stade": 3,
+    "nom": "Prismarque",
+    "speciale": {
+      "nom": "Sept éclats",
+      "texte": "sept frappes de 0,45 × ATQ sur la cible.",
+      "cout": 100,
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "frappes",
+          "nombre": 7,
+          "coef": 0.45
+        }
+      ]
+    }
+  },
+  {
+    "id": "paladin-s2",
+    "lignee": "paladin",
+    "stade": 2,
+    "nom": "Chevalor",
+    "speciale": {
+      "nom": "Charge du serment",
+      "texte": "1,2 × ATQ ; puis Provocation 2 tours, −25 % de dégâts subis pendant 2 tours et Bouclier de 15 % de ses PV max.",
+      "cout": 100,
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 1.2
+        }
+      ],
+      "suite": [
+        {
+          "cible": "soi",
+          "effets": [
+            {
+              "type": "statut",
+              "statut": "provocation",
+              "tours": 2
+            },
+            {
+              "type": "reduction",
+              "pct": 25,
+              "tours": 2
+            },
+            {
+              "type": "bouclier",
+              "pct": 15
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "paladin-s3",
+    "lignee": "paladin",
+    "stade": 3,
+    "nom": "Paladore",
+    "speciale": {
+      "nom": "Égide d'or",
+      "texte": "Provocation 2 tours et −20 % de dégâts subis pendant 2 tours ; toute l'équipe reçoit un Bouclier de 15 % de leurs PV max.",
+      "cout": 100,
+      "cible": "soi",
+      "effets": [
+        {
+          "type": "statut",
+          "statut": "provocation",
+          "tours": 2
+        },
+        {
+          "type": "reduction",
+          "pct": 20,
+          "tours": 2
+        }
+      ],
+      "suite": [
+        {
+          "cible": "tous_allies",
+          "effets": [
+            {
+              "type": "bouclier",
+              "pct": 15
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "loup-s2",
+    "lignee": "loup",
+    "stade": 2,
+    "nom": "Galoupe",
+    "speciale": {
+      "nom": "Traque",
+      "texte": "2,0 × ATQ sur l'ennemi qui a le moins de PV, Garde ignorée.",
+      "cout": 100,
+      "cible": "ennemi_moins_de_pv",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 2.0
+        }
+      ]
+    }
+  },
+  {
+    "id": "loup-s3",
+    "lignee": "loup",
+    "stade": 3,
+    "nom": "Lycastre",
+    "speciale": {
+      "nom": "Hallali",
+      "texte": "2,0 × ATQ sur l'ennemi qui a le moins de PV, Garde ignorée ; tant qu'il met K.O., il bondit sur le suivant à 1,2 × ATQ, 3 bonds au plus.",
+      "cout": 100,
+      "cible": "ennemi_moins_de_pv",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 2.0
+        },
+        {
+          "type": "enchainer",
+          "coef": 1.2,
+          "max": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "aigle-s2",
+    "lignee": "aigle",
+    "stade": 2,
+    "nom": "Aigrelame",
+    "speciale": {
+      "nom": "Vol d'escorte",
+      "texte": "les deux alliés qui ont la plus haute ATQ gagnent 30 d'énergie ; celui qui a la plus haute ATQ rejoue aussitôt.",
+      "cout": 50,
+      "cible": "deux_allies_plus_forte_atq",
+      "effets": [
+        {
+          "type": "energie",
+          "montant": 30
+        }
+      ],
+      "suite": [
+        {
+          "cible": "allie_plus_forte_atq",
+          "effets": [
+            {
+              "type": "rejouer"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "aigle-s3",
+    "lignee": "aigle",
+    "stade": 3,
+    "nom": "Aquilor",
+    "speciale": {
+      "nom": "Ciel ouvert",
+      "texte": "+15 d'énergie aux autres alliés ; l'allié qui a la plus haute ATQ rejoue aussitôt avec +25 % d'ATQ pendant 2 tours, et l'ennemi qui a la plus haute ATQ subit 1,0 × ATQ.",
+      "cout": 80,
+      "cible": "autres_allies",
+      "effets": [
+        {
+          "type": "energie",
+          "montant": 15
+        }
+      ],
+      "suite": [
+        {
+          "cible": "allie_plus_forte_atq",
+          "effets": [
+            {
+              "type": "rejouer"
+            },
+            {
+              "type": "bonus",
+              "stat": "atq",
+              "pct": 25,
+              "tours": 2
+            }
+          ]
+        },
+        {
+          "cible": "ennemi_plus_forte_atq",
+          "effets": [
+            {
+              "type": "degats",
+              "coef": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "cobra-s2",
+    "lignee": "cobra",
+    "stade": 2,
+    "nom": "Cobrelame",
+    "speciale": {
+      "nom": "Capuchon d'alerte",
+      "texte": "−20 % d'ATQ et −20 % de DEF pendant 2 tours à tous les ennemis de la colonne avant.",
+      "cout": 100,
+      "cible": "colonne_avant_ennemie",
+      "effets": [
+        {
+          "type": "bonus",
+          "stat": "atq",
+          "pct": -20,
+          "tours": 2
+        },
+        {
+          "type": "bonus",
+          "stat": "def",
+          "pct": -20,
+          "tours": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "cobra-s3",
+    "lignee": "cobra",
+    "stade": 3,
+    "nom": "Nagacier",
+    "speciale": {
+      "nom": "Crochets d'acier",
+      "texte": "la cible perd tout ce qui l'aide : ses bonus à durée limitée, ses statuts favorables (Régénération, Provocation, Riposte, Renvoi, Sursis), son Bouclier et 30 d'énergie, puis subit 1,6 × ATQ, −20 % d'ATQ pendant 2 tours et Ralentissement 1 tour.",
+      "cout": 100,
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "retirer_bonus"
+        },
+        {
+          "type": "energie",
+          "montant": -30
+        },
+        {
+          "type": "degats",
+          "coef": 1.6
+        },
+        {
+          "type": "bonus",
+          "stat": "atq",
+          "pct": -20,
+          "tours": 2
+        },
+        {
+          "type": "statut",
+          "statut": "ralentissement",
+          "tours": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "braise-s2",
+    "lignee": "braise",
+    "stade": 2,
+    "nom": "Serpenfeu",
+    "speciale": {
+      "nom": "Ruban de flammes",
+      "texte": "1,4 × ATQ et Brûlure 2 tours à chacun : la cible et ses voisins.",
+      "cout": 100,
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 1.4
+        },
+        {
+          "type": "statut",
+          "statut": "brulure",
+          "tours": 2
+        },
+        {
+          "type": "autour",
+          "zone": "voisins",
+          "effets": [
+            {
+              "type": "degats",
+              "coef": 1.4
+            },
+            {
+              "type": "statut",
+              "statut": "brulure",
+              "tours": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "braise-s3",
+    "lignee": "braise",
+    "stade": 3,
+    "nom": "Dracobraise",
+    "speciale": {
+      "nom": "Crinière ardente",
+      "texte": "2,4 × ATQ ; Brûlure 2 tours à la cible et à ses voisins, ou à tous les ennemis si la cible brûlait déjà.",
+      "cout": 100,
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 2.4
+        },
+        {
+          "type": "si_statut",
+          "statut": "brulure",
+          "alors": [
+            {
+              "type": "sur",
+              "cible": "tous_ennemis",
+              "effets": [
+                {
+                  "type": "statut",
+                  "statut": "brulure",
+                  "tours": 2
+                }
+              ]
+            }
+          ],
+          "sinon": [
+            {
+              "type": "statut",
+              "statut": "brulure",
+              "tours": 2
+            },
+            {
+              "type": "autour",
+              "zone": "voisins",
+              "effets": [
+                {
+                  "type": "statut",
+                  "statut": "brulure",
+                  "tours": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "rubis-s2",
+    "lignee": "rubis",
+    "stade": 2,
+    "nom": "Carmagol",
+    "speciale": {
+      "nom": "Hérisse-rubis",
+      "texte": "1,0 × ATQ et Étourdissement 1 tour à la cible ; Riposte 2 tours : tout ennemi qui le frappe, même à distance, subit Ralentissement 2 tours.",
+      "cout": 100,
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 1.0
+        },
+        {
+          "type": "statut",
+          "statut": "etourdissement",
+          "tours": 1
+        }
+      ],
+      "suite": [
+        {
+          "cible": "soi",
+          "effets": [
+            {
+              "type": "riposte",
+              "statut": "ralentissement",
+              "tours": 2,
+              "duree": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "rubis-s3",
+    "lignee": "rubis",
+    "stade": 3,
+    "nom": "Draconcarmin",
+    "speciale": {
+      "nom": "Cœur de rubis",
+      "texte": "1,4 × ATQ et Étourdissement 1 tour à chacun : la cible et l'ennemi derrière elle ; Ralentissement 2 tours, sans dégâts, à leurs voisins.",
+      "cout": 100,
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 1.4
+        },
+        {
+          "type": "statut",
+          "statut": "etourdissement",
+          "tours": 1
+        },
+        {
+          "type": "autour",
+          "zone": "voisins",
+          "effets": [
+            {
+              "type": "statut",
+              "statut": "ralentissement",
+              "tours": 2
+            }
+          ]
+        },
+        {
+          "type": "autour",
+          "zone": "derriere",
+          "effets": [
+            {
+              "type": "degats",
+              "coef": 1.4
+            },
+            {
+              "type": "statut",
+              "statut": "etourdissement",
+              "tours": 1
+            },
+            {
+              "type": "autour",
+              "zone": "voisins",
+              "effets": [
+                {
+                  "type": "statut",
+                  "statut": "ralentissement",
+                  "tours": 2
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "lames-s2",
+    "lignee": "lames",
+    "stade": 2,
+    "nom": "Quadrelame",
+    "speciale": {
+      "nom": "Tourbillon",
+      "texte": "0,9 × ATQ en croix, à la cible, à ses voisins et à l'ennemi derrière elle.",
+      "cout": 100,
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 0.9
+        },
+        {
+          "type": "autour",
+          "zone": "voisins",
+          "effets": [
+            {
+              "type": "degats",
+              "coef": 0.9
+            }
+          ]
+        },
+        {
+          "type": "autour",
+          "zone": "derriere",
+          "effets": [
+            {
+              "type": "degats",
+              "coef": 0.9
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "lames-s3",
+    "lignee": "lames",
+    "stade": 3,
+    "nom": "Lamesombre",
+    "speciale": {
+      "nom": "Lames en cascade",
+      "texte": "1,6 × ATQ sur la cible, puis rebondit sur tous les autres ennemis à 0,7 × ATQ, plus 0,1 × ATQ par cumul de Danse des lames (cumuls comptés au début de la capacité).",
+      "cout": 100,
+      "cible": "temperament",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 1.6
+        },
+        {
+          "type": "rebond",
+          "nombre": 4,
+          "coef": 0.7,
+          "parCumul": 0.1
+        }
+      ]
+    }
+  },
+  {
+    "id": "azur-s2",
+    "lignee": "azur",
+    "stade": 2,
+    "nom": "Gardazur",
+    "speciale": {
+      "nom": "Flamme gardienne",
+      "texte": "soigne les deux alliés les plus blessés de 2,0 × ATQ et leur retire Brûlure et Ralentissement.",
+      "cout": 40,
+      "cible": "deux_allies_plus_blesses",
+      "effets": [
+        {
+          "type": "soin",
+          "coef": 2.0
+        },
+        {
+          "type": "retirer_statuts",
+          "statuts": [
+            "brulure",
+            "ralentissement"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "azur-s3",
+    "lignee": "azur",
+    "stade": 3,
+    "nom": "Azurion",
+    "speciale": {
+      "nom": "Veille éternelle",
+      "texte": "soigne l'allié le plus blessé de 3,0 × ATQ et lui donne Sursis 3 tours : s'il devait tomber K.O., il reste à 1 PV et récupère 30 % de ses PV max, une fois.",
+      "cout": 50,
+      "cible": "allie_plus_blesse",
+      "effets": [
+        {
+          "type": "soin",
+          "coef": 3.0
+        },
+        {
+          "type": "sursis",
+          "pct": 30,
+          "duree": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "mante-s2",
+    "lignee": "mante",
+    "stade": 2,
+    "nom": "Fauchemante",
+    "speciale": {
+      "nom": "Double faux",
+      "texte": "1,1 × ATQ à chacun des deux ennemis qui ont la plus haute ATQ, Garde et Provocation ignorées ; Étourdissement 1 tour à celui qui a la plus haute ATQ, Ralentissement 2 tours à l'autre.",
+      "cout": 100,
+      "cible": "ennemi_plus_forte_atq",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 1.1
+        },
+        {
+          "type": "statut",
+          "statut": "etourdissement",
+          "tours": 1
+        },
+        {
+          "type": "sur",
+          "cible": "autre_ennemi_plus_forte_atq",
+          "effets": [
+            {
+              "type": "degats",
+              "coef": 1.1
+            },
+            {
+              "type": "statut",
+              "statut": "ralentissement",
+              "tours": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "mante-s3",
+    "lignee": "mante",
+    "stade": 3,
+    "nom": "Mantarque",
+    "speciale": {
+      "nom": "Embuscade",
+      "texte": "Garde et Provocation ignorées pour ses deux frappes. Elle frappe l'ennemi qui a la plus haute ATQ : 1,6 × ATQ, Étourdissement 1 tour et Marque 2 tours ; puis l'ennemi de la colonne arrière qui a la plus haute ATQ, cible principale exclue (à défaut, l'autre ennemi qui a la plus haute ATQ), subit 0,8 × ATQ et Ralentissement 2 tours.",
+      "cout": 100,
+      "cible": "ennemi_plus_forte_atq",
+      "effets": [
+        {
+          "type": "degats",
+          "coef": 1.6
+        },
+        {
+          "type": "statut",
+          "statut": "etourdissement",
+          "tours": 1
+        },
+        {
+          "type": "statut",
+          "statut": "marque",
+          "tours": 2
+        },
+        {
+          "type": "sur",
+          "cible": "arriere_plus_forte_atq_sauf_cible",
+          "effets": [
+            {
+              "type": "degats",
+              "coef": 0.8
+            },
+            {
+              "type": "statut",
+              "statut": "ralentissement",
+              "tours": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "rempart-s2",
+    "lignee": "rempart",
+    "stade": 2,
+    "nom": "Dorsépine",
+    "speciale": {
+      "nom": "Dos d'épines",
+      "texte": "+30 % de DEF pendant 3 tours, Provocation 2 tours, et Renvoi 3 tours : il renvoie 20 % des dégâts de contact subis.",
+      "cout": 100,
+      "cible": "soi",
+      "effets": [
+        {
+          "type": "bonus",
+          "stat": "def",
+          "pct": 30,
+          "tours": 3
+        },
+        {
+          "type": "statut",
+          "statut": "provocation",
+          "tours": 2
+        },
+        {
+          "type": "renvoi",
+          "pct": 20,
+          "duree": 3
+        }
+      ]
+    }
+  },
+  {
+    "id": "rempart-s3",
+    "lignee": "rempart",
+    "stade": 3,
+    "nom": "Bastiosaure",
+    "speciale": {
+      "nom": "Bastion vivant",
+      "texte": "Provocation 2 tours ; lui et l'allié derrière lui gagnent +40 % de DEF pendant 3 tours et Régénération 3 tours ; lui seul prend aussi Renvoi 3 tours (20 %).",
+      "cout": 100,
+      "cible": "soi",
+      "effets": [
+        {
+          "type": "statut",
+          "statut": "provocation",
+          "tours": 2
+        },
+        {
+          "type": "renvoi",
+          "pct": 20,
+          "duree": 3
+        }
+      ],
+      "suite": [
+        {
+          "cible": "soi_et_allie_derriere",
+          "effets": [
+            {
+              "type": "bonus",
+              "stat": "def",
+              "pct": 40,
+              "tours": 3
+            },
+            {
+              "type": "statut",
+              "statut": "regeneration",
+              "tours": 3
+            }
+          ]
+        }
+      ]
+    }
+  }
+]
