@@ -1,0 +1,46 @@
+{
+ "reçu_le": "2026-12-12",
+ "critere": "ordre de téléchargement (date du fichier, puis suffixe (1), (2)…), vérifié sur le contenu",
+ "fichiers": {
+  "1.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_s92ch8s92ch8s92c.jpeg",
+   "date_du_fichier": 1797096302
+  },
+  "2.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_s92ch8s92ch8s92c (1).jpeg",
+   "date_du_fichier": 1797096304
+  },
+  "3.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_s92ch8s92ch8s92c (2).jpeg",
+   "date_du_fichier": 1797096308
+  },
+  "4.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_s92ch8s92ch8s92c (3).jpeg",
+   "date_du_fichier": 1797096310
+  },
+  "5.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_s92ch8s92ch8s92c (4).jpeg",
+   "date_du_fichier": 1797096312
+  },
+  "6.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_s92ch8s92ch8s92c (5).jpeg",
+   "date_du_fichier": 1797096314
+  },
+  "7.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_s92ch8s92ch8s92c (6).jpeg",
+   "date_du_fichier": 1797096316
+  },
+  "8.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_5mfnjr5mfnjr5mfn.jpeg",
+   "date_du_fichier": 1797096784
+  },
+  "9.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_5mfnjr5mfnjr5mfn (1).jpeg",
+   "date_du_fichier": 1797096786
+  },
+  "10.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_5mfnjr5mfnjr5mfn (2).jpeg",
+   "date_du_fichier": 1797096788
+  }
+ }
+}

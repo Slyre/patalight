@@ -1,0 +1,28 @@
+NEW REQUEST IN THE SAME CONVERSATION. Work only from the files attached to THIS message: forget the creatures and sheets of the previous messages, never mix their pieces in.
+
+Generate 4 separate 16:9 images. Each image is an animation sprite sheet for ONE ultimate attack ("Apogée") of a pixel art game: 12 frames laid out in a 4×3 grid (4 columns, 3 rows), read left to right, top row first.
+
+ATTACHED FILES:
+- 1-bible.png: the art bible. Match its palette, pixel density and hard pixel edges.
+- 2-signatures.png: special effects already made for this game (one frame of each). The Apogées are the same family of LIGHT and energy with no dark outline, but much BIGGER: each one fills most of its cell, because it covers a good part of the battle screen.
+- 3-combat.png: a screenshot of the battle, to show the scale and the night mood.
+- 4-creatures.png: the 4 final forms that unleash these Apogées, in the order of the sheets below.
+
+RULES FOR EVERY SHEET:
+- Pure black background (#000000) everywhere: the effects will be added on screen as light.
+- The effect stays at the same anchor point and the same scale from frame to frame, so the frames line up when played. Leave a margin: nothing touches the cell edges.
+- No grid lines, no borders, no frame numbers, no text, no creatures: only light and energy.
+- Pixel art: hard pixel edges, no blur, no smooth gradients, no anti-aliasing. Glow is drawn with pixel dithering and bright pixel clusters.
+- No eyes, no faces, no skulls, no demons, no angels, no feathered wings, no holy or heavenly beams, no symbols, no runes, no letters, no dice, no coins, no cards, no wheels, no chests, no slot reels, no rust.
+
+- 12 frames of ONE continuous animation: frames 1-3 anticipation (light gathers), 4-6 build-up, 7-8 peak (the biggest and brightest), 9-12 dissipation to almost nothing in frame 12.
+- Each effect is centered in its cell and may use up to 90 % of the cell width.
+- Keep the light irregular and organic: no regular star shapes, no evenly spaced spokes, no perfect radial symmetry (an earlier sheet came out as a regular nine-pointed star: that reads as a symbol, avoid it).
+
+THE 4 SHEETS:
+1. "Forge vivante": a towering column of white-hot fire erupts from the ground, molten droplets and sparks spray outward, a wide ring of flames spreads on the ground, then everything cools to glowing embers.
+2. "Sept éclats": seven crystal shards of violet, white and rainbow light strike the center one after another from uneven angles and at irregular intervals (never arranged as a star), each with its own flash, then a final big prismatic burst and drifting facets.
+3. "Égide d'or": a huge dome of golden hexagonal light plates assembles over the whole width of the cell, its plates lock and glow bright at the peak, then it settles into a faint golden shimmer; protective, never aggressive, never holy.
+4. "Hallali": a giant ice-blue claw slash lunges across the cell from right to left, followed by three chained leaps of blue afterimages, each ending in a frosty impact burst, then a cold mist.
+
+If you have to stop before the last image, I will answer "continue": then go on with the next image, without redoing the previous ones.

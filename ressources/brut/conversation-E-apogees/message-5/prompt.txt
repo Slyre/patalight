@@ -1,0 +1,10 @@
+Redo ONE sheet: "Grand circuit" (the 3rd sheet of my first message). Same format as before: one 16:9 image, 12 frames in a 4×3 grid, read left to right, top row first, pure black background (#000000), pixel art with hard pixel edges, no text, no grid lines, no creatures.
+
+ATTACHED FILE:
+- 1-a-refaire.jpeg: the version you made. Its lightning forms a regular nine-pointed star: it reads as a symbol. Do NOT reuse that shape.
+
+WHAT I WANT INSTEAD:
+- An IRREGULAR web of violet and gold lightning, like a storm caught in a net: forked bolts of different lengths that branch, zigzag and join each other at random points, never symmetrical, never a star, never a circle of evenly spaced spokes.
+- Frames 1-3: a few small sparks crackle at scattered points. Frames 4-6: crooked bolts jump from point to point and start to link up. Frames 7-8: the whole web is lit, dense and blinding, filling most of the cell. Frames 9-12: the bolts break apart into drifting sparks, almost nothing left in frame 12.
+- The web stays at the same place and the same scale from frame to frame; nothing touches the cell edges.
+- No symbols, no runes, no letters, no stars, no pentagrams, no eyes, no faces, no wheels, no holy or heavenly beams.

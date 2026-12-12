@@ -1,0 +1,11 @@
+Conversation E-apogees : les 16 Apogées du stade 3.
+
+Une seule conversation Gemini, neuve. Colle les messages l'un après l'autre, dans l'ordre, chacun avec les images de son dossier :
+  message-1/  (etape-42) : colle prompt.txt avec toutes les images du dossier ; Gemini rend 4 images (1.png à 4.png)
+  message-2/  (etape-43) : colle prompt.txt avec toutes les images du dossier ; Gemini rend 4 images (5.png à 8.png)
+  message-3/  (etape-44) : colle prompt.txt avec toutes les images du dossier ; Gemini rend 4 images (9.png à 12.png)
+  message-4/  (etape-45) : colle prompt.txt avec toutes les images du dossier ; Gemini rend 4 images (13.png à 16.png)
+
+Attends que Gemini ait rendu toutes les images d'un message avant de coller le suivant. S'il s'arrête au milieu, écris « continue ».
+
+Les rendus : enregistre-les sous 1.png, 2.png, 3.png… en continuant la numérotation d'un message à l'autre (16 images en tout), dans recu/ (ou envoie-les moi dans cet ordre). manifeste.json dit à quoi correspond chaque numéro : je m'en sers pour tout intégrer sans revenir vers toi.

@@ -1,0 +1,23 @@
+Generate 6 separate 16:9 images. Each image is an animation sprite sheet for ONE special attack effect of a pixel art game: 8 frames laid out in a 4×2 grid (4 columns, 2 rows), read left to right, top row then bottom row.
+
+ATTACHED FILES:
+- 1-bible.png: the art bible. Match its palette, pixel density and hard pixel edges.
+- 2-effets-actuels.png: the current hit effects of the game. Same family: effects made of LIGHT and energy, with no dark outline. The new effects must be much bigger, richer and more spectacular, but in this exact spirit.
+- 3-combat.png: a screenshot of the battle, to show the scale and the night mood.
+- 4-creatures.png: the six creatures that use these attacks (left to right: Flammèche, Tisonnet, Grésil, Azurin, Écaillon, Aiglot).
+
+RULES FOR EVERY SHEET:
+- Pure black background (#000000) everywhere: the effects will be added on screen as light.
+- 8 frames of ONE continuous animation: anticipation, build-up, peak (frames 4-5, the biggest and brightest), then dissipation to almost nothing in frame 8.
+- The effect stays centered in each cell, at the same anchor point and the same scale from frame to frame, so the frames line up when played. Leave a margin around it: nothing touches the cell edges.
+- No grid lines, no borders, no frame numbers, no text, no creatures: only the effect.
+- Pixel art: hard pixel edges, no blur, no smooth gradients, no anti-aliasing. Glow is drawn with pixel dithering and bright pixel clusters.
+- No eyes, no faces, no skulls, no demons, no symbols, no runes.
+
+THE SIX EFFECTS:
+1. "Brasier" (fire): a column of flames bursting up from the ground in a ring, wrapping an invisible creature, with sparks spiraling up, then settling into a burning protective aura.
+2. "Jet de braises" (fire): a wave of glowing embers and fireballs exploding outward from the center in a fan, with a bright orange-white core at the peak.
+3. "Blizzard" (ice/water): a swirling snowstorm of sharp ice shards and snowflakes falling diagonally, crystals shattering into frost at the peak, pale cyan and white light.
+4. "Flamme pansante" (healing, blue flame): soft blue and white healing flames rising in spirals from the ground, with small rising light motes and a gentle glowing ring, calm and warm, never aggressive.
+5. "Carapace" (nature): a protective dome of glowing green leaves and vine-like light lines closing around an invisible creature, ending in a faint shimmering green shield.
+6. "Piqué éclaireur" (lightning): a bright yellow-white lightning streak diving down diagonally from the top-left, a crackling impact flash with electric arcs at the peak, then fading sparks.

@@ -1,0 +1,75 @@
+{
+ "reçu_le": "2026-12-12",
+ "critere": "ordre de téléchargement (date du fichier, puis suffixe (1), (2)…), vérifié sur le contenu : calques de l'arrière vers l'avant (ailes et armes, bas du corps, torse, bras, tête) ; yeux : stade 2 puis 3, fermé (assombrit) puis touché (éclaircit) ; effets : ordre des prompts",
+ "fichiers": {
+  "1.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_kmb5f4kmb5f4kmb5.jpeg",
+   "date_du_fichier": 1797088592
+  },
+  "2.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_kmb5f4kmb5f4kmb5 (1).jpeg",
+   "date_du_fichier": 1797088594
+  },
+  "3.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_kmb5f4kmb5f4kmb5 (2).jpeg",
+   "date_du_fichier": 1797088596
+  },
+  "4.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_kmb5f4kmb5f4kmb5 (3).jpeg",
+   "date_du_fichier": 1797088598
+  },
+  "5.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_k12csqk12csqk12c.jpeg",
+   "date_du_fichier": 1797095728
+  },
+  "6.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_k12csqk12csqk12c (1).jpeg",
+   "date_du_fichier": 1797095730
+  },
+  "7.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_k12csqk12csqk12c (2).jpeg",
+   "date_du_fichier": 1797095732
+  },
+  "8.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_k12csqk12csqk12c (3).jpeg",
+   "date_du_fichier": 1797095734
+  },
+  "9.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_1bpfnb1bpfnb1bpf.jpeg",
+   "date_du_fichier": 1797095570
+  },
+  "10.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_1bpfnb1bpfnb1bpf (1).jpeg",
+   "date_du_fichier": 1797095576
+  },
+  "11.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_1bpfnb1bpfnb1bpf (2).jpeg",
+   "date_du_fichier": 1797095578
+  },
+  "12.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_1bpfnb1bpfnb1bpf (3).jpeg",
+   "date_du_fichier": 1797095580
+  },
+  "13.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_953pnu953pnu953p.jpeg",
+   "date_du_fichier": 1797095908
+  },
+  "14.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_953pnu953pnu953p (1).jpeg",
+   "date_du_fichier": 1797095910
+  },
+  "15.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_953pnu953pnu953p (2).jpeg",
+   "date_du_fichier": 1797095912
+  },
+  "16.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_953pnu953pnu953p (3).jpeg",
+   "date_du_fichier": 1797095914
+  },
+  "17.jpeg": {
+   "nom_d_origine": "Gemini_Generated_Image_v1lzm6v1lzm6v1lz.jpeg",
+   "date_du_fichier": 1797096112
+  }
+ },
+ "note_du_12_decembre": "les rendus du message 3 ont été téléchargés avant ceux du message 2 : remis dans l'ordre du manifeste d'après leur contenu (5-8 : Forge vivante, Sept éclats, Égide d'or, Hallali ; 9-12 : Ciel ouvert, Crochets d'acier, Crinière ardente, Cœur de rubis)"
+}

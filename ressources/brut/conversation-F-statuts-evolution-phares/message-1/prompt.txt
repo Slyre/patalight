@@ -1,0 +1,32 @@
+Generate 7 separate images for a pixel art battle game, in this order.
+
+ATTACHED FILES:
+- 1-bible.png: the art bible. Match its palette, pixel density and hard pixel edges.
+- 2-signatures.png: special effects already made for this game (one frame of each): the same family of LIGHT and energy with no dark outline.
+- 3-combat.png: a screenshot of the battle, to show the scale and the night mood.
+- 4-creatures.png: two new creatures, left to right: a small hooded spark of white metal with violet arcs, a small smoky shadow with two pink claw-blades.
+- 5-icones.png: the existing status icons of the game, enlarged 8 times (burn, slow, stun, mark, taunt, regeneration, shield).
+
+RULES FOR EVERY SHEET:
+- Pure black background (#000000) everywhere: the effects will be added on screen as light.
+- The effect stays at the same anchor point and the same scale from frame to frame, so the frames line up when played. Leave a margin: nothing touches the cell edges.
+- No grid lines, no borders, no frame numbers, no text, no creatures: only light and energy.
+- Pixel art: hard pixel edges, no blur, no smooth gradients, no anti-aliasing. Glow is drawn with pixel dithering and bright pixel clusters.
+- No eyes, no faces, no skulls, no demons, no angels, no feathered wings, no holy or heavenly beams, no symbols, no runes, no letters, no dice, no coins, no cards, no wheels, no chests, no slot reels, no rust.
+
+
+IMAGES 1 TO 6 are 16:9 animation sprite sheets: 8 frames in a 4×2 grid (4 columns, 2 rows), read left to right, top row then bottom row; one continuous animation that appears, peaks around frames 4-5, then fades to almost nothing in frame 8. Each effect is centered on an invisible creature of about half the cell height and leaves it readable.
+1. "Surcharge" (lightning, a support spirit, cast on itself): violet and gold electric sparks gather toward an invisible creature at the center, crackle into a bright knot, then burst outward as a flat ring of yellow energy with small sparks flying to both sides.
+2. "Double entaille" (lightning and shadow, a blade warrior, on the target): two fast crossing pink blade slashes cut the target, a bright pink X flashes at the peak, then two small pink sparks fly off from the target, as if bouncing toward other enemies, with no fixed direction.
+3. "Renvoi" (status: thorns that send back part of the damage): a ring of short green thorns of light forms around the creature, at the peak it flashes as if struck and shoots small green sparks back outward, then the ring stays faint.
+4. "Riposte" (status: punishes whoever strikes the creature): a ring of small sharp shards of pale silver-white light circles the creature, at the peak they all flash and shoot outward like a counter-strike in uneven directions and lengths (never a regular star), then calm to a few circling glints. Pale white only: the game tints it (fire or ice).
+5. "Sursis" (status: saved once from a knockout): a thin ribbon of pale gold light wraps around the body in a spiral, tightens and glows bright at the peak, then stays as a faint golden thread. Never a halo, never wings.
+6. "Réduction" (status: takes less damage): plates of pale steel-blue light slide in and overlap in front of the creature like armor scales, glint at the peak, then fade to a faint outline.
+
+IMAGE 7 is NOT animated: one sheet of 4 small status icons, side by side, on pure black, each the same size and in the same style as the icons of 5-icones.png (small, chunky, readable at 20 pixels, dark outline allowed here):
+- "Renvoi": a small ring of green thorns pointing outward.
+- "Riposte": a small pale silver-white shard curving back on itself like a returning spark.
+- "Sursis": a small loop of pale gold ribbon.
+- "Réduction": two overlapping small steel-blue plates.
+
+If you have to stop before the last image, I will answer "continue": then go on with the next image, without redoing the previous ones.

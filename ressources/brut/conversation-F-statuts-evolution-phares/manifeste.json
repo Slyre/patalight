@@ -1,0 +1,150 @@
+{
+ "conversation": "F-statuts-evolution-phares",
+ "titre": "les spéciales de Crépitin et Lamille, les nouveaux statuts, l’évolution, les quatre Phares et l’icône",
+ "rendus": 10,
+ "messages": [
+  {
+   "message": 1,
+   "dossier": "message-1",
+   "rendus": [
+    "1.png",
+    "2.png",
+    "3.png",
+    "4.png",
+    "5.png",
+    "6.png",
+    "7.png"
+   ],
+   "etape": "etape-37",
+   "type": "speciales-lot-4-et-statuts",
+   "grille": {
+    "colonnes": 4,
+    "rangees": 2,
+    "images_par_planche": 8,
+    "fond": "#000000"
+   },
+   "images": [
+    {
+     "fichier": "1.png",
+     "id": "orage",
+     "stade": 1,
+     "nom": "Surcharge",
+     "lecture": {
+      "ou": "soi",
+      "origine": [
+       0.5,
+       0.9
+      ],
+      "echelle": 0.6,
+      "sol": true
+     }
+    },
+    {
+     "fichier": "2.png",
+     "id": "lames",
+     "stade": 1,
+     "nom": "Double entaille",
+     "lecture": {
+      "ou": "cibles",
+      "origine": [
+       0.5,
+       0.55
+      ],
+      "echelle": 0.55,
+      "sol": false,
+      "miroir": true
+     },
+     "secondaire": "chaque rebond rejoue l’impact de foudre des coups ordinaires sur l’ennemi touché"
+    },
+    {
+     "fichier": "3.png",
+     "statut": "renvoi"
+    },
+    {
+     "fichier": "4.png",
+     "statut": "riposte",
+     "teinte": "braise pour Forge vivante, onde pour Hérisse-rubis"
+    },
+    {
+     "fichier": "5.png",
+     "statut": "sursis"
+    },
+    {
+     "fichier": "6.png",
+     "statut": "reduction"
+    },
+    {
+     "fichier": "7.png",
+     "icones": [
+      "statut-renvoi",
+      "statut-riposte",
+      "statut-sursis",
+      "statut-reduction"
+     ],
+     "fond": "#000000",
+     "fixe": true
+    }
+   ]
+  },
+  {
+   "message": 2,
+   "dossier": "message-2",
+   "rendus": [
+    "8.png",
+    "9.png",
+    "10.png"
+   ],
+   "etape": "etape-46-48",
+   "type": "evolution-phares-icone",
+   "images": [
+    {
+     "fichier": "8.png",
+     "quoi": "evolution",
+     "grille": {
+      "colonnes": 4,
+      "rangees": 3,
+      "images_par_planche": 12,
+      "fond": "#000000"
+     },
+     "lecture": {
+      "ou": "soi",
+      "origine": [
+       0.5,
+       0.9
+      ],
+      "sol": true
+     }
+    },
+    {
+     "fichier": "9.png",
+     "quoi": "phares",
+     "grille": {
+      "colonnes": 4,
+      "rangees": 2,
+      "fond": "#FF00FF"
+     },
+     "colonnes": [
+      "braise",
+      "onde",
+      "seve",
+      "foudre"
+     ],
+     "rangees": [
+      "eteint",
+      "allume"
+     ],
+     "nettoyage": "franges roses du halo, comme fanal.png"
+    },
+    {
+     "fichier": "10.png",
+     "quoi": "icone",
+     "tailles": [
+      192,
+      512
+     ],
+     "zone_sure": 0.8
+    }
+   ]
+  }
+ ]
+}

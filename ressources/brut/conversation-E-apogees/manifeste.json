@@ -1,0 +1,364 @@
+{
+ "conversation": "E-apogees",
+ "titre": "les 16 Apogées du stade 3",
+ "rendus": 17,
+ "messages": [
+  {
+   "message": 1,
+   "dossier": "message-1",
+   "rendus": [
+    "1.png",
+    "2.png",
+    "3.png",
+    "4.png"
+   ],
+   "etape": "etape-42",
+   "type": "apogees",
+   "grille": {
+    "colonnes": 4,
+    "rangees": 3,
+    "images_par_planche": 12,
+    "fond": "#000000"
+   },
+   "images": [
+    {
+     "fichier": "1.png",
+     "id": "givre",
+     "stade": 3,
+     "nom": "Hiver souverain",
+     "lecture": {
+      "ou": "camp-ennemi",
+      "origine": [
+       0.5,
+       0.6
+      ],
+      "echelle": 1.0,
+      "sol": false
+     }
+    },
+    {
+     "fichier": "2.png",
+     "id": "spectre",
+     "stade": 3,
+     "nom": "Ronde des quatre épées",
+     "lecture": {
+      "ou": "camp-ennemi",
+      "origine": [
+       0.5,
+       0.6
+      ],
+      "echelle": 1.0,
+      "sol": false
+     }
+    },
+    {
+     "fichier": "3.png",
+     "id": "orage",
+     "stade": 3,
+     "nom": "Grand circuit",
+     "lecture": {
+      "ou": "camp-allie",
+      "origine": [
+       0.5,
+       0.6
+      ],
+      "echelle": 1.0,
+      "sol": false
+     },
+     "secondaire": "la perte d’énergie de chaque ennemi rejoue l’effet « énergie » des statuts, en baisse"
+    },
+    {
+     "fichier": "4.png",
+     "id": "maree",
+     "stade": 3,
+     "nom": "Grande marée",
+     "lecture": {
+      "ou": "camp-allie",
+      "origine": [
+       0.5,
+       0.6
+      ],
+      "echelle": 1.0,
+      "sol": false
+     }
+    }
+   ]
+  },
+  {
+   "message": 2,
+   "dossier": "message-2",
+   "rendus": [
+    "5.png",
+    "6.png",
+    "7.png",
+    "8.png"
+   ],
+   "etape": "etape-43",
+   "type": "apogees",
+   "grille": {
+    "colonnes": 4,
+    "rangees": 3,
+    "images_par_planche": 12,
+    "fond": "#000000"
+   },
+   "images": [
+    {
+     "fichier": "5.png",
+     "id": "flammeche",
+     "stade": 3,
+     "nom": "Forge vivante",
+     "lecture": {
+      "ou": "camp-allie",
+      "origine": [
+       0.5,
+       0.6
+      ],
+      "echelle": 1.0,
+      "sol": false
+     }
+    },
+    {
+     "fichier": "6.png",
+     "id": "prisme",
+     "stade": 3,
+     "nom": "Sept éclats",
+     "lecture": {
+      "ou": "camp-ennemi",
+      "origine": [
+       0.5,
+       0.6
+      ],
+      "echelle": 1.0,
+      "sol": false
+     }
+    },
+    {
+     "fichier": "7.png",
+     "id": "paladin",
+     "stade": 3,
+     "nom": "Égide d'or",
+     "lecture": {
+      "ou": "camp-allie",
+      "origine": [
+       0.5,
+       0.6
+      ],
+      "echelle": 1.0,
+      "sol": false
+     }
+    },
+    {
+     "fichier": "8.png",
+     "id": "loup",
+     "stade": 3,
+     "nom": "Hallali",
+     "lecture": {
+      "ou": "camp-ennemi",
+      "origine": [
+       0.5,
+       0.6
+      ],
+      "echelle": 1.0,
+      "sol": false
+     }
+    }
+   ]
+  },
+  {
+   "message": 3,
+   "dossier": "message-3",
+   "rendus": [
+    "9.png",
+    "10.png",
+    "11.png",
+    "12.png"
+   ],
+   "etape": "etape-44",
+   "type": "apogees",
+   "grille": {
+    "colonnes": 4,
+    "rangees": 3,
+    "images_par_planche": 12,
+    "fond": "#000000"
+   },
+   "images": [
+    {
+     "fichier": "9.png",
+     "id": "aigle",
+     "stade": 3,
+     "nom": "Ciel ouvert",
+     "lecture": {
+      "ou": "camp-allie",
+      "origine": [
+       0.5,
+       0.6
+      ],
+      "echelle": 1.0,
+      "sol": false
+     },
+     "secondaire": "la frappe sur l’ennemi qui a la plus haute ATQ rejoue l’impact de foudre des coups ordinaires"
+    },
+    {
+     "fichier": "10.png",
+     "id": "cobra",
+     "stade": 3,
+     "nom": "Crochets d'acier",
+     "lecture": {
+      "ou": "camp-ennemi",
+      "origine": [
+       0.5,
+       0.6
+      ],
+      "echelle": 1.0,
+      "sol": false
+     }
+    },
+    {
+     "fichier": "11.png",
+     "id": "braise",
+     "stade": 3,
+     "nom": "Crinière ardente",
+     "lecture": {
+      "ou": "camp-ennemi",
+      "origine": [
+       0.5,
+       0.6
+      ],
+      "echelle": 1.0,
+      "sol": false
+     }
+    },
+    {
+     "fichier": "12.png",
+     "id": "rubis",
+     "stade": 3,
+     "nom": "Cœur de rubis",
+     "lecture": {
+      "ou": "camp-ennemi",
+      "origine": [
+       0.5,
+       0.6
+      ],
+      "echelle": 1.0,
+      "sol": false
+     }
+    }
+   ]
+  },
+  {
+   "message": 4,
+   "dossier": "message-4",
+   "rendus": [
+    "13.png",
+    "14.png",
+    "15.png",
+    "16.png"
+   ],
+   "etape": "etape-45",
+   "type": "apogees",
+   "grille": {
+    "colonnes": 4,
+    "rangees": 3,
+    "images_par_planche": 12,
+    "fond": "#000000"
+   },
+   "images": [
+    {
+     "fichier": "13.png",
+     "id": "lames",
+     "stade": 3,
+     "nom": "Lames en cascade",
+     "lecture": {
+      "ou": "camp-ennemi",
+      "origine": [
+       0.5,
+       0.6
+      ],
+      "echelle": 1.0,
+      "sol": false
+     }
+    },
+    {
+     "fichier": "14.png",
+     "id": "azur",
+     "stade": 3,
+     "nom": "Veille éternelle",
+     "lecture": {
+      "ou": "camp-allie",
+      "origine": [
+       0.5,
+       0.6
+      ],
+      "echelle": 1.0,
+      "sol": false
+     }
+    },
+    {
+     "fichier": "15.png",
+     "id": "mante",
+     "stade": 3,
+     "nom": "Embuscade",
+     "lecture": {
+      "ou": "camp-ennemi",
+      "origine": [
+       0.5,
+       0.6
+      ],
+      "echelle": 1.0,
+      "sol": false
+     }
+    },
+    {
+     "fichier": "16.png",
+     "id": "rempart",
+     "stade": 3,
+     "nom": "Bastion vivant",
+     "lecture": {
+      "ou": "camp-allie",
+      "origine": [
+       0.5,
+       0.6
+      ],
+      "echelle": 1.0,
+      "sol": false
+     }
+    }
+   ]
+  },
+  {
+   "message": 5,
+   "dossier": "message-5",
+   "rendus": [
+    "17.png"
+   ],
+   "etape": "etape-42",
+   "type": "apogees",
+   "refait": "3.png",
+   "grille": {
+    "colonnes": 4,
+    "rangees": 3,
+    "images_par_planche": 12,
+    "fond": "#000000"
+   },
+   "images": [
+    {
+     "fichier": "17.png",
+     "id": "orage",
+     "stade": 3,
+     "nom": "Grand circuit",
+     "lecture": {
+      "ou": "camp-allie",
+      "origine": [
+       0.5,
+       0.6
+      ],
+      "echelle": 1.0,
+      "sol": false
+     },
+     "secondaire": "la perte d’énergie de chaque ennemi rejoue l’effet « énergie » des statuts, en baisse",
+     "remplace": "3.png"
+    }
+   ]
+  }
+ ]
+}

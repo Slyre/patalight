@@ -1,0 +1,36 @@
+Generate 2 separate 16:9 images: two finished screens of the same pixel art idle game, at a native resolution of 640×360 game pixels.
+
+ATTACHED FILES:
+- 1-bible.png: the art bible. Match its palette, outline weight, shading and pixel density exactly.
+- 2-decor.png: the battle background. Use it unchanged as the background of both screens.
+- 3-combat-actuel.png: the current battle screen. Keep the background, the six creatures, their positions on the dirt path and their shadows exactly as they are. Only the interface is to be redrawn: everything else stays.
+- 4-route-actuelle.png: the current "Route" screen (stage select between battles). Same rule: keep background and creatures, redraw only the interface.
+- 5-icones.png: the existing icon set. Reuse these icons where an icon is needed, in the same style.
+
+ART DIRECTION FOR THE INTERFACE: "Lantern".
+The player keeps a night watch on a moor. Every interface element is a lantern-maker's object: aged polished brass (warm, slightly reddish gold, never flat yellow), dark smoked glass, and warm amber light glowing from inside. Fine engraved details, small rivets, delicate filigree corner brackets, thin chains. Light is the main material: frames are mostly dark and quiet, and the important information glows. Elegant and restrained, like a high-end handcrafted pixel art indie game, readable at a glance. The interface must never hide the creatures or the dirt path.
+
+IMAGE 1, BATTLE SCREEN, interface elements:
+- Top left: the enemy team panel, titled "Le cercle de pierres". One row per creature: a small round brass portrait medallion with the creature's bust, the name, a health gauge shaped like a glass tube filled with amber light (one partly drained, with a pale "damage trail" segment), and five tiny flame pips for energy.
+- Top right: the player's team panel, same layout mirrored, titled "Flamme 4". One creature's energy is full: its five flames burn bright and its medallion glows.
+- Top center: a small lantern hanging on a chain, with a brass plaque under it showing the action counter "41".
+- Under it, a short line announcing the current action: "Grésil · Blizzard".
+- Bottom center: a thin brass rail showing the turn order: five small portrait medallions, the next one larger and glowing.
+- Bottom right: a small brass speed button "×1".
+- Floating damage numbers over the creatures: a big orange "38!" critical hit, a green "+24" heal.
+
+IMAGE 2, ROUTE SCREEN, interface elements:
+- Across the top: a brass rod with five hanging lanterns, the five stages of the chapter. Lanterns 1 to 3 are lit (won), lantern 4 is lit brighter and clearly selected (current stage), lantern 5 is larger, dark red glass, unlit (the boss, "gardien").
+- Top left: a small panel with the currency "182" next to the drop-of-light icon, and "Flamme 4" next to the flame icon.
+- Center: a stage card panel: title "Le vieux lampadaire", one short line listing the three enemies, and the reward "+80".
+- Bottom right: two brass plate buttons: a large main one "Combattre" glowing warmly, and a smaller one "Raviver la Flamme" with "49" under it.
+- Bottom left: a small toggle button "Enchaîner" with a tiny lantern indicator.
+
+TEXT: use only the exact French words given above, in a clean pixel font, or leave the space blank. No other text, no lorem ipsum.
+
+STRICT RULES:
+- Pixel art only: hard pixel edges, no blur, no smooth gradients, no anti-aliasing, no painterly effects.
+- No coins, no dice, no playing cards, no slot machine or casino visual codes, no treasure chests.
+- No eyes or faces added to any interface ornament.
+- No logos, no brand names, nothing that resembles an existing game's interface.
+- Keep the six creatures and the background exactly as in the attached screens.
