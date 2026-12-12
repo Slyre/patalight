@@ -1,0 +1,12 @@
+{
+  "fichier": "ressources/brut/propre.png",
+  "case": 17,
+  "taille": [
+    75,
+    92
+  ],
+  "echelle": 0.23232323232323232,
+  "couleurs": 15,
+  "ilotsEffaces": 15,
+  "pixelsEffaces": 60
+}

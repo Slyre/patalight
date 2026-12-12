@@ -1,0 +1,134 @@
+{
+ "flammeche": {
+  "pixels": 774,
+  "ecart": 0,
+  "orphelins": 0,
+  "pieces": [
+   187,
+   774,
+   236,
+   376,
+   0
+  ]
+ },
+ "rempart": {
+  "pixels": 1022,
+  "ecart": 0,
+  "orphelins": 0,
+  "pieces": [
+   272,
+   360,
+   595,
+   401,
+   672
+  ]
+ },
+ "braise": {
+  "pixels": 1940,
+  "ecart": 0,
+  "orphelins": 12,
+  "pieces": [
+   1125,
+   1187,
+   1043,
+   349,
+   239
+  ]
+ },
+ "givre": {
+  "pixels": 1450,
+  "ecart": 0,
+  "orphelins": 119,
+  "pieces": [
+   295,
+   1040,
+   498,
+   310,
+   48
+  ]
+ },
+ "azur": {
+  "pixels": 974,
+  "ecart": 0,
+  "orphelins": 0,
+  "pieces": [
+   56,
+   974,
+   366,
+   273,
+   0
+  ]
+ },
+ "aigle": {
+  "pixels": 1238,
+  "ecart": 0,
+  "orphelins": 78,
+  "pieces": [
+   203,
+   228,
+   566,
+   269,
+   687
+  ]
+ },
+ "maree": {
+  "pixels": 1708,
+  "ecart": 0,
+  "orphelins": 1,
+  "pieces": [
+   427,
+   1431,
+   397,
+   439,
+   79
+  ]
+ },
+ "prisme": {
+  "pixels": 1465,
+  "ecart": 0,
+  "orphelins": 0,
+  "pieces": [
+   397,
+   208,
+   915,
+   417,
+   580
+  ]
+ },
+ "cobra": {
+  "pixels": 1399,
+  "ecart": 0,
+  "orphelins": 0,
+  "pieces": [
+   305,
+   969,
+   649,
+   387,
+   0
+  ]
+ },
+ "mante": {
+  "pixels": 1012,
+  "ecart": 0,
+  "orphelins": 9,
+  "pieces": [
+   277,
+   621,
+   106,
+   168,
+   0
+  ]
+ },
+ "rubis": {
+  "pixels": 736,
+  "ecart": 0,
+  "orphelins": 4,
+  "pieces": [
+   434,
+   168,
+   297,
+   198,
+   0
+  ]
+ }
+}

@@ -1,0 +1,139 @@
+{
+  "fichier": "ressources/brut/casting-a.png",
+  "case": 9,
+  "source": {
+    "largeur": 416,
+    "hauteur": 416
+  },
+  "grille": {
+    "x": {
+      "pas": 3.8649999999999967,
+      "origine": -1.5449999999999986,
+      "cases": 108,
+      "confiance": 0.5529425366930818,
+      "ecartMoyen": 0.8954750927683087,
+      "ecart95": 1.8350000000001678
+    },
+    "y": {
+      "pas": 37.25000000000024,
+      "origine": 6.999999999999997,
+      "cases": 11,
+      "confiance": 0.12455978092412641,
+      "ecartMoyen": 6.888472933502609,
+      "ecart95": 17.249999999999275
+    },
+    "libre": {
+      "pasX": 3.8649999999999967,
+      "casesX": 107.63260025873231,
+      "pasY": 37.25000000000024,
+      "casesY": 11.167785234899256
+    },
+    "attendu": null,
+    "retenue": {
+      "colonnes": 108,
+      "rangees": 11
+    }
+  },
+  "cases": {
+    "contenu": 406,
+    "nettes": 52,
+    "nettete": 0.12807881773399016,
+    "frontieres": 394,
+    "netteteDesFrontieres": 0.10152284263959391
+  },
+  "alpha": {
+    "bruit": 1016,
+    "partSemiTransparente": 0.07812635598368481
+  },
+  "palette": {
+    "nom": "Veille 48",
+    "conformes": 0.15354330708661418,
+    "ecartMoyen": 5.24016097339474,
+    "ecarts": [
+      {
+        "couleur": "#d8e8c0",
+        "cases": 27,
+        "vers": "#f3ebd5",
+        "ecart": 4.0126616516419435
+      },
+      {
+        "couleur": "#d8e8c8",
+        "cases": 17,
+        "vers": "#f3ebd5",
+        "ecart": 3.0924097369337216
+      },
+      {
+        "couleur": "#d0e0c0",
+        "cases": 11,
+        "vers": "#f3ebd5",
+        "ecart": 5.307336733270009
+      },
+      {
+        "couleur": "#b8d0a0",
+        "cases": 7,
+        "vers": "#d6c5a7",
+        "ecart": 5.523479568292011
+      },
+      {
+        "couleur": "#d8e0c8",
+        "cases": 7,
+        "vers": "#f3ebd5",
+        "ecart": 4.1245846690014245
+      },
+      {
+        "couleur": "#d0e8b8",
+        "cases": 6,
+        "vers": "#f3ebd5",
+        "ecart": 5.176638274843145
+      },
+      {
+        "couleur": "#80a878",
+        "cases": 6,
+        "vers": "#ab9476",
+        "ecart": 8.262227679119002
+      },
+      {
+        "couleur": "#78a080",
+        "cases": 6,
+        "vers": "#ab9476",
+        "ecart": 6.4873903698143245
+      }
+    ]
+  },
+  "couleurs": {
+    "avant": 13,
+    "apres": 13,
+    "fusions": []
+  },
+  "contour": {
+    "bord": 174,
+    "partSombre": 0
+  },
+  "orphelins": 0,
+  "cadrage": {
+    "boite": [
+      26,
+      103,
+      101,
+      111
+    ],
+    "taille": [
+      76,
+      9
+    ],
+    "toile": 128,
+    "replace": false,
+    "rogne": false,
+    "zone": {
+      "cote": 96,
+      "respectee": true
+    }
+  },
+  "gabarit": 0,
+  "verdict": {
+    "accepte": false,
+    "raisons": [
+      "netteté de grille de 12,8 %, sous le seuil de 95 %"
+    ]
+  }
+}

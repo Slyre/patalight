@@ -1,0 +1,102 @@
+{
+ "aigle-s2-ferme": {
+  "pixels": 16,
+  "luminosite": -45.9,
+  "ok": true
+ },
+ "cobra-s2-ferme": {
+  "pixels": 24,
+  "luminosite": -28.1,
+  "ok": true
+ },
+ "loup-s2-ferme": {
+  "pixels": 19,
+  "luminosite": -57.5,
+  "ok": true
+ },
+ "paladin-s2-ferme": {
+  "pixels": 15,
+  "luminosite": -40.6,
+  "ok": true
+ },
+ "prisme-s2-ferme": {
+  "pixels": 19,
+  "luminosite": -38.4,
+  "ok": true
+ },
+ "aigle-s2-touche": {
+  "pixels": 12,
+  "luminosite": 58.4,
+  "ok": true
+ },
+ "cobra-s2-touche": {
+  "pixels": 18,
+  "luminosite": 41.5,
+  "ok": true
+ },
+ "loup-s2-touche": {
+  "pixels": 18,
+  "luminosite": 6.6,
+  "ok": true
+ },
+ "paladin-s2-touche": {
+  "pixels": 14,
+  "luminosite": 73.1,
+  "ok": true
+ },
+ "prisme-s2-touche": {
+  "pixels": 7,
+  "luminosite": 103.6,
+  "ok": true
+ },
+ "aigle-s3-ferme": {
+  "pixels": 10,
+  "luminosite": -32.9,
+  "ok": true
+ },
+ "cobra-s3-ferme": {
+  "pixels": 9,
+  "luminosite": -72.5,
+  "ok": true
+ },
+ "loup-s3-ferme": {
+  "pixels": 12,
+  "luminosite": -56.3,
+  "ok": true
+ },
+ "paladin-s3-ferme": {
+  "pixels": 13,
+  "luminosite": -44.2,
+  "ok": true
+ },
+ "prisme-s3-ferme": {
+  "pixels": 11,
+  "luminosite": -129.4,
+  "ok": true
+ },
+ "aigle-s3-touche": {
+  "pixels": 15,
+  "luminosite": 28.9,
+  "ok": true
+ },
+ "cobra-s3-touche": {
+  "pixels": 10,
+  "luminosite": 83.7,
+  "ok": true
+ },
+ "loup-s3-touche": {
+  "pixels": 21,
+  "luminosite": 39.9,
+  "ok": true
+ },
+ "paladin-s3-touche": {
+  "pixels": 37,
+  "luminosite": 28.6,
+  "ok": true
+ },
+ "prisme-s3-touche": {
+  "pixels": 8,
+  "luminosite": 42.5,
+  "ok": true
+ }
+}

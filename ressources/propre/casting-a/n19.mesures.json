@@ -1,0 +1,215 @@
+{
+  "fichier": "ressources/brut/casting-a.png",
+  "case": 23,
+  "source": {
+    "largeur": 416,
+    "hauteur": 416
+  },
+  "grille": {
+    "x": {
+      "pas": 3.8055999999999965,
+      "origine": -0.24999999999999994,
+      "cases": 109,
+      "confiance": 0.6719502935339667,
+      "ecartMoyen": 0.6574428923891774,
+      "ecart95": 1.6971999999997855
+    },
+    "y": {
+      "pas": 3.8000000000000007,
+      "origine": 0,
+      "cases": 109,
+      "confiance": 0.6660539458195688,
+      "ecartMoyen": 0.6678921083608083,
+      "ecart95": 1.600000000000069
+    },
+    "libre": {
+      "pasX": 3.8055999999999965,
+      "casesX": 109.31259196972891,
+      "pasY": 3.8000000000000007,
+      "casesY": 109.4736842105263
+    },
+    "attendu": null,
+    "retenue": {
+      "colonnes": 109,
+      "rangees": 109
+    }
+  },
+  "cases": {
+    "contenu": 4105,
+    "nettes": 2651,
+    "nettete": 0.6457978075517662,
+    "frontieres": 3676,
+    "netteteDesFrontieres": 0.6044613710554951
+  },
+  "alpha": {
+    "bruit": 1686,
+    "partSemiTransparente": 0.06788198608779084
+  },
+  "palette": {
+    "nom": "Veille 48",
+    "conformes": 0.44499875280618606,
+    "ecartMoyen": 3.7783551052498123,
+    "ecarts": [
+      {
+        "couleur": "#e0e8e8",
+        "cases": 76,
+        "vers": "#f3ebd5",
+        "ecart": 3.13355767941059
+      },
+      {
+        "couleur": "#283038",
+        "cases": 69,
+        "vers": "#292d4e",
+        "ecart": 3.7491428510935827
+      },
+      {
+        "couleur": "#e8e8e8",
+        "cases": 52,
+        "vers": "#f3ebd5",
+        "ecart": 3.1099729637349394
+      },
+      {
+        "couleur": "#e8f0f0",
+        "cases": 49,
+        "vers": "#f3ebd5",
+        "ecart": 3.691211874433662
+      },
+      {
+        "couleur": "#8090a0",
+        "cases": 48,
+        "vers": "#7f97bb",
+        "ecart": 3.054550223951106
+      },
+      {
+        "couleur": "#383838",
+        "cases": 45,
+        "vers": "#292d4e",
+        "ecart": 6.9319270026493145
+      },
+      {
+        "couleur": "#303038",
+        "cases": 38,
+        "vers": "#292d4e",
+        "ecart": 4.946451249698548
+      },
+      {
+        "couleur": "#d8e0e0",
+        "cases": 36,
+        "vers": "#f3ebd5",
+        "ecart": 4.038520498195234
+      }
+    ]
+  },
+  "couleurs": {
+    "avant": 31,
+    "apres": 16,
+    "fusions": [
+      {
+        "de": "#382551",
+        "vers": "#292d4e",
+        "cases": 1
+      },
+      {
+        "de": "#013a2a",
+        "vers": "#3d241e",
+        "cases": 3
+      },
+      {
+        "de": "#f8962d",
+        "vers": "#c9b200",
+        "cases": 4
+      },
+      {
+        "de": "#d7f296",
+        "vers": "#f7f7b0",
+        "cases": 6
+      },
+      {
+        "de": "#5e4205",
+        "vers": "#66402e",
+        "cases": 8
+      },
+      {
+        "de": "#937706",
+        "vers": "#916343",
+        "cases": 10
+      },
+      {
+        "de": "#b98f67",
+        "vers": "#ab9476",
+        "cases": 17
+      },
+      {
+        "de": "#d6c5a7",
+        "vers": "#dac09d",
+        "cases": 20
+      },
+      {
+        "de": "#916343",
+        "vers": "#7d848c",
+        "cases": 34
+      },
+      {
+        "de": "#baf0f3",
+        "vers": "#e3e1ff",
+        "cases": 35
+      },
+      {
+        "de": "#dac09d",
+        "vers": "#b8bfc5",
+        "cases": 41
+      },
+      {
+        "de": "#66402e",
+        "vers": "#484e55",
+        "cases": 41
+      },
+      {
+        "de": "#ab9476",
+        "vers": "#7d848c",
+        "cases": 44
+      },
+      {
+        "de": "#162c55",
+        "vers": "#292d4e",
+        "cases": 50
+      },
+      {
+        "de": "#3d4870",
+        "vers": "#484e55",
+        "cases": 57
+      }
+    ]
+  },
+  "contour": {
+    "bord": 586,
+    "partSombre": 0.11774744027303755
+  },
+  "orphelins": 0,
+  "cadrage": {
+    "boite": [
+      19,
+      16,
+      107,
+      111
+    ],
+    "taille": [
+      89,
+      96
+    ],
+    "toile": 128,
+    "replace": false,
+    "rogne": false,
+    "zone": {
+      "cote": 96,
+      "respectee": true
+    }
+  },
+  "gabarit": 0,
+  "verdict": {
+    "accepte": false,
+    "raisons": [
+      "netteté de grille de 64,6 %, sous le seuil de 95 %"
+    ]
+  }
+}

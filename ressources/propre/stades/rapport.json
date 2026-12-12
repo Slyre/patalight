@@ -1,0 +1,342 @@
+[
+ {
+  "id": "flammeche",
+  "stade": 2,
+  "cote": 71,
+  "taille": [
+   46,
+   71
+  ],
+  "couleurs": 16
+ },
+ {
+  "id": "flammeche",
+  "stade": 3,
+  "cote": 86,
+  "taille": [
+   69,
+   86
+  ],
+  "couleurs": 16
+ },
+ {
+  "id": "givre",
+  "stade": 2,
+  "cote": 85,
+  "taille": [
+   87,
+   79
+  ],
+  "couleurs": 16
+ },
+ {
+  "id": "givre",
+  "stade": 3,
+  "cote": 93,
+  "taille": [
+   90,
+   92
+  ],
+  "couleurs": 16
+ },
+ {
+  "id": "maree",
+  "stade": 2,
+  "cote": 77,
+  "taille": [
+   65,
+   76
+  ],
+  "couleurs": 16
+ },
+ {
+  "id": "maree",
+  "stade": 3,
+  "cote": 94,
+  "taille": [
+   71,
+   96
+  ],
+  "couleurs": 16
+ },
+ {
+  "id": "orage",
+  "stade": 1,
+  "cote": 52,
+  "taille": [
+   43,
+   54
+  ],
+  "couleurs": 16
+ },
+ {
+  "id": "orage",
+  "stade": 2,
+  "cote": 74,
+  "taille": [
+   55,
+   73
+  ],
+  "couleurs": 16
+ },
+ {
+  "id": "orage",
+  "stade": 3,
+  "cote": 94,
+  "taille": [
+   66,
+   90
+  ],
+  "couleurs": 16
+ },
+ {
+  "id": "spectre",
+  "stade": 2,
+  "cote": 61,
+  "taille": [
+   63,
+   62
+  ],
+  "couleurs": 15
+ },
+ {
+  "id": "spectre",
+  "stade": 3,
+  "cote": 85,
+  "taille": [
+   87,
+   83
+  ],
+  "couleurs": 15
+ },
+ {
+  "id": "aigle",
+  "stade": 2,
+  "cote": 68,
+  "taille": [
+   67,
+   70
+  ],
+  "couleurs": 16
+ },
+ {
+  "id": "aigle",
+  "stade": 3,
+  "cote": 94,
+  "taille": [
+   96,
+   85
+  ],
+  "couleurs": 16
+ },
+ {
+  "id": "cobra",
+  "stade": 2,
+  "cote": 71,
+  "taille": [
+   62,
+   73
+  ],
+  "couleurs": 16
+ },
+ {
+  "id": "cobra",
+  "stade": 3,
+  "cote": 94,
+  "taille": [
+   90,
+   96
+  ],
+  "couleurs": 15
+ },
+ {
+  "id": "loup",
+  "stade": 2,
+  "cote": 73,
+  "taille": [
+   74,
+   63
+  ],
+  "couleurs": 16
+ },
+ {
+  "id": "loup",
+  "stade": 3,
+  "cote": 94,
+  "taille": [
+   95,
+   82
+  ],
+  "couleurs": 15
+ },
+ {
+  "id": "paladin",
+  "stade": 2,
+  "cote": 61,
+  "taille": [
+   61,
+   63
+  ],
+  "couleurs": 15
+ },
+ {
+  "id": "paladin",
+  "stade": 3,
+  "cote": 76,
+  "taille": [
+   78,
+   70
+  ],
+  "couleurs": 16
+ },
+ {
+  "id": "prisme",
+  "stade": 2,
+  "cote": 79,
+  "taille": [
+   80,
+   81
+  ],
+  "couleurs": 16
+ },
+ {
+  "id": "prisme",
+  "stade": 3,
+  "cote": 83,
+  "taille": [
+   84,
+   82
+  ],
+  "couleurs": 16
+ },
+ {
+  "id": "azur",
+  "stade": 2,
+  "cote": 71,
+  "taille": [
+   63,
+   71
+  ],
+  "couleurs": 14
+ },
+ {
+  "id": "azur",
+  "stade": 3,
+  "cote": 81,
+  "taille": [
+   83,
+   82
+  ],
+  "couleurs": 15
+ },
+ {
+  "id": "braise",
+  "stade": 2,
+  "cote": 78,
+  "taille": [
+   80,
+   79
+  ],
+  "couleurs": 15
+ },
+ {
+  "id": "braise",
+  "stade": 3,
+  "cote": 94,
+  "taille": [
+   88,
+   96
+  ],
+  "couleurs": 15
+ },
+ {
+  "id": "lames",
+  "stade": 1,
+  "cote": 52,
+  "taille": [
+   38,
+   51
+  ],
+  "couleurs": 15
+ },
+ {
+  "id": "lames",
+  "stade": 2,
+  "cote": 63,
+  "taille": [
+   63,
+   61
+  ],
+  "couleurs": 13
+ },
+ {
+  "id": "lames",
+  "stade": 3,
+  "cote": 79,
+  "taille": [
+   79,
+   64
+  ],
+  "couleurs": 15
+ },
+ {
+  "id": "mante",
+  "stade": 2,
+  "cote": 71,
+  "taille": [
+   70,
+   73
+  ],
+  "couleurs": 15
+ },
+ {
+  "id": "mante",
+  "stade": 3,
+  "cote": 81,
+  "taille": [
+   83,
+   81
+  ],
+  "couleurs": 15
+ },
+ {
+  "id": "rempart",
+  "stade": 2,
+  "cote": 57,
+  "taille": [
+   59,
+   50
+  ],
+  "couleurs": 11
+ },
+ {
+  "id": "rempart",
+  "stade": 3,
+  "cote": 62,
+  "taille": [
+   64,
+   57
+  ],
+  "couleurs": 13
+ },
+ {
+  "id": "rubis",
+  "stade": 2,
+  "cote": 63,
+  "taille": [
+   64,
+   65
+  ],
+  "couleurs": 15
+ },
+ {
+  "id": "rubis",
+  "stade": 3,
+  "cote": 79,
+  "taille": [
+   81,
+   80
+  ],
+  "couleurs": 14
+ }
+]

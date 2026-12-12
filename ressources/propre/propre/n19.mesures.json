@@ -1,0 +1,220 @@
+{
+  "fichier": "ressources/brut/propre.png",
+  "case": 23,
+  "source": {
+    "largeur": 416,
+    "hauteur": 415
+  },
+  "grille": {
+    "x": {
+      "pas": 3.8099999999999983,
+      "origine": -0.5000000000000044,
+      "cases": 109,
+      "confiance": 0.6172459501057973,
+      "ecartMoyen": 0.7668850056620047,
+      "ecart95": 1.7799999999998484
+    },
+    "y": {
+      "pas": 3.7969999999999975,
+      "origine": -0.31700000000000195,
+      "cases": 109,
+      "confiance": 0.6416684588106527,
+      "ecartMoyen": 0.717441192726337,
+      "ecart95": 1.6609999999998069
+    },
+    "libre": {
+      "pasX": 3.8099999999999983,
+      "casesX": 109.18635170603679,
+      "pasY": 3.7969999999999975,
+      "casesY": 109.29681327363716
+    },
+    "attendu": null,
+    "retenue": {
+      "colonnes": 109,
+      "rangees": 109
+    }
+  },
+  "cases": {
+    "contenu": 4027,
+    "nettes": 2647,
+    "nettete": 0.6573131363297741,
+    "frontieres": 3613,
+    "netteteDesFrontieres": 0.6180459451978965
+  },
+  "alpha": {
+    "bruit": 965,
+    "partSemiTransparente": 0.07092148731285584
+  },
+  "palette": {
+    "nom": "Veille 48",
+    "conformes": 0.4673135852911134,
+    "ecartMoyen": 3.8652603691672183,
+    "ecarts": [
+      {
+        "couleur": "#e8f0f0",
+        "cases": 87,
+        "vers": "#ffffff",
+        "ecart": 3.408117450747848
+      },
+      {
+        "couleur": "#202830",
+        "cases": 57,
+        "vers": "#292d4e",
+        "ecart": 4.884306591307478
+      },
+      {
+        "couleur": "#7890a0",
+        "cases": 46,
+        "vers": "#7f97bb",
+        "ecart": 3.764809796743417
+      },
+      {
+        "couleur": "#000008",
+        "cases": 45,
+        "vers": "#0e0d1c",
+        "ecart": 9.804822411266072
+      },
+      {
+        "couleur": "#e0e8e8",
+        "cases": 41,
+        "vers": "#f3ebd5",
+        "ecart": 3.350533848000243
+      },
+      {
+        "couleur": "#e8e8e8",
+        "cases": 41,
+        "vers": "#f3ebd5",
+        "ecart": 3.357399133752365
+      },
+      {
+        "couleur": "#000000",
+        "cases": 37,
+        "vers": "#0e0d1c",
+        "ecart": 6.001374849689986
+      },
+      {
+        "couleur": "#282830",
+        "cases": 36,
+        "vers": "#292d4e",
+        "ecart": 4.255370714087576
+      }
+    ]
+  },
+  "couleurs": {
+    "avant": 32,
+    "apres": 16,
+    "fusions": [
+      {
+        "de": "#382551",
+        "vers": "#292d4e",
+        "cases": 1
+      },
+      {
+        "de": "#ffdccd",
+        "vers": "#f3ebd5",
+        "cases": 1
+      },
+      {
+        "de": "#013a2a",
+        "vers": "#3d241e",
+        "cases": 2
+      },
+      {
+        "de": "#dac09d",
+        "vers": "#d6c5a7",
+        "cases": 3
+      },
+      {
+        "de": "#5e4205",
+        "vers": "#66402e",
+        "cases": 5
+      },
+      {
+        "de": "#d6c5a7",
+        "vers": "#b8bfc5",
+        "cases": 11
+      },
+      {
+        "de": "#d7f296",
+        "vers": "#f7f7b0",
+        "cases": 12
+      },
+      {
+        "de": "#937706",
+        "vers": "#916343",
+        "cases": 13
+      },
+      {
+        "de": "#fdd990",
+        "vers": "#f7f7b0",
+        "cases": 13
+      },
+      {
+        "de": "#ab9476",
+        "vers": "#b98f67",
+        "cases": 18
+      },
+      {
+        "de": "#f8962d",
+        "vers": "#c9b200",
+        "cases": 18
+      },
+      {
+        "de": "#baf0f3",
+        "vers": "#e3e1ff",
+        "cases": 18
+      },
+      {
+        "de": "#162c55",
+        "vers": "#292d4e",
+        "cases": 26
+      },
+      {
+        "de": "#916343",
+        "vers": "#7d848c",
+        "cases": 31
+      },
+      {
+        "de": "#66402e",
+        "vers": "#484e55",
+        "cases": 38
+      },
+      {
+        "de": "#b98f67",
+        "vers": "#7d848c",
+        "cases": 40
+      }
+    ]
+  },
+  "contour": {
+    "bord": 600,
+    "partSombre": 0.385
+  },
+  "orphelins": 0,
+  "cadrage": {
+    "boite": [
+      19,
+      16,
+      107,
+      111
+    ],
+    "taille": [
+      89,
+      96
+    ],
+    "toile": 128,
+    "replace": false,
+    "rogne": false,
+    "zone": {
+      "cote": 96,
+      "respectee": true
+    }
+  },
+  "gabarit": 0,
+  "verdict": {
+    "accepte": false,
+    "raisons": [
+      "netteté de grille de 65,7 %, sous le seuil de 95 %"
+    ]
+  }
+}

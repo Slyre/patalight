@@ -1,0 +1,90 @@
+{
+  "fichier": "ressources/brut/casting-a.png",
+  "case": 14,
+  "source": {
+    "largeur": 416,
+    "hauteur": 416
+  },
+  "grille": {
+    "x": {
+      "pas": 40.20000000000074,
+      "origine": 19.400000000000006,
+      "cases": 10,
+      "confiance": 0.11812856416219465,
+      "ecartMoyen": 7.944298049749968,
+      "ecart95": 18.600000000004457
+    },
+    "y": {
+      "pas": 30.849999999999397,
+      "origine": 3.5999999999999988,
+      "cases": 13,
+      "confiance": 0.11717923618124518,
+      "ecartMoyen": 6.481297006320049,
+      "ecart95": 14.300000000003621
+    },
+    "libre": {
+      "pasX": 40.20000000000074,
+      "casesX": 10.34825870646747,
+      "pasY": 30.849999999999397,
+      "casesY": 13.48460291734224
+    },
+    "attendu": null,
+    "retenue": {
+      "colonnes": 10,
+      "rangees": 13
+    }
+  },
+  "cases": {
+    "contenu": 52,
+    "nettes": 17,
+    "nettete": 0.3269230769230769,
+    "frontieres": 45,
+    "netteteDesFrontieres": 0.2222222222222222
+  },
+  "alpha": {
+    "bruit": 830,
+    "partSemiTransparente": 0.06034607512765913
+  },
+  "palette": {
+    "nom": "Veille 48",
+    "conformes": 1,
+    "ecartMoyen": 1.4256659213270235,
+    "ecarts": []
+  },
+  "couleurs": {
+    "avant": 1,
+    "apres": 1,
+    "fusions": []
+  },
+  "contour": {
+    "bord": 23,
+    "partSombre": 1
+  },
+  "orphelins": 0,
+  "cadrage": {
+    "boite": [
+      60,
+      105,
+      67,
+      111
+    ],
+    "taille": [
+      8,
+      7
+    ],
+    "toile": 128,
+    "replace": false,
+    "rogne": false,
+    "zone": {
+      "cote": 96,
+      "respectee": true
+    }
+  },
+  "gabarit": 0,
+  "verdict": {
+    "accepte": false,
+    "raisons": [
+      "netteté de grille de 32,7 %, sous le seuil de 95 %"
+    ]
+  }
+}

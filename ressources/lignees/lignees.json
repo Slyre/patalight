@@ -1,0 +1,626 @@
+[
+  {
+    "id": "givre",
+    "famille": "Follets",
+    "element": "Onde",
+    "role": "Entraveur",
+    "portee": "distance",
+    "rarete": "Commune",
+    "signature": "un masque de glace lisse, des rubans roses et un noyau doré",
+    "stades": [
+      {
+        "nom": "Grésil",
+        "apparence": "petit follet de neige blanc qui flotte, visage lisse sans aucun trait, écharpe rose, noyau doré sur la poitrine"
+      },
+      {
+        "nom": "Givrelame",
+        "apparence": "chevalier spectral de glace hérissé de lames de cristal, masque de glace lisse, rubans roses, bas du corps en traîne de brume"
+      },
+      {
+        "nom": "Blizzarque",
+        "apparence": "grand seigneur de glace, gerbe d'éclats en éventail derrière lui, cuirasse de cristal au cœur doré, rubans roses"
+      }
+    ],
+    "talents": {
+      "base": {
+        "nom": "Bise",
+        "effet": "0,75 × ATQ, et Ralentissement 1 tour"
+      },
+      "speciale": {
+        "nom": "Blizzard",
+        "cout": 100,
+        "effet": "0,6 × ATQ et Ralentissement 2 tours à tous les ennemis de la colonne arrière (à tous si elle est vide)"
+      },
+      "passif": {
+        "nom": "Verglas",
+        "effet": "les ennemis ralentis subissent +8 % de dégâts"
+      },
+      "apogee": "Blizzard touche tous les ennemis"
+    }
+  },
+  {
+    "id": "spectre",
+    "famille": "Follets",
+    "element": "Sève",
+    "role": "Assaillant",
+    "portee": "distance",
+    "rarete": "Épique",
+    "signature": "une capuche vide et des épées vertes qui flottent",
+    "stades": [
+      {
+        "nom": "Brumet",
+        "apparence": "petite goutte de brume vert sombre, sans visage, avec une flammèche verte à côté d'elle"
+      },
+      {
+        "nom": "Linceul",
+        "apparence": "spectre à capuche vide et noire, mains et bas du corps en flammes vertes"
+      },
+      {
+        "nom": "Hantelame",
+        "apparence": "grand spectre à capuche vide, cape en lambeaux, entouré de quatre épées vertes qui flottent"
+      }
+    ],
+    "talents": {
+      "base": {
+        "nom": "Lame errante",
+        "effet": "0,9 × ATQ"
+      },
+      "speciale": {
+        "nom": "Ballet des lames",
+        "cout": 100,
+        "effet": "1,8 × ATQ et Marque 2 tours"
+      },
+      "passif": {
+        "nom": "Hantise",
+        "effet": "+20 % de dégâts contre une cible Marquée"
+      },
+      "apogee": "Ballet des lames frappe aussi un deuxième ennemi à 0,8 × ATQ"
+    }
+  },
+  {
+    "id": "orage",
+    "famille": "Follets",
+    "element": "Foudre",
+    "role": "Soutien",
+    "portee": "distance",
+    "rarete": "Légendaire",
+    "signature": "une bobine Tesla pointue à la place de la tête, des arcs violets",
+    "stades": [
+      {
+        "nom": "Crépitin",
+        "apparence": "petite étincelle encapuchonnée de métal blanc, noyau doré à la place du visage, arcs électriques violets"
+      },
+      {
+        "nom": "Bobineur",
+        "apparence": "esprit flottant à tête de bobine pointue qui crépite, noyau doré au cou, bras en lames d'éclair"
+      },
+      {
+        "nom": "Fulgurex",
+        "apparence": "construction très haute et fine, grande bobine pour tête, immenses lames-éclairs violettes dans le dos, corps d'énergie"
+      }
+    ],
+    "talents": {
+      "base": {
+        "nom": "Crépitement",
+        "effet": "0,8 × ATQ"
+      },
+      "speciale": {
+        "nom": "Surcharge",
+        "cout": 100,
+        "effet": "+50 d'énergie aux autres alliés, et +15 % de VIT à tous pendant 2 tours"
+      },
+      "passif": {
+        "nom": "Haute tension",
+        "effet": "au début du combat, les alliés adjacents gagnent 30 d'énergie"
+      },
+      "apogee": "après Surcharge, l'allié qui a la plus haute ATQ rejoue aussitôt"
+    }
+  },
+  {
+    "id": "maree",
+    "famille": "Follets",
+    "element": "Onde",
+    "role": "Guérisseur",
+    "portee": "distance",
+    "rarete": "Rare",
+    "signature": "une conque en verre de mer pour tête, le noyau doré qui brille dans son ouverture",
+    "stades": [
+      {
+        "nom": "Gouttelin",
+        "apparence": "goutte d'eau translucide aux remous qui l'entourent, noyau doré à l'intérieur"
+      },
+      {
+        "nom": "Conquet",
+        "apparence": "esprit d'eau à tête de conque, éclats de verre de mer aux épaules, queue d'eau à la place des jambes"
+      },
+      {
+        "nom": "Grand-Ressac",
+        "apparence": "souverain flottant à grande conque, épaulières de verre de mer, longue cape d'eau et d'écume"
+      }
+    ],
+    "talents": {
+      "base": {
+        "nom": "Goutte",
+        "effet": "1,0 × ATQ, et −15 % de DEF pendant 2 tours"
+      },
+      "speciale": {
+        "nom": "Ressac apaisant",
+        "cout": 50,
+        "effet": "soigne tous les alliés de 1,6 × ATQ"
+      },
+      "passif": {
+        "nom": "Eau vive",
+        "effet": "ses soins donnent aussi 15 d'énergie à la cible"
+      },
+      "apogee": "Ressac apaisant donne en plus un Bouclier de 10 % des PV max à chaque allié"
+    }
+  },
+  {
+    "id": "flammeche",
+    "famille": "Follets",
+    "element": "Braise",
+    "role": "Rempart",
+    "portee": "contact",
+    "rarete": "Commune",
+    "signature": "un brasero de fer pour tête, le noyau doré dans les flammes",
+    "stades": [
+      {
+        "nom": "Flammèche",
+        "apparence": "flamme vive qui flotte, au noyau doré"
+      },
+      {
+        "nom": "Braséro",
+        "apparence": "esprit de flamme à tête de brasero de fer, plaques de braise aux épaules, queue de feu"
+      },
+      {
+        "nom": "Fournaise",
+        "apparence": "colosse trapu de roche en fusion, plus large que haut, gros brasero pour tête, poings massifs, jambes courtes"
+      }
+    ],
+    "talents": {
+      "base": {
+        "nom": "Coup de fonte",
+        "effet": "0,9 × ATQ"
+      },
+      "speciale": {
+        "nom": "Brasier",
+        "cout": 100,
+        "effet": "Provocation 2 tours, et Bouclier de 20 % de ses PV max"
+      },
+      "passif": {
+        "nom": "Four vivant",
+        "effet": "inflige Brûlure 2 tours aux ennemis qui le frappent au contact"
+      },
+      "apogee": "Bouclier de 30 %, et Brûlure 2 tours sur les ennemis de la colonne avant"
+    }
+  },
+  {
+    "id": "prisme",
+    "famille": "Méchas",
+    "element": "Foudre",
+    "role": "Assaillant",
+    "portee": "contact",
+    "rarete": "Rare",
+    "signature": "des ailes d'énergie rose, une visière cyan, une lance de cristal",
+    "stades": [
+      {
+        "nom": "Prismot",
+        "apparence": "petit robot blanc et bleu, visière cyan, ailerons de cristal rose"
+      },
+      {
+        "nom": "Prismalance",
+        "apparence": "robot élancé aux ailes d'énergie rose, casque pointu à visière, longue lance"
+      },
+      {
+        "nom": "Prismarque",
+        "apparence": "grand robot aux ailes d'énergie déployées, lance de cristal, cape violette"
+      }
+    ],
+    "talents": {
+      "base": {
+        "nom": "Taille prismatique",
+        "effet": "1,0 × ATQ"
+      },
+      "speciale": {
+        "nom": "Volte",
+        "cout": 100,
+        "effet": "frappe 2 fois à 1,0 × ATQ"
+      },
+      "passif": {
+        "nom": "Réfraction",
+        "effet": "+10 points de critique ; chacun de ses critiques lui donne 10 d'énergie"
+      },
+      "apogee": "Volte frappe 3 fois"
+    }
+  },
+  {
+    "id": "paladin",
+    "famille": "Méchas",
+    "element": "Braise",
+    "role": "Rempart",
+    "portee": "contact",
+    "rarete": "Épique",
+    "signature": "une armure blanche et or, un bouclier, une visière bleue",
+    "stades": [
+      {
+        "nom": "Écuyor",
+        "apparence": "petit robot écuyer blanc et or, visière bleue, pistolet"
+      },
+      {
+        "nom": "Chevalor",
+        "apparence": "chevalier robot blanc et or, lance et bouclier"
+      },
+      {
+        "nom": "Paladore",
+        "apparence": "grand paladin d'or, ailes en lames de métal doré, épée de cristal bleu, grand bouclier"
+      }
+    ],
+    "talents": {
+      "base": {
+        "nom": "Coup de bouclier",
+        "effet": "0,9 × ATQ"
+      },
+      "speciale": {
+        "nom": "Rempart doré",
+        "cout": 100,
+        "effet": "Provocation 2 tours, −25 % de dégâts subis pendant 2 tours, et se soigne de 15 % de ses PV max"
+      },
+      "passif": {
+        "nom": "Dernier rempart",
+        "effet": "une fois par combat, sous 50 % de ses PV, gagne un Bouclier de 25 % de ses PV max"
+      },
+      "apogee": "la réduction de dégâts profite aussi à l'allié derrière lui"
+    }
+  },
+  {
+    "id": "loup",
+    "famille": "Méchas",
+    "element": "Onde",
+    "role": "Assaillant",
+    "portee": "contact",
+    "rarete": "Épique",
+    "signature": "un loup blanc blindé, yeux bleus, ailerons d'énergie et queue-réacteur",
+    "stades": [
+      {
+        "nom": "Ferlou",
+        "apparence": "louveteau robot blanc, yeux-visières bleus, petite queue-réacteur"
+      },
+      {
+        "nom": "Galoupe",
+        "apparence": "loup robot élancé en pleine course, coutures d'énergie bleues"
+      },
+      {
+        "nom": "Lycastre",
+        "apparence": "grand loup blindé, ailerons d'énergie bleus sur le dos, queue-réacteur"
+      }
+    ],
+    "talents": {
+      "base": {
+        "nom": "Morsure",
+        "effet": "1,1 × ATQ"
+      },
+      "speciale": {
+        "nom": "Curée",
+        "cout": 100,
+        "effet": "2,2 × ATQ ; critique garanti si la cible est sous 50 % de ses PV"
+      },
+      "passif": {
+        "nom": "Meute",
+        "effet": "gagne 25 d'énergie chaque fois qu'un ennemi est mis K.O"
+      },
+      "apogee": "Curée rebondit sur un deuxième ennemi à 1,0 × ATQ"
+    }
+  },
+  {
+    "id": "aigle",
+    "famille": "Méchas",
+    "element": "Foudre",
+    "role": "Soutien",
+    "portee": "distance",
+    "rarete": "Rare",
+    "signature": "des ailes en lames de métal blanc et or, des réacteurs cyan",
+    "stades": [
+      {
+        "nom": "Aiglot",
+        "apparence": "aiglon robot blanc et or, ailes repliées, yeux cyan"
+      },
+      {
+        "nom": "Aigrelame",
+        "apparence": "aigle robot en vol, ailes en lames de métal, deux petits réacteurs"
+      },
+      {
+        "nom": "Aquilor",
+        "apparence": "grand aigle blanc et or, ailes en lames déployées, réacteurs cyan"
+      }
+    ],
+    "talents": {
+      "base": {
+        "nom": "Serre",
+        "effet": "0,9 × ATQ"
+      },
+      "speciale": {
+        "nom": "Piqué éclaireur",
+        "cout": 50,
+        "effet": "l'allié qui a la plus haute ATQ gagne 30 d'énergie et +15 % d'ATQ pendant 2 tours, et rejoue aussitôt"
+      },
+      "passif": {
+        "nom": "Vent arrière",
+        "effet": "l'allié devant lui gagne +15 de VIT"
+      },
+      "apogee": "Piqué éclaireur inflige aussi 1,0 × ATQ à l'ennemi qui a la plus haute ATQ"
+    }
+  },
+  {
+    "id": "cobra",
+    "famille": "Méchas",
+    "element": "Sève",
+    "role": "Entraveur",
+    "portee": "distance",
+    "rarete": "Commune",
+    "signature": "un serpent blanc segmenté aux accents magenta, un capuchon qui s'ouvre",
+    "stades": [
+      {
+        "nom": "Serpinet",
+        "apparence": "petit serpent robot blanc enroulé, yeux magenta"
+      },
+      {
+        "nom": "Cobrelame",
+        "apparence": "cobra robot dressé, capuchon qui commence à s'ouvrir, ailerons magenta, queue en lame"
+      },
+      {
+        "nom": "Nagacier",
+        "apparence": "grand cobra blindé, capuchon grand ouvert hérissé d'ailerons magenta, gueule ouverte"
+      }
+    ],
+    "talents": {
+      "base": {
+        "nom": "Crachat",
+        "effet": "0,8 × ATQ"
+      },
+      "speciale": {
+        "nom": "Venin",
+        "cout": 100,
+        "effet": "1,0 × ATQ ; −20 % d'ATQ pendant 2 tours pour la cible et ses voisins"
+      },
+      "passif": {
+        "nom": "Détection thermique",
+        "effet": "au début du combat, Marque pendant 2 tours l'ennemi qui a la plus haute ATQ"
+      },
+      "apogee": "Venin ajoute Ralentissement 1 tour"
+    }
+  },
+  {
+    "id": "braise",
+    "famille": "Ombres",
+    "element": "Braise",
+    "role": "Assaillant",
+    "portee": "distance",
+    "rarete": "Commune",
+    "signature": "un serpent noir au liseré orange, une crinière de flammes",
+    "stades": [
+      {
+        "nom": "Tisonnet",
+        "apparence": "petit serpent d'ombre enroulé, queue qui finit en flamme"
+      },
+      {
+        "nom": "Serpenfeu",
+        "apparence": "serpent d'ombre dressé, crête de flammes le long du cou"
+      },
+      {
+        "nom": "Dracobraise",
+        "apparence": "serpent-dragon d'ombre à crinière de feu, gueule embrasée, sans aile"
+      }
+    ],
+    "talents": {
+      "base": {
+        "nom": "Tison",
+        "effet": "0,9 × ATQ"
+      },
+      "speciale": {
+        "nom": "Jet de braises",
+        "cout": 100,
+        "effet": "1,6 × ATQ et Brûlure 2 tours"
+      },
+      "passif": {
+        "nom": "Souffle sur les braises",
+        "effet": "+20 % de dégâts contre une cible qui brûle"
+      },
+      "apogee": "Jet de braises touche la cible et ses voisins"
+    }
+  },
+  {
+    "id": "rubis",
+    "famille": "Ombres",
+    "element": "Braise",
+    "role": "Entraveur",
+    "portee": "contact",
+    "rarete": "Rare",
+    "signature": "des cristaux de rubis sur un corps d'ombre au liseré rouge",
+    "stades": [
+      {
+        "nom": "Rubiclat",
+        "apparence": "rubis taillé entouré d'éclats disposés en étoile"
+      },
+      {
+        "nom": "Carmagol",
+        "apparence": "golem de roche noire hérissé de rubis"
+      },
+      {
+        "nom": "Draconcarmin",
+        "apparence": "dragon d'ombre à la tête lisse, ailes en éclats de rubis"
+      }
+    ],
+    "talents": {
+      "base": {
+        "nom": "Éclat de rubis",
+        "effet": "1,0 × ATQ"
+      },
+      "speciale": {
+        "nom": "Cristallisation",
+        "cout": 100,
+        "effet": "1,4 × ATQ et Étourdissement 1 tour ; l'ennemi derrière la cible est ralenti 2 tours"
+      },
+      "passif": {
+        "nom": "Épines de cristal",
+        "effet": "les ennemis qui le frappent au contact sont ralentis 1 tour"
+      },
+      "apogee": "Cristallisation lui donne aussi un Bouclier de 15 % de ses PV max"
+    }
+  },
+  {
+    "id": "lames",
+    "famille": "Ombres",
+    "element": "Foudre",
+    "role": "Assaillant",
+    "portee": "contact",
+    "rarete": "Légendaire",
+    "signature": "des lames d'énergie roses sur une ombre au liseré rose",
+    "stades": [
+      {
+        "nom": "Lamille",
+        "apparence": "petite ombre fumante aux épaulières pointues, deux griffes-lames roses"
+      },
+      {
+        "nom": "Quadrelame",
+        "apparence": "guerrier d'ombre au casque pointu, quatre bras, quatre lames roses"
+      },
+      {
+        "nom": "Lamesombre",
+        "apparence": "colosse d'ombre en armure, casque pointu, quatre longues lames roses"
+      }
+    ],
+    "talents": {
+      "base": {
+        "nom": "Entaille",
+        "effet": "1,0 × ATQ"
+      },
+      "speciale": {
+        "nom": "Double entaille",
+        "cout": 100,
+        "effet": "1,4 × ATQ sur la cible, puis rebondit sur 2 autres ennemis à 0,6 × ATQ"
+      },
+      "passif": {
+        "nom": "Danse des lames",
+        "effet": "+10 de VIT ; après chaque K.O. qu'il inflige, +15 % d'ATQ jusqu'à la fin du combat, 3 fois au plus"
+      },
+      "apogee": "Quatre lames rebondit sur 3 ennemis"
+    }
+  },
+  {
+    "id": "azur",
+    "famille": "Ombres",
+    "element": "Onde",
+    "role": "Guérisseur",
+    "portee": "distance",
+    "rarete": "Commune",
+    "signature": "une flamme d'ombre au liseré cyan, des cristaux cyan",
+    "stades": [
+      {
+        "nom": "Azurin",
+        "apparence": "petite flamme d'ombre au liseré bleu, éclats qui flottent autour"
+      },
+      {
+        "nom": "Gardazur",
+        "apparence": "chevalier d'ombre trapu, cristaux et coutures cyan sur l'armure"
+      },
+      {
+        "nom": "Azurion",
+        "apparence": "grand chevalier d'ombre, immenses lames cyan en éventail dans le dos"
+      }
+    ],
+    "talents": {
+      "base": {
+        "nom": "Flamme bleue",
+        "effet": "1,1 × ATQ"
+      },
+      "speciale": {
+        "nom": "Flamme pansante",
+        "cout": 40,
+        "effet": "soigne l'allié le plus blessé de 2,6 × ATQ et lui donne un Bouclier de 30 % de ses PV max"
+      },
+      "passif": {
+        "nom": "Veille bleue",
+        "effet": "l'allié devant lui récupère 7 % de ses PV max au début de son tour"
+      },
+      "apogee": "Flamme pansante retire aussi Brûlure et Ralentissement"
+    }
+  },
+  {
+    "id": "mante",
+    "famille": "Ombres",
+    "element": "Sève",
+    "role": "Entraveur",
+    "portee": "contact",
+    "rarete": "Rare",
+    "signature": "des faux d'insecte sur une ombre au liseré jaune",
+    "stades": [
+      {
+        "nom": "Bourdonnet",
+        "apparence": "petit orbe d'ombre aux ailes courtes, liseré jaune"
+      },
+      {
+        "nom": "Fauchemante",
+        "apparence": "mante d'ombre aux deux faux jaunes"
+      },
+      {
+        "nom": "Mantarque",
+        "apparence": "mante d'ombre dressée, ailes d'insecte, deux lames dorées"
+      }
+    ],
+    "talents": {
+      "base": {
+        "nom": "Fauche",
+        "effet": "0,9 × ATQ"
+      },
+      "speciale": {
+        "nom": "Prise de la mante",
+        "cout": 100,
+        "effet": "1,2 × ATQ et Étourdissement 1 tour sur l'ennemi qui a la plus haute ATQ, Garde et Provocation ignorées"
+      },
+      "passif": {
+        "nom": "Affût",
+        "effet": "commence le combat avec 40 d'énergie"
+      },
+      "apogee": "Prise de la mante ralentit aussi les voisins de la cible 1 tour"
+    }
+  },
+  {
+    "id": "rempart",
+    "famille": "Ombres",
+    "element": "Sève",
+    "role": "Rempart",
+    "portee": "contact",
+    "rarete": "Commune",
+    "signature": "un saurien d'ombre au liseré vert, des pics et des cristaux sur le dos",
+    "stades": [
+      {
+        "nom": "Écaillon",
+        "apparence": "petit raptor d'ombre au liseré vert"
+      },
+      {
+        "nom": "Dorsépine",
+        "apparence": "bête trapue hérissée de pics sur le dos"
+      },
+      {
+        "nom": "Bastiosaure",
+        "apparence": "grand saurien blindé, cristaux verts lumineux sur le dos"
+      }
+    ],
+    "talents": {
+      "base": {
+        "nom": "Coup de queue",
+        "effet": "0,8 × ATQ"
+      },
+      "speciale": {
+        "nom": "Carapace",
+        "cout": 100,
+        "effet": "+40 % de DEF pendant 3 tours, et Provocation 2 tours"
+      },
+      "passif": {
+        "nom": "Sève lente",
+        "effet": "récupère 3 % de ses PV max au début de son tour"
+      },
+      "apogee": "renvoie aussi 15 % des dégâts de contact subis pendant Carapace"
+    }
+  }
+]
