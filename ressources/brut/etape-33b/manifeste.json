@@ -1,0 +1,98 @@
+{
+ "etape": "etape-33b",
+ "type": "calques",
+ "images": [
+  "1.png : calque 1 (de l’arrière vers l’avant)",
+  "2.png : calque 2 (de l’arrière vers l’avant)",
+  "3.png : calque 3 (de l’arrière vers l’avant)",
+  "4.png : calque 4 (de l’arrière vers l’avant)",
+  "5.png : calque 5 (de l’arrière vers l’avant)"
+ ],
+ "grille": {
+  "colonnes": 3,
+  "rangees": 2,
+  "case": 768,
+  "agrandi": 6,
+  "fond": "#FF00FF"
+ },
+ "cases": [
+  {
+   "case": 1,
+   "id": "spectre",
+   "stade": 2,
+   "calques": [
+    "the far green flame and the small floating flame (right)",
+    "the green flame trail at the bottom",
+    "the dark shroud body",
+    "the near green flame hand (left)",
+    "the empty hood"
+   ],
+   "pose": "swept toward the left, flame hands reaching forward, shroud flowing back"
+  },
+  {
+   "case": 2,
+   "id": "aigle",
+   "stade": 2,
+   "calques": [
+    "the far wing (up, right)",
+    "the tail feathers and the legs with talons",
+    "the body",
+    "the near wing",
+    "the head with beak and eyes"
+   ],
+   "pose": "diving toward the left, wings raised high, talons forward"
+  },
+  {
+   "case": 3,
+   "id": "cobra",
+   "stade": 2,
+   "calques": [
+    "the tail tip with its spike",
+    "the coiled lower body",
+    "the raised neck",
+    "the hood plates",
+    "the head with its red eyes"
+   ],
+   "pose": "neck drawn back then striking toward the left, hood flared"
+  },
+  {
+   "case": 4,
+   "id": "loup",
+   "stade": 2,
+   "calques": [
+    "the two far legs",
+    "the tail with its blue light",
+    "the body",
+    "the two near legs",
+    "the head with its blue eyes"
+   ],
+   "pose": "crouched low, head lowered toward the left, ready to pounce"
+  },
+  {
+   "case": 5,
+   "id": "paladin",
+   "stade": 2,
+   "calques": [
+    "the legs",
+    "the torso",
+    "the arm with the lance",
+    "the kite shield with the arm holding it",
+    "the helmet with its visor"
+   ],
+   "pose": "lance thrust toward the left, body leaning forward, shield raised"
+  },
+  {
+   "case": 6,
+   "id": "prisme",
+   "stade": 2,
+   "calques": [
+    "the crystal wings behind",
+    "the legs",
+    "the torso",
+    "the arms with the crystal lance",
+    "the head"
+   ],
+   "pose": "lance thrust toward the left, crystal wings swept back"
+  }
+ ]
+}

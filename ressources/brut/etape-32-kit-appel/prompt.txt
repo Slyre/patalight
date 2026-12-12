@@ -1,0 +1,18 @@
+Generate ONE image: a small sheet of pixel art interface pieces for the same game, on flat magenta (#FF00FF), each piece separate with at least 16 pixels of magenta between pieces.
+
+ATTACHED FILES:
+- 1-bible.png: the art bible (palette, pixel density, hard pixel edges).
+- 2-kit-existant.png: pieces already in the game, enlarged 3 times (light panel, night panel, tabs, pedestal, the candle that stands for Wax, the pink crystal that stands for Shards, the heart of light). The new pieces must look like they come from the same set.
+- 3-ecran-equipe.png: a screen of the game, to show the brass-and-night style and the scale.
+
+RULES:
+- Pixel art at the same pixel density as the existing pieces: hard pixel edges, no blur, no anti-aliasing, no text, no numbers, no letters.
+- No eyes, no faces, no symbols, no runes, no dice, no coins, no cards.
+
+THE PIECES, in this order, left to right, top to bottom:
+1. Awakening star, LIT: a small five-pointed star of warm gold with a pale highlight, 9×9 pixels in the game.
+2. Awakening star, UNLIT: the same star, an empty brass outline on a dark fill.
+3. The same two stars at 13×13 pixels.
+4. A tall parchment panel for a creature sheet: warm cream paper with a thin brass frame and small brass corners, in the same family as the light panel of 2-kit-existant.png, about 40×40 pixels in the game, its middle plain so it can be stretched.
+5. A small "new" ribbon badge without text: a short gold ribbon with notched ends, about 20×8 pixels in the game.
+6. A small round brass button with a lantern flame inside (the summon tab icon), about 14×14 pixels in the game.

@@ -1,0 +1,21 @@
+I attach 2 files:
+- 1-bible.png: the art bible of the game (palette, pixel density, hard pixel edges).
+- 2-planche.png: a sheet of 4 pixel art creatures on a flat magenta background (#FF00FF), in 2 rows of 2 square cells. Cells are numbered 1 to 4, left to right, top row first.
+
+TASK: split every creature into separate layers, so each piece can later be moved by a few pixels for an idle animation. Return 5 IMAGES, one after the other in this same answer, one per depth: image 1 holds the backmost layer of every creature, image 5 the frontmost.
+
+RULES FOR THE 5 IMAGES:
+- Exactly the same size, the same 4 cells and the same flat magenta background (#FF00FF) as 2-planche.png.
+- Every piece stays at exactly the same position, size and orientation as in 2-planche.png. Do not move, redraw, restyle, recolor or improve anything visible.
+- Complete the hidden part of each piece (the part covered by a piece in front of it) in the same style, so nothing leaves a hole when a piece moves by 2 pixels.
+- Same pixel grid, same palette, hard pixel edges, no blur, no anti-aliasing, no shadows, no glow added.
+- No text, no numbers, no grid lines.
+- Living creatures (Follets and Shadows) have NO EYES: never add any. Robots keep their eyes or visor exactly as they are.
+
+THE LAYERS OF EACH CELL, FROM BACK (1) TO FRONT (5):
+1. Armored shadow colossus with a pointed helmet and four long pink blades (living: no eyes): (1) the two far long blades, (2) the legs, (3) the armored torso, (4) the two near long blades, (5) the pointed helmet.
+2. Tall shadow mantis queen with four golden-veined wings and two golden blades (living: no eyes): (1) the four wings, (2) the lower body and the robe, (3) the torso, (4) the arms with the two golden blades, (5) the head with its crest.
+3. Massive shadow lizard with big green crystal spines on its back (living: no eyes): (1) the two far legs, (2) the tail, (3) the body with the green crystal spines, (4) the two near legs, (5) the head.
+4. Great dark dragon of rock with ruby crystal wings (living: no eyes): (1) the ruby crystal wings, (2) the tail and the far legs, (3) the body, (4) the arms and the near legs, (5) the head.
+
+If you have to stop before the last image, I will answer "continue": then go on with the next image, without redoing the previous ones.

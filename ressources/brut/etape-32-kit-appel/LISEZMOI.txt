@@ -1,0 +1,12 @@
+Étape 32 : les pièces Lanterne des nouveaux écrans. Nouvelle conversation Gemini.
+Indépendante de l'étape 31.
+
+Les cadres de rareté (fer, azur, améthyste, or), l'icône de Cire (la bougie) et celle d'Éclat existent déjà :
+il ne reste que les étoiles d'Éveil, le panneau parchemin de la fiche créature, un ruban « nouveau » et l'icône de l'Appel.
+
+1-bible.png            la bible graphique
+2-kit-existant.png     les pièces déjà en jeu, agrandies 3 fois, comme modèle
+3-ecran-equipe.png     un écran du jeu, pour le style et l'échelle
+prompt.txt             le texte à coller dans Gemini, avec les trois images jointes
+
+Ce que Gemini doit rendre : 1 planche de pièces sur fond magenta.

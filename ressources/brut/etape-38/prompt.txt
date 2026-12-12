@@ -1,0 +1,25 @@
+Generate 4 separate 16:9 images. Each image is an animation sprite sheet for ONE special attack effect of a pixel art game: 8 frames laid out in a 4×2 grid (4 columns, 2 rows), read left to right, top row then bottom row.
+
+ATTACHED FILES:
+- 1-bible.png: the art bible. Match its palette, pixel density and hard pixel edges.
+- 2-signatures.png: special effects already made for this game (one frame of each). The new ones are the SAME family, made of LIGHT and energy with no dark outline, but a little BIGGER and RICHER: these are the attacks of the evolved forms.
+- 3-combat.png: a screenshot of the battle, to show the scale and the night mood.
+- 4-creatures.png: the 4 evolved creatures that use these attacks, in the order of the sheets below.
+
+RULES FOR EVERY SHEET:
+- Pure black background (#000000) everywhere: the effects will be added on screen as light.
+- The effect stays at the same anchor point and the same scale from frame to frame, so the frames line up when played. Leave a margin: nothing touches the cell edges.
+- No grid lines, no borders, no frame numbers, no text, no creatures: only light and energy.
+- Pixel art: hard pixel edges, no blur, no smooth gradients, no anti-aliasing. Glow is drawn with pixel dithering and bright pixel clusters.
+- No eyes, no faces, no skulls, no demons, no angels, no feathered wings, no holy or heavenly beams, no symbols, no runes, no letters, no dice, no coins, no cards, no wheels, no chests, no slot reels, no rust.
+
+- 8 frames of ONE continuous animation: anticipation, build-up, peak (frames 4-5, the biggest and brightest), then dissipation to almost nothing in frame 8.
+- An effect "on the target" is centered on an invisible creature of about half the cell height; an effect "cast on itself" or "on each ally" wraps that invisible creature and leaves it readable.
+
+THE 4 SHEETS:
+1. "Éclats de verglas" (water and ice, on the target): a burst of sharp ice shards flies in from the right and shatters on the target, freezing at the peak into a crown of jagged blue-white crystals, with a thin pink ribbon of light; then the crystals crack and melt away into frost sparkles.
+2. "Linceul vert" (nature and spirit, on the target): a veil of pale green ghostly light drops over the target from above, wraps it in a spiral of thin ribbons, flashes bright green-white at the peak and leaves a floating green ring mark that fades last.
+3. "Bobine relais" (lightning, a support spirit, cast on itself): a coil of violet and gold electricity winds up around an invisible creature, then four zigzag arcs leap outward at the peak and a ring of yellow lightning pulses on the ground; sparks fade last.
+4. "Chant de la conque" (water, a healer, on each ally): a spiral of turquoise water rises from the ground like the inside of a shell, a soft wave of light rolls up over the invisible creature, then small glowing bubbles rise and pop gently; calm and soothing.
+
+If you have to stop before the last image, I will answer "continue": then go on with the next image, without redoing the previous ones.

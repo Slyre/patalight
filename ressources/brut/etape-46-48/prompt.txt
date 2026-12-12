@@ -1,0 +1,28 @@
+Generate 3 separate images for a pixel art game about small creatures of light, in this order.
+
+ATTACHED FILES:
+- 1-bible.png: the art bible. Match its palette, pixel density and hard pixel edges.
+- 2-signatures.png: effects already made for this game (light on black, no dark outline).
+- 3-lanterne.png: the hanging lantern of the game, cut out on flat magenta (#FF00FF), enlarged 8 times.
+- 4-evolution.png: one creature at its three stages, left to right, to show what an evolution looks like.
+
+RULES FOR EVERY IMAGE:
+- Pixel art: hard pixel edges, no blur, no smooth gradients, no anti-aliasing. Glow is drawn with pixel dithering and bright pixel clusters.
+- No text, no letters, no numbers, no grid lines, no borders.
+- No eyes, no faces, no skulls, no symbols, no runes, no dice, no coins, no cards, no wheels, no chests, no slot reels, no rust, no angels, no demons, no holy or heavenly beams.
+
+IMAGE 1, "evolution", a 16:9 animation sprite sheet on pure black (#000000): 12 frames in a 4×3 grid (4 columns, 3 rows), read left to right, top row first. Light only, no creature: it plays over the creature that evolves (an invisible creature of about one third of the cell height, standing on the bottom third).
+- Frames 1-3: warm golden motes drift in and spiral around the creature. Frames 4-6: the spiral tightens and the light turns from gold to pure white, a vertical column of white light grows from the ground. Frames 7-8: the column widens and grows taller (the new, bigger form), a bright white flash. Frames 9-12: rays and white motes scatter outward and fade, leaving a few golden sparkles.
+- Same anchor point in every frame (the foot of the column), nothing touches the cell edges.
+
+IMAGE 2, "the four element beacons", a 16:9 image on flat magenta (#FF00FF), split into 4 columns and 2 rows of equal cells (the cells are wider than tall: keep each lantern centered in its cell, the same size in every cell). Each column is a variant of the lantern of 3-lanterne.png, same size, same pixel density, same iron frame and glass, with a small ornament that tells its element:
+- column 1, Ember: small iron flame finials on the cap, warm orange glass;
+- column 2, Wave: a cap shaped like a little seashell, clear blue glass;
+- column 3, Sap: a thin green vine with two leaves wrapped around the frame, green glass;
+- column 4, Spark: a tiny copper coil on the cap, pale yellow glass.
+- Row 1: unlit (the glass dark and tinted). Row 2: the same lantern lit, a flame of its colour inside and a few light pixels around the glass.
+- Keep the small piece of wooden beam at the top, as in 3-lanterne.png. Same position and scale in every cell.
+
+IMAGE 3, "app icon", a square image (1:1): the lantern of 3-lanterne.png, lit with a warm golden flame, large and centered on a deep night-blue background (#1a1a31) with a few soft pixel stars and small golden motes. Simple, bold, readable at 48 pixels. Keep the lantern and its glow inside the central 80 % circle (the phone may crop the corners into a circle). No text.
+
+If you have to stop before the last image, I will answer "continue": then go on with the next image, without redoing the previous ones.

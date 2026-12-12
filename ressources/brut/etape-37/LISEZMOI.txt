@@ -1,0 +1,12 @@
+Étapes 37 et 37 bis : les spéciales signatures du lot 4 au stade 1 (Surcharge de Crépitin, Double entaille de Lamille) et les nouveaux statuts des stades 2 et 3 (Renvoi, Riposte, Sursis, Réduction des dégâts). Nouvelle conversation Gemini, un seul message.
+
+1-bible.png        la bible graphique
+2-signatures.png   les effets déjà faits, comme modèle de style
+3-combat.png       une capture du combat
+4-creatures.png    Crépitin et Lamille
+5-icones.png       les icônes de statut existantes, agrandies 8 fois
+prompt.txt         le message à coller, avec les cinq images jointes
+
+Ce que Gemini doit rendre : 7 images dans l'ordre (2 spéciales, 4 statuts animés, 1 planche de 4 icônes). S'il s'arrête, écris « continue ».
+
+Les rendus : enregistre-les sous 1.png, 2.png, 3.png… dans l'ordre de la réponse de Gemini, dans le dossier recu/ (ou envoie-les moi dans cet ordre). manifeste.json dit à quoi correspond chaque numéro : je m'en sers pour tout intégrer sans revenir vers toi.

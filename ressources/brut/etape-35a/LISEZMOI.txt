@@ -1,0 +1,12 @@
+Étape 35a : calques et poses de six lignées au stade 3. Nouvelle conversation Gemini, un seul message.
+
+1-bible.png    la bible graphique
+2-planche.png  les 6 créatures sur fond magenta, une par case (de gauche à droite, rangée du haut d'abord)
+prompt.txt     le message à coller, avec les deux images jointes
+
+Ce que Gemini doit rendre : 5 images de calques dans la même réponse. S'il s'arrête avant la 5e, écris « continue ».
+Les poses de combat ne sont plus demandées : je les fabrique depuis les calques (celles de Gemini dérivaient).
+
+Les cases : flammeche-3, givre-3, maree-3, orage-3, spectre-3, aigle-3.
+
+Les rendus : enregistre-les sous 1.png, 2.png, 3.png… dans l'ordre de la réponse de Gemini, dans le dossier recu/ (ou envoie-les moi dans cet ordre). manifeste.json dit à quoi correspond chaque numéro : je m'en sers pour tout intégrer sans revenir vers toi.

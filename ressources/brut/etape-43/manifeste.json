@@ -1,0 +1,72 @@
+{
+ "etape": "etape-43",
+ "type": "apogees",
+ "grille": {
+  "colonnes": 4,
+  "rangees": 3,
+  "images_par_planche": 12,
+  "fond": "#000000"
+ },
+ "images": [
+  {
+   "fichier": "1.png",
+   "id": "flammeche",
+   "stade": 3,
+   "nom": "Forge vivante",
+   "lecture": {
+    "ou": "camp-allie",
+    "origine": [
+     0.5,
+     0.6
+    ],
+    "echelle": 1.0,
+    "sol": false
+   }
+  },
+  {
+   "fichier": "2.png",
+   "id": "prisme",
+   "stade": 3,
+   "nom": "Sept éclats",
+   "lecture": {
+    "ou": "camp-ennemi",
+    "origine": [
+     0.5,
+     0.6
+    ],
+    "echelle": 1.0,
+    "sol": false
+   }
+  },
+  {
+   "fichier": "3.png",
+   "id": "paladin",
+   "stade": 3,
+   "nom": "Égide d'or",
+   "lecture": {
+    "ou": "camp-allie",
+    "origine": [
+     0.5,
+     0.6
+    ],
+    "echelle": 1.0,
+    "sol": false
+   }
+  },
+  {
+   "fichier": "4.png",
+   "id": "loup",
+   "stade": 3,
+   "nom": "Hallali",
+   "lecture": {
+    "ou": "camp-ennemi",
+    "origine": [
+     0.5,
+     0.6
+    ],
+    "echelle": 1.0,
+    "sol": false
+   }
+  }
+ ]
+}

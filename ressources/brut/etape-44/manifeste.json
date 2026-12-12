@@ -1,0 +1,73 @@
+{
+ "etape": "etape-44",
+ "type": "apogees",
+ "grille": {
+  "colonnes": 4,
+  "rangees": 3,
+  "images_par_planche": 12,
+  "fond": "#000000"
+ },
+ "images": [
+  {
+   "fichier": "1.png",
+   "id": "aigle",
+   "stade": 3,
+   "nom": "Ciel ouvert",
+   "lecture": {
+    "ou": "camp-allie",
+    "origine": [
+     0.5,
+     0.6
+    ],
+    "echelle": 1.0,
+    "sol": false
+   },
+   "secondaire": "la frappe sur l’ennemi qui a la plus haute ATQ rejoue l’impact de foudre des coups ordinaires"
+  },
+  {
+   "fichier": "2.png",
+   "id": "cobra",
+   "stade": 3,
+   "nom": "Crochets d'acier",
+   "lecture": {
+    "ou": "camp-ennemi",
+    "origine": [
+     0.5,
+     0.6
+    ],
+    "echelle": 1.0,
+    "sol": false
+   }
+  },
+  {
+   "fichier": "3.png",
+   "id": "braise",
+   "stade": 3,
+   "nom": "Crinière ardente",
+   "lecture": {
+    "ou": "camp-ennemi",
+    "origine": [
+     0.5,
+     0.6
+    ],
+    "echelle": 1.0,
+    "sol": false
+   }
+  },
+  {
+   "fichier": "4.png",
+   "id": "rubis",
+   "stade": 3,
+   "nom": "Cœur de rubis",
+   "lecture": {
+    "ou": "camp-ennemi",
+    "origine": [
+     0.5,
+     0.6
+    ],
+    "echelle": 1.0,
+    "sol": false
+   }
+  }
+ ]
+}

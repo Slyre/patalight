@@ -1,0 +1,98 @@
+{
+ "etape": "etape-33a",
+ "type": "calques",
+ "images": [
+  "1.png : calque 1 (de l’arrière vers l’avant)",
+  "2.png : calque 2 (de l’arrière vers l’avant)",
+  "3.png : calque 3 (de l’arrière vers l’avant)",
+  "4.png : calque 4 (de l’arrière vers l’avant)",
+  "5.png : calque 5 (de l’arrière vers l’avant)"
+ ],
+ "grille": {
+  "colonnes": 3,
+  "rangees": 2,
+  "case": 768,
+  "agrandi": 6,
+  "fond": "#FF00FF"
+ },
+ "cases": [
+  {
+   "case": 1,
+   "id": "orage",
+   "stade": 1,
+   "calques": [
+    "the violet arc and small hand on the right",
+    "the trailing violet sparks at the bottom",
+    "the white metal cloak body",
+    "the violet arc and small hand on the left",
+    "the hood with its golden core"
+   ],
+   "pose": "leaning toward the left, both arcs thrown forward, sparks streaming back"
+  },
+  {
+   "case": 2,
+   "id": "lames",
+   "stade": 1,
+   "calques": [
+    "the far pink claw-blade (right)",
+    "the smoky lower body",
+    "the torso with its pointed shoulder plates",
+    "the near pink claw-blade (left)",
+    "the hooded head"
+   ],
+   "pose": "crouched, both claw-blades raised toward the left, smoke trailing back"
+  },
+  {
+   "case": 3,
+   "id": "flammeche",
+   "stade": 2,
+   "calques": [
+    "the far arm (right)",
+    "the flame legs and the flame trail",
+    "the burning torso",
+    "the near arm (left)",
+    "the head with its glowing slit"
+   ],
+   "pose": "lunging toward the left, near fist forward, flames blown back"
+  },
+  {
+   "case": 4,
+   "id": "givre",
+   "stade": 2,
+   "calques": [
+    "the big crystal blades fanning out behind",
+    "the pink ribbons and the mist trail",
+    "the armored ice torso",
+    "the near arm with its blade",
+    "the smooth ice mask"
+   ],
+   "pose": "leaning toward the left, blade arm thrust forward, ribbons streaming back"
+  },
+  {
+   "case": 5,
+   "id": "maree",
+   "stade": 2,
+   "calques": [
+    "the far arm (right)",
+    "the flowing water trail",
+    "the water body",
+    "the near arm (left)",
+    "the shell hood with its glowing core"
+   ],
+   "pose": "reaching toward the left with both arms open, water swirling"
+  },
+  {
+   "case": 6,
+   "id": "orage",
+   "stade": 2,
+   "calques": [
+    "the far lightning blade arm",
+    "the trailing lower body",
+    "the body with the golden core",
+    "the near lightning blade arm",
+    "the pointed coil head"
+   ],
+   "pose": "leaning toward the left, both blade arms pointed forward, crackling"
+  }
+ ]
+}

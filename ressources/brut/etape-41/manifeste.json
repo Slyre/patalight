@@ -1,0 +1,75 @@
+{
+ "etape": "etape-41",
+ "type": "speciales-stade-2",
+ "grille": {
+  "colonnes": 4,
+  "rangees": 2,
+  "images_par_planche": 8,
+  "fond": "#000000"
+ },
+ "images": [
+  {
+   "fichier": "1.png",
+   "id": "lames",
+   "stade": 2,
+   "nom": "Tourbillon",
+   "lecture": {
+    "ou": "cibles",
+    "origine": [
+     0.5,
+     0.55
+    ],
+    "echelle": 0.55,
+    "sol": false,
+    "miroir": true
+   },
+   "secondaire": "chaque rebond rejoue l’impact de foudre des coups ordinaires sur l’ennemi touché"
+  },
+  {
+   "fichier": "2.png",
+   "id": "azur",
+   "stade": 2,
+   "nom": "Flamme gardienne",
+   "lecture": {
+    "ou": "allies",
+    "origine": [
+     0.5,
+     0.9
+    ],
+    "echelle": 0.6,
+    "sol": true
+   }
+  },
+  {
+   "fichier": "3.png",
+   "id": "mante",
+   "stade": 2,
+   "nom": "Double faux",
+   "lecture": {
+    "ou": "cibles",
+    "origine": [
+     0.5,
+     0.55
+    ],
+    "echelle": 0.55,
+    "sol": false,
+    "miroir": true
+   }
+  },
+  {
+   "fichier": "4.png",
+   "id": "rempart",
+   "stade": 2,
+   "nom": "Dos d'épines",
+   "lecture": {
+    "ou": "soi",
+    "origine": [
+     0.5,
+     0.9
+    ],
+    "echelle": 0.6,
+    "sol": true
+   }
+  }
+ ]
+}

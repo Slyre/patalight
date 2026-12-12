@@ -1,0 +1,11 @@
+Étapes 46, 47 et 48 : l'évolution (la lueur passe au blanc, la silhouette grandit), les quatre Phares d'élément pour l'Appel, et l'icône de l'application installable. L'icône du Cœur de lueur existe déjà : on ne la redemande pas. Nouvelle conversation Gemini, un seul message.
+
+1-bible.png        la bible graphique
+2-signatures.png   les effets déjà faits, comme modèle de style
+3-lanterne.png     la lanterne du ponton, agrandie 8 fois
+4-evolution.png    Flammèche, Braséro et Fournaise, pour montrer une évolution
+prompt.txt         le message à coller, avec les quatre images jointes
+
+Ce que Gemini doit rendre : 3 images dans l'ordre (l'évolution en 12 images, les 4 Phares éteints puis allumés, l'icône). S'il s'arrête, écris « continue ».
+
+Les rendus : enregistre-les sous 1.png, 2.png, 3.png… dans l'ordre de la réponse de Gemini, dans le dossier recu/ (ou envoie-les moi dans cet ordre). manifeste.json dit à quoi correspond chaque numéro : je m'en sers pour tout intégrer sans revenir vers toi.

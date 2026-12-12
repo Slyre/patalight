@@ -1,0 +1,11 @@
+Étapes 34 et 36 : les yeux des cinq Méchas aux stades 2 et 3. Nouvelle conversation Gemini, un seul message.
+
+1-bible.png            la bible graphique
+2-mechas-stade2.png    les cinq Méchas au stade 2 (3 en haut, 2 en bas)
+3-mechas-stade3.png    les mêmes au stade 3
+prompt.txt             le message à coller, avec les trois images jointes
+
+Ce que Gemini doit rendre : 4 images (stade 2 fermés, stade 2 touchés, stade 3 fermés, stade 3 touchés). S'il s'arrête, écris « continue ».
+Les cases, dans les deux planches : aigle, cobra, loup, paladin, prisme.
+
+Les rendus : enregistre-les sous 1.png, 2.png, 3.png… dans l'ordre de la réponse de Gemini, dans le dossier recu/ (ou envoie-les moi dans cet ordre). manifeste.json dit à quoi correspond chaque numéro : je m'en sers pour tout intégrer sans revenir vers toi.

@@ -1,0 +1,98 @@
+{
+ "etape": "etape-35a",
+ "type": "calques",
+ "images": [
+  "1.png : calque 1 (de l’arrière vers l’avant)",
+  "2.png : calque 2 (de l’arrière vers l’avant)",
+  "3.png : calque 3 (de l’arrière vers l’avant)",
+  "4.png : calque 4 (de l’arrière vers l’avant)",
+  "5.png : calque 5 (de l’arrière vers l’avant)"
+ ],
+ "grille": {
+  "colonnes": 3,
+  "rangees": 2,
+  "case": 768,
+  "agrandi": 6,
+  "fond": "#FF00FF"
+ },
+ "cases": [
+  {
+   "case": 1,
+   "id": "flammeche",
+   "stade": 3,
+   "calques": [
+    "the far arm (right)",
+    "the legs",
+    "the torso",
+    "the near arm (left)",
+    "the head with its glowing slit"
+   ],
+   "pose": "stepping toward the left, near fist raised high, flames blown back"
+  },
+  {
+   "case": 2,
+   "id": "givre",
+   "stade": 3,
+   "calques": [
+    "the floating crystal shards behind",
+    "the pink ribbons and the lower robe",
+    "the armored torso",
+    "the arms",
+    "the smooth ice mask"
+   ],
+   "pose": "leaning toward the left, one arm thrust forward, shards swept back"
+  },
+  {
+   "case": 3,
+   "id": "maree",
+   "stade": 3,
+   "calques": [
+    "the far arm and the far side of the water robe",
+    "the lower water robe",
+    "the torso",
+    "the near arm",
+    "the shell hood with its glowing core"
+   ],
+   "pose": "both arms raised toward the left, the water robe swirling"
+  },
+  {
+   "case": 4,
+   "id": "orage",
+   "stade": 3,
+   "calques": [
+    "the lightning blades in the back",
+    "the lower body",
+    "the torso",
+    "the arms",
+    "the coil head"
+   ],
+   "pose": "leaning toward the left, arms forward, blades flared"
+  },
+  {
+   "case": 5,
+   "id": "spectre",
+   "stade": 3,
+   "calques": [
+    "the two far swords",
+    "the cloak and the lower body",
+    "the torso",
+    "the two near swords",
+    "the hood with its green flame"
+   ],
+   "pose": "swept toward the left, the four swords pointing forward"
+  },
+  {
+   "case": 6,
+   "id": "aigle",
+   "stade": 3,
+   "calques": [
+    "the far wing",
+    "the tail and the legs with talons",
+    "the body",
+    "the near wing",
+    "the head with beak and eyes"
+   ],
+   "pose": "diving toward the left, wings raised, talons forward"
+  }
+ ]
+}

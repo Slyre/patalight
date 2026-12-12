@@ -1,0 +1,5 @@
+Image 1 is the game's art bible. Image 2 is an alignment grid of 4 columns by 4 rows. Draw one small object per cell, centered, on a transparent background, then remove the grid lines. Each object fits in 24x24 logical pixels, on a 96x96 logical-pixel sheet upscaled with nearest-neighbor, so the square pixels are clearly visible.
+
+In reading order: a braided wick, a smoked lantern glass, a tinderbox lighter, a small bell, a magnifying glass, a vial of dew, a coiled spring, a candle snuffer, then eight spare objects: an hourglass, a compass, a feather, a key, a plain round medallion, a seashell, a tied ribbon, a stone with a hole.
+
+Rules: true pixel art, full shapes readable at small size, 1-pixel dark outline in #0e0d1c, light from the top left, three or four colors per object taken from the palette strip of image 1. No faces, no text, no gradients, no glow halo, no anti-aliasing.

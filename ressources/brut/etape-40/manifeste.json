@@ -1,0 +1,76 @@
+{
+ "etape": "etape-40",
+ "type": "speciales-stade-2",
+ "grille": {
+  "colonnes": 4,
+  "rangees": 2,
+  "images_par_planche": 8,
+  "fond": "#000000"
+ },
+ "images": [
+  {
+   "fichier": "1.png",
+   "id": "aigle",
+   "stade": 2,
+   "nom": "Vol d'escorte",
+   "lecture": {
+    "ou": "allies",
+    "origine": [
+     0.5,
+     0.9
+    ],
+    "echelle": 0.6,
+    "sol": true
+   }
+  },
+  {
+   "fichier": "2.png",
+   "id": "cobra",
+   "stade": 2,
+   "nom": "Capuchon d'alerte",
+   "lecture": {
+    "ou": "cibles",
+    "origine": [
+     0.5,
+     0.55
+    ],
+    "echelle": 0.55,
+    "sol": false,
+    "miroir": true
+   }
+  },
+  {
+   "fichier": "3.png",
+   "id": "braise",
+   "stade": 2,
+   "nom": "Ruban de flammes",
+   "lecture": {
+    "ou": "cibles",
+    "origine": [
+     0.5,
+     0.55
+    ],
+    "echelle": 0.55,
+    "sol": false,
+    "miroir": true
+   }
+  },
+  {
+   "fichier": "4.png",
+   "id": "rubis",
+   "stade": 2,
+   "nom": "Hérisse-rubis",
+   "lecture": {
+    "ou": "cibles",
+    "origine": [
+     0.5,
+     0.55
+    ],
+    "echelle": 0.55,
+    "sol": false,
+    "miroir": true
+   },
+   "secondaire": "la Riposte que Carmagol se donne passe par l’animation du statut (étape 37, image 4), teintée onde"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+I attach 2 files:
+- 1-bible.png: the art bible of the game (palette, pixel density, hard pixel edges).
+- 2-planche.png: a sheet of 6 pixel art creatures on a flat magenta background (#FF00FF), in 2 rows of 3 square cells. Cells are numbered 1 to 6, left to right, top row first.
+
+TASK: split every creature into separate layers, so each piece can later be moved by a few pixels for an idle animation. Return 5 IMAGES, one after the other in this same answer, one per depth: image 1 holds the backmost layer of every creature, image 5 the frontmost.
+
+RULES FOR THE 5 IMAGES:
+- Exactly the same size, the same 6 cells and the same flat magenta background (#FF00FF) as 2-planche.png.
+- Every piece stays at exactly the same position, size and orientation as in 2-planche.png. Do not move, redraw, restyle, recolor or improve anything visible.
+- Complete the hidden part of each piece (the part covered by a piece in front of it) in the same style, so nothing leaves a hole when a piece moves by 2 pixels.
+- Same pixel grid, same palette, hard pixel edges, no blur, no anti-aliasing, no shadows, no glow added.
+- No text, no numbers, no grid lines.
+- Living creatures (Follets and Shadows) have NO EYES: never add any. Robots keep their eyes or visor exactly as they are.
+
+THE LAYERS OF EACH CELL, FROM BACK (1) TO FRONT (5):
+1. Small hooded spark of white metal, a round golden core instead of a face, violet electric arcs (living: no eyes): (1) the violet arc and small hand on the right, (2) the trailing violet sparks at the bottom, (3) the white metal cloak body, (4) the violet arc and small hand on the left, (5) the hood with its golden core.
+2. Small smoky shadow with pointed shoulder plates and two pink claw-blades (living: no eyes): (1) the far pink claw-blade (right), (2) the smoky lower body, (3) the torso with its pointed shoulder plates, (4) the near pink claw-blade (left), (5) the hooded head.
+3. Walking golem of living flame (living: no eyes; the glowing slit in the head is fire, not eyes): (1) the far arm (right), (2) the flame legs and the flame trail, (3) the burning torso, (4) the near arm (left), (5) the head with its glowing slit.
+4. Spectral ice knight bristling with crystal blades, smooth ice mask, pink ribbons, mist trail (living: no eyes): (1) the big crystal blades fanning out behind, (2) the pink ribbons and the mist trail, (3) the armored ice torso, (4) the near arm with its blade, (5) the smooth ice mask.
+5. Water spirit with a shell hood and a glowing core, flowing water body (living: no eyes): (1) the far arm (right), (2) the flowing water trail, (3) the water body, (4) the near arm (left), (5) the shell hood with its glowing core.
+6. Floating spirit with a pointed coil head, a golden core at the neck, arms of lightning blades (living: no eyes): (1) the far lightning blade arm, (2) the trailing lower body, (3) the body with the golden core, (4) the near lightning blade arm, (5) the pointed coil head.
+
+If you have to stop before the last image, I will answer "continue": then go on with the next image, without redoing the previous ones.

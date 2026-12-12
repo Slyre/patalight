@@ -1,0 +1,76 @@
+{
+ "etape": "etape-39",
+ "type": "speciales-stade-2",
+ "grille": {
+  "colonnes": 4,
+  "rangees": 2,
+  "images_par_planche": 8,
+  "fond": "#000000"
+ },
+ "images": [
+  {
+   "fichier": "1.png",
+   "id": "flammeche",
+   "stade": 2,
+   "nom": "Gueule du brasero",
+   "lecture": {
+    "ou": "soi",
+    "origine": [
+     0.5,
+     0.9
+    ],
+    "echelle": 0.6,
+    "sol": true
+   }
+  },
+  {
+   "fichier": "2.png",
+   "id": "prisme",
+   "stade": 2,
+   "nom": "Lance réfractée",
+   "lecture": {
+    "ou": "cibles",
+    "origine": [
+     0.5,
+     0.55
+    ],
+    "echelle": 0.55,
+    "sol": false,
+    "miroir": true
+   }
+  },
+  {
+   "fichier": "3.png",
+   "id": "paladin",
+   "stade": 2,
+   "nom": "Charge du serment",
+   "lecture": {
+    "ou": "cibles",
+    "origine": [
+     0.5,
+     0.55
+    ],
+    "echelle": 0.55,
+    "sol": false,
+    "miroir": true
+   },
+   "secondaire": "après la frappe, Rempart doré (étape 30) se rejoue sur Chevalor pour la Provocation et le Bouclier"
+  },
+  {
+   "fichier": "4.png",
+   "id": "loup",
+   "stade": 2,
+   "nom": "Traque",
+   "lecture": {
+    "ou": "cibles",
+    "origine": [
+     0.5,
+     0.55
+    ],
+    "echelle": 0.55,
+    "sol": false,
+    "miroir": true
+   }
+  }
+ ]
+}

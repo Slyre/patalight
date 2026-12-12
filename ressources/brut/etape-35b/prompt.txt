@@ -1,0 +1,23 @@
+I attach 2 files:
+- 1-bible.png: the art bible of the game (palette, pixel density, hard pixel edges).
+- 2-planche.png: a sheet of 6 pixel art creatures on a flat magenta background (#FF00FF), in 2 rows of 3 square cells. Cells are numbered 1 to 6, left to right, top row first.
+
+TASK: split every creature into separate layers, so each piece can later be moved by a few pixels for an idle animation. Return 5 IMAGES, one after the other in this same answer, one per depth: image 1 holds the backmost layer of every creature, image 5 the frontmost.
+
+RULES FOR THE 5 IMAGES:
+- Exactly the same size, the same 6 cells and the same flat magenta background (#FF00FF) as 2-planche.png.
+- Every piece stays at exactly the same position, size and orientation as in 2-planche.png. Do not move, redraw, restyle, recolor or improve anything visible.
+- Complete the hidden part of each piece (the part covered by a piece in front of it) in the same style, so nothing leaves a hole when a piece moves by 2 pixels.
+- Same pixel grid, same palette, hard pixel edges, no blur, no anti-aliasing, no shadows, no glow added.
+- No text, no numbers, no grid lines.
+- Living creatures (Follets and Shadows) have NO EYES: never add any. Robots keep their eyes or visor exactly as they are.
+
+THE LAYERS OF EACH CELL, FROM BACK (1) TO FRONT (5):
+1. Huge white robot cobra with spikes on its hood and open steel jaws (robot: keep its eyes): (1) the tail, (2) the coils, (3) the neck, (4) the hood with its spikes, (5) the head with open jaws and eyes.
+2. Great white robot wolf with blue crystal spikes on its back and a crystal flame tail (robot: keep its eyes): (1) the two far legs, (2) the tail with its crystal flame, (3) the body with the crystals, (4) the two near legs, (5) the head with its blue eyes.
+3. Tall golden robot knight with golden wing plates, a sword (left) and a big shield (right of the image) (robot: keep its visor): (1) the golden wing plates behind, (2) the legs, (3) the torso, (4) the arm with the sword and the arm with the shield, (5) the helmet with its visor.
+4. Tall crystal robot lancer with pink and violet crystal wings and a crystal lance (robot: keep its eyes): (1) the crystal wings, (2) the legs and the cape, (3) the torso, (4) the arms with the crystal lance, (5) the head.
+5. Dark shadow knight with great wings of blue light shards (living: no eyes): (1) the wings of blue light shards, (2) the legs, (3) the torso, (4) the arms, (5) the helmet.
+6. Great dark fire serpent-dragon with a flame mane (living: no eyes): (1) the burning tail tip, (2) the back coils, (3) the front coils, (4) the neck, (5) the dragon head with its flame mane.
+
+If you have to stop before the last image, I will answer "continue": then go on with the next image, without redoing the previous ones.

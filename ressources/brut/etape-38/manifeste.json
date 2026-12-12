@@ -1,0 +1,75 @@
+{
+ "etape": "etape-38",
+ "type": "speciales-stade-2",
+ "grille": {
+  "colonnes": 4,
+  "rangees": 2,
+  "images_par_planche": 8,
+  "fond": "#000000"
+ },
+ "images": [
+  {
+   "fichier": "1.png",
+   "id": "givre",
+   "stade": 2,
+   "nom": "Éclats de verglas",
+   "lecture": {
+    "ou": "cibles",
+    "origine": [
+     0.5,
+     0.55
+    ],
+    "echelle": 0.55,
+    "sol": false,
+    "miroir": true
+   }
+  },
+  {
+   "fichier": "2.png",
+   "id": "spectre",
+   "stade": 2,
+   "nom": "Linceul vert",
+   "lecture": {
+    "ou": "cibles",
+    "origine": [
+     0.5,
+     0.55
+    ],
+    "echelle": 0.55,
+    "sol": false,
+    "miroir": true
+   }
+  },
+  {
+   "fichier": "3.png",
+   "id": "orage",
+   "stade": 2,
+   "nom": "Bobine relais",
+   "lecture": {
+    "ou": "soi",
+    "origine": [
+     0.5,
+     0.9
+    ],
+    "echelle": 0.6,
+    "sol": true
+   },
+   "secondaire": "l’arc qui frappe la colonne avant ennemie rejoue l’impact de foudre des coups ordinaires (étape 18) sur chaque ennemi touché"
+  },
+  {
+   "fichier": "4.png",
+   "id": "maree",
+   "stade": 2,
+   "nom": "Chant de la conque",
+   "lecture": {
+    "ou": "allies",
+    "origine": [
+     0.5,
+     0.9
+    ],
+    "echelle": 0.6,
+    "sol": true
+   }
+  }
+ ]
+}

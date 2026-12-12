@@ -1,0 +1,72 @@
+{
+ "etape": "etape-45",
+ "type": "apogees",
+ "grille": {
+  "colonnes": 4,
+  "rangees": 3,
+  "images_par_planche": 12,
+  "fond": "#000000"
+ },
+ "images": [
+  {
+   "fichier": "1.png",
+   "id": "lames",
+   "stade": 3,
+   "nom": "Lames en cascade",
+   "lecture": {
+    "ou": "camp-ennemi",
+    "origine": [
+     0.5,
+     0.6
+    ],
+    "echelle": 1.0,
+    "sol": false
+   }
+  },
+  {
+   "fichier": "2.png",
+   "id": "azur",
+   "stade": 3,
+   "nom": "Veille éternelle",
+   "lecture": {
+    "ou": "camp-allie",
+    "origine": [
+     0.5,
+     0.6
+    ],
+    "echelle": 1.0,
+    "sol": false
+   }
+  },
+  {
+   "fichier": "3.png",
+   "id": "mante",
+   "stade": 3,
+   "nom": "Embuscade",
+   "lecture": {
+    "ou": "camp-ennemi",
+    "origine": [
+     0.5,
+     0.6
+    ],
+    "echelle": 1.0,
+    "sol": false
+   }
+  },
+  {
+   "fichier": "4.png",
+   "id": "rempart",
+   "stade": 3,
+   "nom": "Bastion vivant",
+   "lecture": {
+    "ou": "camp-allie",
+    "origine": [
+     0.5,
+     0.6
+    ],
+    "echelle": 1.0,
+    "sol": false
+   }
+  }
+ ]
+}

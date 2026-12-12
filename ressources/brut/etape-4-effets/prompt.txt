@@ -1,0 +1,5 @@
+Image 1 is the game's art bible. Image 2 is an alignment grid of 4 columns by 4 rows. Draw one combat effect per cell, centered, on a transparent background, then remove the grid lines. Each effect fits in 24x24 logical pixels, on a 96x96 logical-pixel sheet upscaled with nearest-neighbor, so the square pixels are clearly visible.
+
+In reading order: an impact burst, a spark, a small flame, a water drop, a leaf, a lightning bolt, a glowing healing leaf, a shield bubble, a stun star, a curl of smoke, a dust cloud, a shockwave ring, an arrow pointing up, an arrow pointing down, a firefly, a light fading out in three steps.
+
+Rules: true pixel art on a crisp grid, 1-pixel dark outline in #0e0d1c except for pure light effects, only colors from the palette strip of image 1. No text, no gradients, no soft glow, no anti-aliasing.

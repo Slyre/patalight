@@ -1,0 +1,25 @@
+Generate 4 separate 16:9 images. Each image is an animation sprite sheet for ONE special attack effect of a pixel art game: 8 frames laid out in a 4×2 grid (4 columns, 2 rows), read left to right, top row then bottom row.
+
+ATTACHED FILES:
+- 1-bible.png: the art bible. Match its palette, pixel density and hard pixel edges.
+- 2-signatures.png: special effects already made for this game (one frame of each). The new ones are the SAME family, made of LIGHT and energy with no dark outline, but a little BIGGER and RICHER: these are the attacks of the evolved forms.
+- 3-combat.png: a screenshot of the battle, to show the scale and the night mood.
+- 4-creatures.png: the 4 evolved creatures that use these attacks, in the order of the sheets below.
+
+RULES FOR EVERY SHEET:
+- Pure black background (#000000) everywhere: the effects will be added on screen as light.
+- The effect stays at the same anchor point and the same scale from frame to frame, so the frames line up when played. Leave a margin: nothing touches the cell edges.
+- No grid lines, no borders, no frame numbers, no text, no creatures: only light and energy.
+- Pixel art: hard pixel edges, no blur, no smooth gradients, no anti-aliasing. Glow is drawn with pixel dithering and bright pixel clusters.
+- No eyes, no faces, no skulls, no demons, no angels, no feathered wings, no holy or heavenly beams, no symbols, no runes, no letters, no dice, no coins, no cards, no wheels, no chests, no slot reels, no rust.
+
+- 8 frames of ONE continuous animation: anticipation, build-up, peak (frames 4-5, the biggest and brightest), then dissipation to almost nothing in frame 8.
+- An effect "on the target" is centered on an invisible creature of about half the cell height; an effect "cast on itself" or "on each ally" wraps that invisible creature and leaves it readable.
+
+THE 4 SHEETS:
+1. "Gueule du brasero" (fire, a protector, cast on itself): the ground cracks into a ring of glowing coals around an invisible creature, a protective circle of orange flames rises tall at the peak with embers, then sinks back to glowing cinders.
+2. "Lance réfractée" (lightning and crystal, on the target): a long thin crystal lance of violet-white light thrusts in from the right, pierces through the center and splits behind it into prismatic rays of every colour, crystal shards fly, then fade.
+3. "Charge du serment" (fire, a robot knight, on the target): a plain kite-shaped shield of golden light (no emblem) slams into the target, a golden shockwave ring bursts out from the impact with small embers, then the light breaks into a few hexagonal golden plates that fade.
+4. "Traque" (water and ice, a robot wolf, on the target): a lunging trail of three icy blue afterimages closes in from the right, three claw streaks rake the target, a sharp white impact star at the peak, then a spray of frost.
+
+If you have to stop before the last image, I will answer "continue": then go on with the next image, without redoing the previous ones.

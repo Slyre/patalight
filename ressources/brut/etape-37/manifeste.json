@@ -1,0 +1,72 @@
+{
+ "etape": "etape-37",
+ "type": "speciales-lot-4-et-statuts",
+ "grille": {
+  "colonnes": 4,
+  "rangees": 2,
+  "images_par_planche": 8,
+  "fond": "#000000"
+ },
+ "images": [
+  {
+   "fichier": "1.png",
+   "id": "orage",
+   "stade": 1,
+   "nom": "Surcharge",
+   "lecture": {
+    "ou": "soi",
+    "origine": [
+     0.5,
+     0.9
+    ],
+    "echelle": 0.6,
+    "sol": true
+   }
+  },
+  {
+   "fichier": "2.png",
+   "id": "lames",
+   "stade": 1,
+   "nom": "Double entaille",
+   "lecture": {
+    "ou": "cibles",
+    "origine": [
+     0.5,
+     0.55
+    ],
+    "echelle": 0.55,
+    "sol": false,
+    "miroir": true
+   },
+   "secondaire": "chaque rebond rejoue l’impact de foudre des coups ordinaires sur l’ennemi touché"
+  },
+  {
+   "fichier": "3.png",
+   "statut": "renvoi"
+  },
+  {
+   "fichier": "4.png",
+   "statut": "riposte",
+   "teinte": "braise pour Forge vivante, onde pour Hérisse-rubis"
+  },
+  {
+   "fichier": "5.png",
+   "statut": "sursis"
+  },
+  {
+   "fichier": "6.png",
+   "statut": "reduction"
+  },
+  {
+   "fichier": "7.png",
+   "icones": [
+    "statut-renvoi",
+    "statut-riposte",
+    "statut-sursis",
+    "statut-reduction"
+   ],
+   "fond": "#000000",
+   "fixe": true
+  }
+ ]
+}

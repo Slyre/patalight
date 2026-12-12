@@ -1,0 +1,53 @@
+{
+ "etape": "etape-46-48",
+ "type": "evolution-phares-icone",
+ "images": [
+  {
+   "fichier": "1.png",
+   "quoi": "evolution",
+   "grille": {
+    "colonnes": 4,
+    "rangees": 3,
+    "images_par_planche": 12,
+    "fond": "#000000"
+   },
+   "lecture": {
+    "ou": "soi",
+    "origine": [
+     0.5,
+     0.9
+    ],
+    "sol": true
+   }
+  },
+  {
+   "fichier": "2.png",
+   "quoi": "phares",
+   "grille": {
+    "colonnes": 4,
+    "rangees": 2,
+    "fond": "#FF00FF"
+   },
+   "colonnes": [
+    "braise",
+    "onde",
+    "seve",
+    "foudre"
+   ],
+   "rangees": [
+    "eteint",
+    "allume"
+   ],
+   "nettoyage": "franges roses du halo, comme fanal.png"
+  },
+  {
+   "fichier": "3.png",
+   "quoi": "icone",
+   "tailles": [
+    192,
+    512
+   ],
+   "zone_sure": 0.8
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "etape": "etape-42",
+ "type": "apogees",
+ "grille": {
+  "colonnes": 4,
+  "rangees": 3,
+  "images_par_planche": 12,
+  "fond": "#000000"
+ },
+ "images": [
+  {
+   "fichier": "1.png",
+   "id": "givre",
+   "stade": 3,
+   "nom": "Hiver souverain",
+   "lecture": {
+    "ou": "camp-ennemi",
+    "origine": [
+     0.5,
+     0.6
+    ],
+    "echelle": 1.0,
+    "sol": false
+   }
+  },
+  {
+   "fichier": "2.png",
+   "id": "spectre",
+   "stade": 3,
+   "nom": "Ronde des quatre épées",
+   "lecture": {
+    "ou": "camp-ennemi",
+    "origine": [
+     0.5,
+     0.6
+    ],
+    "echelle": 1.0,
+    "sol": false
+   }
+  },
+  {
+   "fichier": "3.png",
+   "id": "orage",
+   "stade": 3,
+   "nom": "Grand circuit",
+   "lecture": {
+    "ou": "camp-allie",
+    "origine": [
+     0.5,
+     0.6
+    ],
+    "echelle": 1.0,
+    "sol": false
+   },
+   "secondaire": "la perte d’énergie de chaque ennemi rejoue l’effet « énergie » des statuts, en baisse"
+  },
+  {
+   "fichier": "4.png",
+   "id": "maree",
+   "stade": 3,
+   "nom": "Grande marée",
+   "lecture": {
+    "ou": "camp-allie",
+    "origine": [
+     0.5,
+     0.6
+    ],
+    "echelle": 1.0,
+    "sol": false
+   }
+  }
+ ]
+}

@@ -1,0 +1,72 @@
+{
+ "etape": "etape-35c",
+ "type": "calques",
+ "images": [
+  "1.png : calque 1 (de l’arrière vers l’avant)",
+  "2.png : calque 2 (de l’arrière vers l’avant)",
+  "3.png : calque 3 (de l’arrière vers l’avant)",
+  "4.png : calque 4 (de l’arrière vers l’avant)",
+  "5.png : calque 5 (de l’arrière vers l’avant)"
+ ],
+ "grille": {
+  "colonnes": 2,
+  "rangees": 2,
+  "case": 768,
+  "agrandi": 6,
+  "fond": "#FF00FF"
+ },
+ "cases": [
+  {
+   "case": 1,
+   "id": "lames",
+   "stade": 3,
+   "calques": [
+    "the two far long blades",
+    "the legs",
+    "the armored torso",
+    "the two near long blades",
+    "the pointed helmet"
+   ],
+   "pose": "four blades crossed toward the left, leaning forward"
+  },
+  {
+   "case": 2,
+   "id": "mante",
+   "stade": 3,
+   "calques": [
+    "the four wings",
+    "the lower body and the robe",
+    "the torso",
+    "the arms with the two golden blades",
+    "the head with its crest"
+   ],
+   "pose": "reared up, both golden blades raised toward the left"
+  },
+  {
+   "case": 3,
+   "id": "rempart",
+   "stade": 3,
+   "calques": [
+    "the two far legs",
+    "the tail",
+    "the body with the green crystal spines",
+    "the two near legs",
+    "the head"
+   ],
+   "pose": "lowered toward the left, spines raised, ready to charge"
+  },
+  {
+   "case": 4,
+   "id": "rubis",
+   "stade": 3,
+   "calques": [
+    "the ruby crystal wings",
+    "the tail and the far legs",
+    "the body",
+    "the arms and the near legs",
+    "the head"
+   ],
+   "pose": "rearing toward the left, wings spread, claws forward"
+  }
+ ]
+}

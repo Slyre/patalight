@@ -1,0 +1,98 @@
+{
+ "etape": "etape-33c",
+ "type": "calques",
+ "images": [
+  "1.png : calque 1 (de l’arrière vers l’avant)",
+  "2.png : calque 2 (de l’arrière vers l’avant)",
+  "3.png : calque 3 (de l’arrière vers l’avant)",
+  "4.png : calque 4 (de l’arrière vers l’avant)",
+  "5.png : calque 5 (de l’arrière vers l’avant)"
+ ],
+ "grille": {
+  "colonnes": 3,
+  "rangees": 2,
+  "case": 768,
+  "agrandi": 6,
+  "fond": "#FF00FF"
+ },
+ "cases": [
+  {
+   "case": 1,
+   "id": "azur",
+   "stade": 2,
+   "calques": [
+    "the far arm with its crystals (right)",
+    "the legs",
+    "the torso with the shoulder crystals",
+    "the near arm with its crystals (left)",
+    "the helmet"
+   ],
+   "pose": "leaning toward the left, near arm raised, crystals glowing"
+  },
+  {
+   "case": 2,
+   "id": "braise",
+   "stade": 2,
+   "calques": [
+    "the burning tail tip",
+    "the back coil",
+    "the front coil",
+    "the raised neck",
+    "the head with its flame crest"
+   ],
+   "pose": "neck drawn back then striking toward the left, flames flaring"
+  },
+  {
+   "case": 3,
+   "id": "lames",
+   "stade": 2,
+   "calques": [
+    "the two far arms with their blades",
+    "the legs",
+    "the torso",
+    "the two near arms with their blades",
+    "the pointed helmet"
+   ],
+   "pose": "four blades raised and crossed toward the left, leaning forward"
+  },
+  {
+   "case": 4,
+   "id": "mante",
+   "stade": 2,
+   "calques": [
+    "the far wings and the far scythe arm",
+    "the legs",
+    "the body and the abdomen",
+    "the near scythe arm",
+    "the head with its antennae"
+   ],
+   "pose": "reared up, both scythes raised toward the left"
+  },
+  {
+   "case": 5,
+   "id": "rempart",
+   "stade": 2,
+   "calques": [
+    "the two far legs",
+    "the tail",
+    "the body with its spines",
+    "the two near legs",
+    "the head"
+   ],
+   "pose": "crouched low toward the left, spines raised"
+  },
+  {
+   "case": 6,
+   "id": "rubis",
+   "stade": 2,
+   "calques": [
+    "the far arm (right)",
+    "the legs",
+    "the torso with its ruby spikes",
+    "the near arm (left)",
+    "the head"
+   ],
+   "pose": "stepping toward the left, near fist raised, spikes glowing"
+  }
+ ]
+}

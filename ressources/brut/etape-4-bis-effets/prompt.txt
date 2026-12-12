@@ -1,0 +1,11 @@
+Image 1 is the game's art bible. Image 2 shows one of the game's creatures: copy the look of its energy (crackling arcs, glowing core, bright pixels with no outline). Image 3 is an alignment grid of 4 columns by 4 rows. Draw one combat effect per cell, centered, on a transparent background, then remove the grid lines. Each effect fits in 24x24 logical pixels, on a 96x96 logical-pixel sheet upscaled with nearest-neighbor, so the square pixels are clearly visible.
+
+These are not icons and not objects: they are bursts of light and energy caught in motion, the "Lueur" of the game. Each one has a white-hot core, two or three bright tones around it, and NO dark outline.
+
+In reading order:
+Row 1: a white impact burst with sharp rays; a slash streak (a curved white arc); a burst of orange embers flying outward; a splash of cyan water droplets.
+Row 2: a swirl of green glowing spores; a jagged violet lightning arc; a rising column of soft green healing light motes; a hexagonal cyan energy barrier.
+Row 3: a ring of three small yellow stars spinning; a thin wisp of grey-violet smoke; a puff of pale dust kicked from the ground; an expanding white shockwave ring seen from the side.
+Row 4: three stacked green chevrons pointing up; three stacked red chevrons pointing down; a single glowing golden mote with a short trail; a golden light shrinking and fading in three steps from left to right.
+
+Rules: true pixel art on a crisp grid, only colors from the palette strip of image 1, no dark outlines, no gradients, no soft blur, no anti-aliasing, no text. No insects, no leaves drawn as objects.

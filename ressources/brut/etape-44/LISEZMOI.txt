@@ -1,0 +1,11 @@
+Étape 44 : les Apogées du stade 3 de Ciel ouvert, Crochets d'acier, Crinière ardente, Cœur de rubis. Nouvelle conversation Gemini, un seul message.
+
+1-bible.png        la bible graphique
+2-signatures.png   les effets déjà faits, comme modèle de style
+3-combat.png       une capture du combat, pour l'échelle et l'ambiance
+4-creatures.png    les 4 créatures au stade 3, dans l'ordre des planches
+prompt.txt         le message à coller, avec les quatre images jointes
+
+Ce que Gemini doit rendre : 4 planches de 12 images (grille 4 × 3), dans l'ordre. S'il s'arrête, écris « continue ».
+
+Les rendus : enregistre-les sous 1.png, 2.png, 3.png… dans l'ordre de la réponse de Gemini, dans le dossier recu/ (ou envoie-les moi dans cet ordre). manifeste.json dit à quoi correspond chaque numéro : je m'en sers pour tout intégrer sans revenir vers toi.
