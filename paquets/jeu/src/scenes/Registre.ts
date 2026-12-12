@@ -408,7 +408,7 @@ export class Registre extends Phaser.Scene {
       this.boutonsFiche.push(b);
     }
     if (possede.eclats >= eclatsJusquACinq(possede) && eveil < APPEL.coutEveil.length) {
-      ajouter(texte(this, x0, FICHE.y + 171, 'Les 5 étoiles sont payées : les doublons donnent de la Cire', { couleur: C.parchemin[1]!, police: 'etiquette' }, [0, 0.5]).setDepth(P + 2));
+      ajouter(texte(this, x0, FICHE.y + 171, 'Assez d’Éclats pour les 5 étoiles', { couleur: C.parchemin[1]!, police: 'etiquette' }, [0, 0.5]).setDepth(P + 2));
     } else if (eveil >= APPEL.coutEveil.length) {
       ajouter(texte(this, x0, FICHE.y + 171, 'Éveil complet : les doublons donnent de la Cire', { couleur: C.parchemin[1]!, police: 'etiquette' }, [0, 0.5]).setDepth(P + 2));
     }

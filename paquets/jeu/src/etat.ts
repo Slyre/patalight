@@ -1,4 +1,4 @@
-import { nouvellePartie, type EtatDePartie } from '@patalight/coeur';
+import { nouvellePartie, TOUTES_LES_BRELOQUES, type EtatDePartie } from '@patalight/coeur';
 import { creatures, equipeDeDepart, type CaseDeFormation } from '@patalight/donnees';
 import type { ResumeDAbsence } from './absence';
 
@@ -44,7 +44,7 @@ const equipeDemandee = params.get('equipe')?.split(',').filter(Boolean).slice(0,
 
 // une partie d'essai (captures, démo) possède toutes les créatures en jeu ; une vraie partie, les trois de départ
 // (?sauvegarde en fait une vraie partie, comme pour la persistance)
-const essai = !params.has('sauvegarde') && ['capture', 'etape', 'flamme', 'equipe', 'demo'].some((k) => params.has(k));
+const essai = !params.has('sauvegarde') && ['capture', 'etape', 'flamme', 'equipe', 'demo', 'vitrine'].some((k) => params.has(k));
 const depart = essai ? creatures.map((c) => c.id) : equipeDeDepart.map(([id]) => id);
 const graine = essai ? 1 : (globalThis.crypto?.getRandomValues(new Uint32Array(1))[0] ?? Date.now()) >>> 0;
 
@@ -54,8 +54,27 @@ function equipeInitiale(): CaseDeFormation[] {
   return demandee && demandee.length > 0 ? demandee : equipeDeDepart.map((c) => [...c] as CaseDeFormation);
 }
 
+/**
+ * ?vitrine : une partie d'essai où tout se voit (audits visuels) — la Route finie, Flamme 60, toutes les créatures
+ * avec leurs deux variantes et de quoi s'éveiller, 999 Cœurs pour faire évoluer, deux exemplaires de chaque breloque,
+ * de la Cire pour des centaines d'Appels. Rien n'est sauvegardé.
+ */
+function partieDeVitrine(): EtatDePartie {
+  const p = nouvellePartie(depart, graine);
+  return {
+    ...p,
+    flamme: Math.max(60, flammeDemandee),
+    franchies: 30,
+    lueur: 500_000,
+    cire: 100_000,
+    coeurs: 999,
+    breloques: Object.fromEntries(TOUTES_LES_BRELOQUES.map((b) => [b, 2])) as EtatDePartie['breloques'],
+    collection: Object.fromEntries(Object.entries(p.collection).map(([id, c]) => [id, { ...c, eclats: 15, variantes: ['autre-lueur', 'prisme'] }])),
+  };
+}
+
 export const etat: EtatDuJeu = {
-  partie: { ...nouvellePartie(depart, graine), flamme: flammeDemandee, franchies: etapeDemandee },
+  partie: params.has('vitrine') ? partieDeVitrine() : { ...nouvellePartie(depart, graine), flamme: flammeDemandee, franchies: etapeDemandee },
   etape: 0,
   // une partie neuve n'enchaîne pas : on lance soi-même les premiers combats (la Route le propose après 1-3) ;
   // ?demo enchaîne d'office (elle filme le chapitre seule)

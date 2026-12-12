@@ -15,7 +15,7 @@ import { absenceDepuis, depuisSauvegarde, lireSauvegarde, SauvegardeIllisible, v
 const CLE = 'patalight.sauvegarde';
 const params = new URLSearchParams(window.location.search);
 // ?sauvegarde force la vraie sauvegarde même avec ?capture (essais de la sauvegarde)
-export const EPHEMERE = !params.has('sauvegarde') && ['capture', 'etape', 'flamme', 'equipe', 'demo'].some((p) => params.has(p));
+export const EPHEMERE = !params.has('sauvegarde') && ['capture', 'etape', 'flamme', 'equipe', 'demo', 'vitrine'].some((p) => params.has(p));
 
 /** Une absence plus courte ne mérite pas d'être racontée. */
 const ABSENCE_A_RACONTER = 60 * 1000;

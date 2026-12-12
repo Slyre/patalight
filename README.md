@@ -49,7 +49,7 @@ npm run -s outil -- simuler --stade 2   # l'équilibrage : chaque créature doit
 npm run -s outil -- sortie --stade 1 --flamme 30 --graine 7   # le critère W : la meilleure équipe a-t-elle un contre ?
 ```
 
-Adresses utiles en développement : `?capture` (horloge pilotable, aucune sauvegarde), `?scene=atelier` (l'Atelier des créatures), `?etape=N&flamme=F&equipe=a,b,c` (partie d'essai).
+Adresses utiles en développement : `?capture` (horloge pilotable, aucune sauvegarde), `?scene=atelier` (l'Atelier des créatures), `?etape=N&flamme=F&equipe=a,b,c` (partie d’essai), `?vitrine` (tout est ouvert : Route finie, Flamme 60, variantes, breloques, 999 Cœurs pour faire évoluer ; rien n’est sauvegardé).
 
 ## Les paquets
 
