@@ -1,0 +1,39 @@
+Generate 6 separate 16:9 pixel art sprite sheets. Each image must show ONE distinct 3-stage evolution line: 3 creatures side by side in a single row, from a small Rookie on the far left, to a medium Champion in the middle, to a large Mega on the far right.
+
+ATTACHED REFERENCES (use each one only for what is stated):
+- style-follets-givre.png and style-follets-spectre.png: STYLE references for images 1 to 3 (Follets family). Match their pixel art rendering, outline, shading and scale exactly, but design completely new creatures that do not copy them.
+- style-mechas-paladin.png and style-mechas-prisme.png: STYLE references for images 4 to 6 (Méchas family). Match their pixel art rendering, outline, shading and scale exactly, but design completely new robots that do not copy them.
+- design-loup.png: DESIGN reference for the Mega of image 4.
+- design-aigle.png: DESIGN reference for the Mega of image 5.
+- design-cobra.png: DESIGN reference for the Mega of image 6.
+The design references are illustrations: redraw them in the pixel art style of the style references, never in their illustrated style.
+
+GLOBAL DESIGN & ART DIRECTION (all 6 images):
+- Original digital monsters with the sharp, dynamic, asymmetrical silhouettes of Digimon design, without resembling any existing Digimon, Pokémon, Zoids, Transformers or Gundam character.
+- Each stage keeps the core shape, colors and signature feature of the previous stage, then adds size, armor and detail, so the line reads at a glance.
+- Clean, modern, vibrant aesthetic: NO rust, NO grunge, NO dirty scrap-punk, NO dull brown palettes.
+- NO demons and NO angels: no horns combined with bat wings, no demonic faces or grins, no halos, no feathered wings.
+
+EYES (strict):
+- Images 1 to 3 (elemental wisps): NO eyes at all, not even glowing dots or slits. Faces are smooth masks, empty dark hoods or glowing cores.
+- Images 4 to 6 (robots): eyes as sharp glowing anime-style robot eyes or a slit visor, intense, never cute or round.
+
+GLOBAL PIXEL ART TECHNICAL RULES (strict, all 6 images):
+- Authentic pixel art on a 128x128 grid per creature, upscaled cleanly with nearest-neighbor (clearly visible square pixels, chunky and crisp).
+- Sizes on that grid: Rookie about 48 pixels tall, Champion about 80, Mega about 116.
+- NO anti-aliasing, NO smooth gradients, NO blur, NO soft glow, NO painterly shading, NO 3D rendering effects.
+- Limited 16-color indexed palette per creature, crisp cel-shaded pixel clusters, clean 1-pixel dark outline in the darkest hue-shifted shade.
+- Every creature in 3/4 view facing left, evenly spaced, on the same baseline (wisps hover just above it).
+- Completely transparent background. NO grid lines, NO arrows, NO ground shadows, NO loose particles, NO text, NO hex codes rendered.
+
+THE 6 SEPARATE IMAGES TO GENERATE:
+
+Follets (glowing elemental spirits evolving into sleek armored ethereal knights, no living flesh). Shared colors (color values only): icy white (#F4F7FF), deep indigo (#2A2D64), dark night-blue outline (#12112B), golden core (#FFE866).
+- Image 1 (Storm Wisp / Orage): Rookie, a small crackling spark wisp with a golden core. Champion, a floating spark spirit with fin-shaped lightning blades. Mega, a sleek lightning knight with fin blades and spark coils. Accents: electric violet (#9B5CFF), pale lilac (#D9C2FF).
+- Image 2 (Tide Wisp / Marée): Rookie, a small water-droplet wisp with a golden core. Champion, a floating wave spirit with sea-glass shards. Mega, a sleek knight in wave-crest and sea-glass armor. Accents: aqua (#2EE6C8), deep teal (#0E6F78).
+- Image 3 (Flame Wisp / Flammèche): Rookie, a small candle-flame wisp with a golden core. Champion, a floating flame spirit with ember plates. Mega, a sleek knight in flame-shaped armor plates, no horns. Accents: fiery orange (#FF7A1A), ember red (#C8321E).
+
+Méchas (robot beasts, clean polished metal):
+- Image 4 (Robot Wolf / Loup): Rookie, a small robot wolf pup, mostly head and paws, with one tiny blue thruster tail. Champion, a lean running robot wolf with blue energy seams and a thruster tail. Mega, the wolf of design-loup.png with its design and colors, but sleek glowing blue energy fins on its back instead of the square missile pods.
+- Image 5 (Robot Eagle / Aigle): Rookie, a small robot eaglet with folded metal-blade wings. Champion, a robot eagle in flight with two small cyan thrusters. Mega, the eagle of design-aigle.png with its white and gold colors; its wings stay made of metal blades, never feathers.
+- Image 6 (Robot Cobra / Cobra): Rookie, a small coiled robot snake with magenta seams. Champion, a rearing robot cobra whose hood starts to open, with small magenta fins. Mega, the cobra of design-cobra.png with its white and magenta colors.

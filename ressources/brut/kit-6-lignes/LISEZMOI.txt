@@ -1,0 +1,7 @@
+Un seul lancement Gemini :
+1. Joindre les 7 images de ce dossier.
+2. Coller le contenu de prompt.txt.
+
+style-follets-*  : références de style pour les Follets (images 1 à 3)
+style-mechas-*   : références de style pour les Méchas (images 4 à 6)
+design-*         : bêtes de ta planche, modèles du stade Mega (images 4 à 6)
