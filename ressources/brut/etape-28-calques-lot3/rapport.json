@@ -1,0 +1,44 @@
+{
+ "loup": {
+  "pixels": 1042,
+  "ecart": 0,
+  "orphelins": 12,
+  "pieces": [
+   310,
+   87,
+   371,
+   258,
+   528
+  ],
+  "calques": 5,
+  "morceaux_de_la_pose": 1
+ },
+ "paladin": {
+  "pixels": 1267,
+  "ecart": 0,
+  "orphelins": 0,
+  "pieces": [
+   169,
+   375,
+   297,
+   284,
+   327
+  ],
+  "calques": 5,
+  "morceaux_de_la_pose": 1
+ },
+ "spectre": {
+  "pixels": 833,
+  "ecart": 0,
+  "orphelins": 12,
+  "pieces": [
+   196,
+   575,
+   203,
+   98,
+   0
+  ],
+  "calques": 4,
+  "morceaux_de_la_pose": 1
+ }
+}

@@ -1,0 +1,11 @@
+Étape 26 : les mécaniques des trois Gardiens, en effets animés. Nouvelle conversation Gemini.
+
+1-bible.png             la bible graphique
+2-effets-faits.png      les 11 effets déjà en jeu (lots 1 et 2), comme modèle de style
+3-combat-gardien.png    un combat contre le Gardien du marais, pour l'échelle et l'ambiance
+prompt.txt              le texte à coller dans Gemini, avec les trois images jointes
+
+Ce que Gemini doit rendre : 3 planches de 8 images.
+1. Veille des pierres (Gardien de la lande) : un anneau de pierres et de lumière qui protège le Gardien, puis se brise quand son dernier garde tombe.
+2. Marée montante (Gardien du marais) : une vague lourde et sombre qui s'abat sur ton équipe.
+3. Sporée (Gardien de la forêt) : une bouffée de spores lumineuses qui soigne son camp.

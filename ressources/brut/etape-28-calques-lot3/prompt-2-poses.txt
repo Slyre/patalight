@@ -1,0 +1,16 @@
+Thank you, the 5 layer images are good. Now one more image, from the same 2-planche.png (with the golden shield in cell 2):
+
+Return ONE image with the same 3 creatures in their COMBAT POSE, ready to attack toward the LEFT.
+
+RULES:
+- Exactly the same size, the same 3 cells and the same flat magenta background (#FF00FF) as 2-planche.png.
+- Each creature stays in its own cell, at the same scale, centered, standing on the same ground line as in 2-planche.png (the floating wisp keeps the same height above the ground).
+- Same design, same colors, same palette, same pixel grid, hard pixel edges, no blur, no anti-aliasing, no added glow or shadow.
+- Only the pose changes: lean, stretch, raise or open the pieces; do not add new parts.
+- Cell 3 is living: still no eyes.
+- No text, no numbers, no grid lines.
+
+THE POSES:
+1. Robot wolf cub: crouched low on its front legs, head lowered toward the left, tail raised high with its blue flame, ready to pounce.
+2. Robot knight: shield raised in front toward the left, body leaning forward, the far arm drawn back as a fist.
+3. Shadow wisp: stretched toward the left, the top curl swept back, the small flame circling in front of it.

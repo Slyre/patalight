@@ -1,0 +1,7 @@
+Étape 22 : les yeux des Méchas. Nouvelle conversation Gemini.
+
+1-bible.png    la bible graphique (palette, densité de pixels, bords nets)
+2-mechas.png   Aiglot, Prismot et Serpinet sur fond magenta : l'image à retoucher
+prompt.txt     le texte à coller dans Gemini, avec les deux images jointes
+
+Ce que Gemini doit rendre : 2 images (yeux fermés, yeux « touché »).

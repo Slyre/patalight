@@ -1,0 +1,18 @@
+Return TWO images. Each one is an exact copy of 2-mechas.png where ONLY THE EYES change.
+
+ATTACHED FILES:
+- 1-bible.png: the art bible (palette, pixel density, hard pixel edges).
+- 2-mechas.png: two robot creatures on a flat magenta background (#FF00FF), left to right: a white robot wolf cub (two glowing blue eyes), a sand and gold robot knight (a blue visor).
+
+RULES FOR BOTH IMAGES:
+- Same size, same magenta background, same two creatures at exactly the same place, scale and pose, pixel for pixel.
+- Change ONLY the pixels of the eyes or visor. Do not touch the body, the outline, the colors, the weapon or anything else.
+- Pixel art: hard pixel edges, no blur, no anti-aliasing, no glow added outside the eyes.
+- No text, no numbers, no grid lines, no new parts.
+
+IMAGE 1, "eyes closed" (used for a blink):
+- Each eye or visor is switched off: replace the lit eye with a thin dark horizontal line, 1 to 2 pixels high, in the darkest color of the creature, as if a metal shutter closed. Same width as the open eye.
+
+IMAGE 2, "eyes hit" (used when the robot takes a blow):
+- Each eye is squeezed shut in pain the robot way: a small bright chevron or flattened slit, pointing inward, in a whiter and hotter version of the eye's own color (blue turns pale cyan-white). The visor of the knight becomes a narrow bright slit.
+- The eyes stay mechanical and hard-looking, never round, never cute, never human.

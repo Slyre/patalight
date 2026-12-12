@@ -1,0 +1,27 @@
+Generate 3 separate images for the summoning screen of a pixel art game. The screen is the marsh at night (2-marais.png): the player lights the lantern hanging on the post of the wooden pier, a light comes across the water, its colour tells how rare the creature is, then the creature appears on the pier. 3-ecran-appel.png shows the screen today, with placeholder effects drawn in code.
+
+ATTACHED FILES:
+- 1-bible.png: the art bible (palette, pixel density, hard pixel edges).
+- 2-marais.png: the marsh scene, exactly as in the game.
+- 3-ecran-appel.png: the summoning screen today, with a creature on the pier.
+- 4-lanterne.png: the hanging lantern of the pier, cut out of the scene on flat magenta (#FF00FF), enlarged 8 times.
+
+RULES FOR EVERY IMAGE:
+- Pixel art: hard pixel edges, no blur, no smooth gradients, no anti-aliasing. Glow is drawn with pixel dithering and bright pixel clusters.
+- 8 frames of ONE animation in a 4×2 grid (4 columns, 2 rows), read left to right, top row then bottom row. Same anchor point and same scale in every frame, so the frames line up when played. Nothing touches the cell edges.
+- No grid lines, no borders, no frame numbers, no text.
+- No eyes, no faces, no skulls, no symbols, no runes, no dice, no coins, no cards, no wheel, no chest.
+
+IMAGE 1, "the lantern lights up", on flat magenta (#FF00FF):
+- The lantern of 4-lanterne.png, exactly the same shape, size, colours and pixel grid in every frame (keep the small piece of wooden beam at the top).
+- Frames 1-2: unlit, as in 4-lanterne.png. Frame 3: a tiny spark at the wick inside the glass. Frames 4-6: a small flame grows and the glass fills with warm golden light, the metal frame catches golden highlights. Frames 7-8: steady, bright and warm, with a few golden light pixels around the glass.
+- Only the inside of the glass and the highlights change.
+
+IMAGE 2, "the light on the water", on pure black (#000000), 16:9:
+- Use a 8×4 grid this time (8 columns, 4 rows): each ROW is one looping animation of 8 frames of a small floating orb of light hovering just above dark water, with a soft pulsing halo and a short shimmering reflection under it. The orb is about one fifth of the cell height.
+- Row 1: pale silver-white. Row 2: clear azure blue. Row 3: amethyst violet. Row 4: warm gold, a little larger, with a few sparks.
+- Same shape in the four rows: only the colour and the sparks change.
+
+IMAGE 3, "the creature appears", on pure black (#000000), 16:9:
+- 8 frames, 4×2 grid as described above. A column of soft white-gold light rises from the ground (the bottom of the cell), a thin ring of light spreads flat on the ground around its foot, small motes float up; peak at frames 4-5 (tall and bright), then the column thins and fades to a few motes in frame 8.
+- White and pale gold only: the game tints it with the colour of the rarity.

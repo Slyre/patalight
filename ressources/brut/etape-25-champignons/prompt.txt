@@ -1,0 +1,18 @@
+Paint the battle background of chapter 3 of a pixel art game, 16:9: a forest of giant mushrooms at night. Huge mushrooms with wide caps rise behind like trees, their caps and gills glowing softly in cold cyan, pale green and a little violet, with spores floating as tiny lights; between them, the deep blue night sky going from #1a1a31 at the top to #3d4870 at the horizon, with a few stars. The walkable ground is a flat clearing of moss, roots and fallen leaves, with small mushrooms only at its edges. The glow is soft and sparse: the forest stays dark enough for the creatures in front to stand out.
+
+ATTACHED FILES:
+- 1-bible.png: the art bible (palette strip, pixel density, hard pixel edges).
+- 2-decor-chapitre-1.png: the battle background of chapter 1, already in the game. The new one is the SAME family: same pixel density, same painterly pixel art, same camera, same horizon height, same calm night mood.
+- 3-combat.png: a screenshot of a battle on that background, to show where the interface and the ten creatures go.
+
+LAYOUT (very important, the game places things by these numbers, for a 640x360 screen):
+- The walkable ground is a nearly flat band from 78% of the height (y = 280 of 360) down to the bottom. The creatures stand there, five on the left half and five on the right half, so the middle of that band stays open and quiet: no tall object, no strong contrast.
+- The top quarter of the image is hidden behind two interface panels on the left and right: keep it simple (sky).
+- A street lamp, the same old unlit iron street lamp as in chapter 1, overgrown with moss and with two small mushrooms growing on its foot stands on the right edge, its foot at y = 280 of 360, exactly where the street lamp stands in 2-decor-chapitre-1.png. It is part of the game's identity: every chapter has one lamp.
+- The distant parts are lighter and less contrasted than the ground, so the creatures read clearly in front.
+
+RULES:
+- True pixel art for 640x360, upscaled with nearest neighbour: square pixels clearly visible, flat color clusters, no blur, no smooth gradients, no anti-aliasing.
+- Mid values, no pure black, no pure magenta anywhere (magenta is reserved for the transparent background of the next step).
+- No creatures, no characters, no animals, no faces, no eyes, no text, no signs, no symbols.
+- Colors from the palette strip of 1-bible.png, except a few glowing motes.

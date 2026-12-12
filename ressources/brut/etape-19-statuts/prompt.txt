@@ -1,0 +1,27 @@
+Generate 10 separate 16:9 images. Each image is an animation sprite sheet for a STATUS or SUPPORT effect of a pixel art game: 8 frames laid out in a 4×2 grid (4 columns, 2 rows), read left to right, top row then bottom row.
+
+ATTACHED FILES:
+- 1-bible.png: the art bible. Match its palette, pixel density and hard pixel edges.
+- 2-coups-ordinaires.png: frames of the attack effects you already made for this game. Same quality, same style, same light-on-black look: these new effects belong to the same family.
+- 3-combat.png: a screenshot of the battle, to show the scale and the night mood (the yellow stars on the dark creature are the old, static stun icon).
+- 4-icones-fixes.png: the old static icons. They look cheap because they do not move. The new sheets replace them.
+
+RULES FOR EVERY SHEET:
+- Pure black background (#000000) everywhere: the effects will be added on screen as light.
+- The effect stays centered in each cell, at the same anchor point and the same scale from frame to frame, so the frames line up when played. Leave a margin around it: nothing touches the cell edges.
+- The effect wraps an invisible creature of about half the cell height, standing at the center: leave that space readable.
+- No grid lines, no borders, no frame numbers, no text, no creatures: only light and energy.
+- Pixel art: hard pixel edges, no blur, no smooth gradients, no anti-aliasing. Glow is drawn with pixel dithering and bright pixel clusters.
+- No eyes, no faces, no skulls, no symbols, no runes, no letters, no medical crosses.
+
+THE TEN SHEETS (unless said otherwise: 8 frames of one animation that appears, peaks around frames 3-4, then fades to almost nothing in frame 8):
+1. "Brûlure" (burn applied): orange and red flames catch at the feet, lick up around the body, then leave small embers rising.
+2. "Ralentissement" (slowed): heavy pale violet and cold blue light pressing down from above, three soft downward chevrons of light sinking, a frost ring settling on the ground.
+3. "Étourdissement" (stunned): top row = 4 frames of the stun hit, a bright yellow-white flash jolting the head area; bottom row = 4 frames that LOOP: small yellow sparkles and tiny stars circling in a flat ellipse above the head.
+4. "Marque" (marked as target): a ring of pink-red light that tightens around the creature from wide to close, then pulses once and stays as a faint ring.
+5. "Provocation" (taunt): a pulse of orange-red light bursting outward from the creature in two expanding rings, with sparks pushed outward, defiant.
+6. "Régénération" (regeneration): soft green motes and small leaf glints rising in spirals from the ground around the creature.
+7. "Soin" (heal received): warm golden-white light falling gently from above like slow rain, gathering at the body, then a soft rising glow with small round sparkles.
+8. "Bouclier" (shield): top row = 4 frames of a bubble of pale blue light forming around the creature and settling; bottom row = 4 frames of the same bubble taking a hit: a bright ripple spreading across it from the left, then calming.
+9. "Hausse et baisse" (stat up / stat down): top row = 4 frames of three golden upward chevrons of light rising and fading; bottom row = 4 frames of three dark red downward chevrons of light sinking and fading.
+10. "Énergie pleine" (special attack ready): white and gold sparks converging inward to the center of the body, then a bright pulse ring and a short upward flare.

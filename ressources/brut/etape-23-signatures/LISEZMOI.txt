@@ -1,0 +1,9 @@
+Étape 23 : les spéciales signatures du lot 2. Nouvelle conversation Gemini.
+
+1-bible.png             la bible graphique
+2-signatures-lot1.png   les 6 effets déjà faits, comme modèle de style
+3-combat.png            une capture du combat, pour l'échelle et l'ambiance
+4-creatures.png         Prismot, Serpinet, Gouttelin, Bourdonnet et Rubiclat
+prompt.txt              le texte à coller dans Gemini, avec les quatre images jointes
+
+Ce que Gemini doit rendre : 5 planches de 8 images (Volte, Venin, Ressac apaisant, Prise de la mante, Cristallisation).

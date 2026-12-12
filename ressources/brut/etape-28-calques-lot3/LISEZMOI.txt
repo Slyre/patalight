@@ -1,0 +1,11 @@
+Étape 28 : calques et pose de combat du lot 3 (Ferlou, Écuyor, Brumet). Nouvelle conversation Gemini.
+
+1-bible.png         la bible graphique
+2-planche.png       les trois créatures sur fond magenta, une par case
+prompt.txt          premier message : à coller avec les deux images jointes
+prompt-2-poses.txt  deuxième message, dans la même conversation, une fois les 5 calques reçus
+
+Au passage, Écuyor échange son pistolet contre un petit bouclier doré (sa base s'appelle « Coup de bouclier »).
+
+Ce que Gemini doit rendre : 5 images de calques (layer_1 à layer_5), puis 1 image de poses.
+Dépose-les dans recu/ ou envoie-les moi directement.

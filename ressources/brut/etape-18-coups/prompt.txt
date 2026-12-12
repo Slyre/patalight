@@ -1,0 +1,30 @@
+Generate 10 separate 16:9 images. Each image is an animation sprite sheet for the ORDINARY attacks of a pixel art game (not the special attacks): 8 frames laid out in a 4×2 grid (4 columns, 2 rows), read left to right, top row then bottom row.
+
+ATTACHED FILES:
+- 1-bible.png: the art bible. Match its palette, pixel density and hard pixel edges.
+- 2-effets-speciales.png: frames of the SPECIAL attack effects you already made for this game. Same quality, same style, same light-on-black look. The ordinary attacks must look like the same family, only smaller, faster and simpler: they play every turn.
+- 3-combat.png: a screenshot of the battle, to show the scale and the night mood (the blue streak is a placeholder projectile).
+- 4-anciens-effets.png: the old static hit icons. They look cheap because they do not move. The new sheets replace them.
+
+RULES FOR EVERY SHEET:
+- Pure black background (#000000) everywhere: the effects will be added on screen as light.
+- The effect stays centered in each cell, at the same anchor point and the same scale from frame to frame, so the frames line up when played. Leave a margin around it: nothing touches the cell edges.
+- No grid lines, no borders, no frame numbers, no text, no creatures, no weapons: only light and energy.
+- Pixel art: hard pixel edges, no blur, no smooth gradients, no anti-aliasing. Glow is drawn with pixel dithering and bright pixel clusters.
+- No eyes, no faces, no skulls, no symbols, no runes.
+
+IMAGES 1 TO 4: THE IMPACTS (8 frames: a white-hot flash in frame 1, the burst at its biggest in frames 2-3, then debris and sparks flying out and fading to almost nothing in frame 8; quick and punchy, about half the size of the special effects)
+1. "Impact braise" (fire): a burst of flame with orange and yellow embers flying out and rising.
+2. "Impact onde" (water): a splash of water and foam, droplets thrown out in an arc then falling, pale cyan and blue light.
+3. "Impact sève" (nature): a burst of green light with small leaves and spores scattering and drifting.
+4. "Impact foudre" (lightning): a crackling yellow-white electric flash with short jagged arcs branching out.
+
+IMAGES 5 TO 8: THE PROJECTILES (top row: 4 frames of the projectile in flight, looping, pointing to the RIGHT, with its own short tail trailing to the left; bottom row: 4 frames of the launch flash, the burst of light at the moment it leaves, opening toward the right then fading)
+5. "Projectile braise": a fireball with a flickering flame tail and a few embers.
+6. "Projectile onde": an orb of water with a spiral of spray and droplets behind it.
+7. "Projectile sève": a glowing green seed-shaped bolt, spinning, with leaves and spores in its trail.
+8. "Projectile foudre": a short horizontal lightning bolt, jagged and crackling, flickering between frames.
+
+IMAGE 9: "Entaille" (blade slash, any element): a wide crescent of white light sweeping from top-left to bottom-right, drawn in over frames 1-3, at its brightest in frame 4, then thinning and breaking into sparks until frame 8.
+
+IMAGE 10: "Coup lourd" (heavy blunt strike, any element): a white and pale gold impact star in frame 1, a flat shockwave ring spreading along the ground with chunks of light thrown up in frames 2-5, then settling sparks until frame 8.

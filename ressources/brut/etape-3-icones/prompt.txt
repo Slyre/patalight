@@ -1,0 +1,10 @@
+Image 1 is the game's art bible. Image 2 is an alignment grid of 6 columns by 6 rows. Draw one icon per cell, centered, on a transparent background, then remove the grid lines. Each icon fits in 16x16 logical pixels, on a 96x96 logical-pixel sheet upscaled with nearest-neighbor, so the square pixels are clearly visible.
+
+Row 1: an ember, a water drop, a leaf, a lightning bolt, a smooth blank spirit mask, a robot visor with a glowing slit.
+Row 2: a black shadow silhouette with a neon outline, a glowing heart-shaped core, a shield, a claw, a healing flask, a chain.
+Row 3: a banner, a raised fist, a fang, a compass, a dagger, an open hand.
+Row 4: a heart, a sword, a closed helmet, a wing made of metal blades, a spark, a four-pointed star.
+Row 5: a flame, a spiral, a snail, a target, a shout (three short lines), a bubble.
+Row 6: a sprout, a drop of light, a candle, a crystal shard, a big flame, a small lantern chest.
+
+Rules: true pixel art, full and readable shapes at very small size, 1-pixel dark outline in #0e0d1c, two or three colors per icon taken from the palette strip of image 1. No text, no gradients, no glow halo, no anti-aliasing. No eyes on the mask or the shadow silhouette.

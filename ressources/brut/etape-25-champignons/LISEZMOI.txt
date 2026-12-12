@@ -1,0 +1,11 @@
+Étape 25 : le décor du chapitre 3, la forêt de champignons géants. Nouvelle conversation Gemini, deux messages.
+
+1-bible.png                la bible graphique (nuancier, densité de pixels)
+2-decor-chapitre-1.png     le décor de la lande, déjà en jeu : le modèle à suivre
+3-combat.png               une capture du combat, pour la place de l'interface et des créatures
+4-calques-chapitre-1.png   comment la lande a été découpée en cinq calques
+prompt.txt                 MESSAGE 1 : à coller avec les images 1, 2 et 3 jointes
+prompt-2-calques.txt       MESSAGE 2, dans la même conversation, une fois le décor réussi : à coller avec l'image 4 jointe
+
+Ce que Gemini doit rendre : 1 décor 16:9, puis 5 images (ciel, lointains, plan moyen, sol, premier plan).
+Si le décor ne te plaît pas, redemande-le avant d'envoyer le message 2. Renvoie-moi le décor et les 5 calques.

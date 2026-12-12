@@ -1,0 +1,12 @@
+Étape 31 : l'Appel. Nouvelle conversation Gemini.
+
+Le décor est déjà là : c'est le marais du chapitre 2, sa lanterne sur le poteau du ponton devient le Fanal.
+L'écran d'Appel marche déjà avec des lueurs dessinées en code (3-ecran-appel.png) : ces trois planches les remplacent.
+
+1-bible.png          la bible graphique
+2-marais.png         le décor du marais, tel qu'en jeu
+3-ecran-appel.png    l'écran d'Appel aujourd'hui
+4-lanterne.png       la lanterne du ponton, découpée sur magenta, agrandie 8 fois
+prompt.txt           le texte à coller dans Gemini, avec les quatre images jointes
+
+Ce que Gemini doit rendre : 3 images (la lanterne qui s'allume, les lueurs sur l'eau en 4 couleurs, l'apparition).

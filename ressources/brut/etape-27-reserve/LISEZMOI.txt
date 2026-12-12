@@ -1,0 +1,8 @@
+Étape 27 : la Réserve, la jarre-lanterne qui se remplit pendant ton absence. Nouvelle conversation Gemini.
+
+1-bible.png          la bible graphique
+2-kit-lanterne.jpg   le kit d'interface « Lanterne », pour le bronze et le verre
+3-route.png          l'écran de la Route, où la jarre se posera
+prompt.txt           le texte à coller dans Gemini, avec les trois images jointes
+
+Ce que Gemini doit rendre : 1 planche de 8 images (vide, un tiers, deux tiers, pleine, puis le débouchage en quatre temps).

@@ -1,0 +1,10 @@
+Étape 30 : les spéciales signatures du lot 3. Nouvelle conversation Gemini.
+Indépendante des étapes 28 et 29.
+
+1-bible.png        la bible graphique
+2-signatures.png   huit effets déjà faits (une image de chacun), comme modèle de style
+3-combat.png       une capture du combat, pour l'échelle et l'ambiance
+4-creatures.png    Ferlou, Écuyor et Brumet
+prompt.txt         le texte à coller dans Gemini, avec les quatre images jointes
+
+Ce que Gemini doit rendre : 3 planches de 8 images (Curée, Rempart doré, Ballet des lames).

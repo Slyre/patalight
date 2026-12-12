@@ -1,0 +1,8 @@
+Image 1 is the game's art bible. Image 2 is an alignment grid of 4 columns by 4 rows. Draw one interface piece per cell, centered, on a transparent background, then remove the grid lines. Each cell is 24x24 logical pixels, on a 96x96 logical-pixel sheet upscaled with nearest-neighbor, so the square pixels are clearly visible.
+
+Row 1: a dark nine-slice panel in the style of the panel in image 1 (fill #1a1a31, thin glowing edge #028cbc, riveted corners of 8 pixels in #586b95); a lighter nine-slice panel for creature sheets (fill #3d4870, edge #46c7df, same corners); a dark tooltip with a small point at the bottom; a round pedestal for a creature thumbnail.
+Row 2: the same button in four states, left to right: idle (#292d4e), hover (edge #f8962d), pressed (one pixel lower and darker), disabled (#484e55).
+Row 3: four thumbnail frames with cut corners, one per rarity: iron #b8bfc5, azure #028cbc, amethyst #8b6ed0, gold #f8962d.
+Row 4: an empty gauge, a gauge fill, an active tab, an inactive tab.
+
+Rules: true pixel art on a crisp grid, 1-pixel dark outline in #0e0d1c, light from the top left, only colors from the palette strip of image 1. Straight, regular edges so each piece can be stretched from the middle. No text, no gradients, no glow halo, no anti-aliasing.

@@ -1,0 +1,15 @@
+Now split this background into FIVE separate images, from back to front. Each one is 16:9, the exact same size and pixel grid as the background, with every element at exactly the same place.
+
+ATTACHED: 4-calques-chapitre-1.png shows how chapter 1 was split (the magenta is the transparent background).
+
+1. Sky: the sky alone, stars and moon included, filling the whole image (no magenta).
+2. Far: the farthest elements only (distant hills, trees, water line...), on a flat pure magenta background (#FF00FF).
+3. Middle: the middle elements (the big shapes behind the ground), on flat pure magenta.
+4. Ground: the walkable ground band only, on flat pure magenta.
+5. Front: the foreground only (the lamp on the right and the few plants at the bottom corners), on flat pure magenta.
+
+RULES:
+- Complete the parts that were hidden behind a nearer layer, so each layer is whole.
+- Same pixel grid, same palette, same colors as the background: do not repaint, do not restyle.
+- The magenta is perfectly flat #FF00FF, with a hard edge around every element: no halo, no shadow, no blur on it.
+- No text, no grid, no borders.

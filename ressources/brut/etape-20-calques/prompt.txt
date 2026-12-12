@@ -1,0 +1,27 @@
+I attach 2 files:
+- 1-bible.png: the art bible of the game (palette, pixel density, hard pixel edges).
+- 2-planche.png: a sheet of 11 pixel art creatures on a flat magenta background (#FF00FF), in a grid of 4 columns and 3 rows; the last cell (bottom right) is empty. Cells are numbered 1 to 11, left to right, top row first.
+
+TASK: split every creature into separate layers, so each piece can later be moved by a few pixels for an idle animation. Return 5 images, one per depth: image 1 holds the backmost layer of every creature, image 5 the frontmost layer.
+
+RULES FOR THE 5 IMAGES:
+- Exactly the same size, the same 4×3 grid and the same flat magenta background (#FF00FF) as 2-planche.png.
+- Every piece stays at exactly the same position, size and orientation as in 2-planche.png. Do not move, redraw, restyle, recolor or improve anything visible.
+- Complete the hidden part of each piece (the part covered by a piece in front of it) in the same style, so nothing leaves a hole when a piece moves by 2 pixels.
+- Same pixel grid, same palette, hard pixel edges, no blur, no anti-aliasing, no shadows, no glow added.
+- When a creature has fewer than 5 layers, its cell stays plain magenta in the images it does not use.
+- No text, no numbers, no grid lines.
+- Living creatures (cells 1, 2, 3, 4, 5, 7, 10, 11) have no eyes: do not add any.
+
+THE LAYERS OF EACH CELL, FROM BACK (image 1) TO FRONT (image 5):
+1. Fire wisp: (1) lower trailing flame wisps, (2) main flame body, (3) top flame tip, (4) golden core, (5) empty.
+2. Shadow raptor with green neon outline: (1) far legs, (2) tail, (3) body with its back spikes, (4) near legs and arms, (5) neck and head.
+3. Coiled shadow snake with orange outline: (1) back coil, (2) front coils, (3) raised neck and head, (4) tail with its flame, (5) the small flames on the coils.
+4. White snow wisp: (1) back end of the pink scarf, (2) snow body and lower wisps, (3) the ice horns and wisps around the head, (4) front of the pink scarf, (5) golden core on the chest.
+5. Shadow flame with cyan outline: (1) floating crystal on the right, (2) black shadow body, (3) cyan flame crown on top, (4) lower cyan flame legs, (5) empty.
+6. White and gold robot eaglet: (1) tail feathers, (2) legs and talons, (3) body, (4) near wing, (5) head with crest and beak.
+7. Water drop: (1) back water swirls, (2) translucent drop body, (3) golden core inside, (4) front water swirls, (5) floating droplets.
+8. White and blue robot with crystal fins: (1) back crystal fins, (2) thruster flames below, (3) body, legs and arms, (4) front crystal fins, (5) head with cyan visor.
+9. Coiled white robot snake: (1) tail with its tip, (2) lower coils, (3) raised neck, (4) head with its magenta eye, (5) empty.
+10. Winged shadow orb with yellow outline: (1) upper wings, (2) shadow orb body with its tail, (3) lower small wings, (4) top flame tuft and floating sparks, (5) empty.
+11. Ruby with shards in a star: (1) small dashes of the star ring, (2) back shards (top and left), (3) the cut ruby, (4) front shards (right and bottom), (5) empty.

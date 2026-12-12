@@ -1,0 +1,21 @@
+I attach 2 files:
+- 1-bible.png: the art bible of the game (palette, pixel density, hard pixel edges).
+- 2-planche.png: a sheet of 3 pixel art creatures on a flat magenta background (#FF00FF), in a row of 3 square cells. Cells are numbered 1 to 3, left to right.
+
+ONE CHANGE FIRST, in cell 2 only: the robot knight holds a grey blaster gun. Replace the gun with a small round golden shield with a blue center, held in the same hand at the same place, the same size as the gun or a little smaller. Same style, same palette. Nothing else changes in any cell.
+
+TASK: split every creature (with the shield of cell 2) into separate layers, so each piece can later be moved by a few pixels for an idle animation. Return 5 images, one per depth: image 1 holds the backmost layer of every creature, image 5 the frontmost layer.
+
+RULES FOR THE 5 IMAGES:
+- Exactly the same size, the same 3 cells and the same flat magenta background (#FF00FF) as 2-planche.png.
+- Every piece stays at exactly the same position, size and orientation as in 2-planche.png. Do not move, redraw, restyle, recolor or improve anything visible.
+- Complete the hidden part of each piece (the part covered by a piece in front of it) in the same style, so nothing leaves a hole when a piece moves by 2 pixels.
+- Same pixel grid, same palette, hard pixel edges, no blur, no anti-aliasing, no shadows, no glow added.
+- When a creature has fewer than 5 layers, its cell stays plain magenta in the images it does not use.
+- No text, no numbers, no grid lines.
+- Cell 3 is a living creature: it has no eyes, do not add any. Cells 1 and 2 are robots: keep their eyes and visor exactly as they are.
+
+THE LAYERS OF EACH CELL, FROM BACK (image 1) TO FRONT (image 5):
+1. White robot wolf cub with blue lights: (1) the two far legs, (2) tail with its blue flame tip, (3) body, (4) the two near legs, (5) head with ears and blue eyes.
+2. Sand and gold robot knight: (1) far arm, (2) legs, (3) torso and hips, (4) near arm with the golden shield, (5) head with its horns and blue visor.
+3. Dark shadow wisp with green outline: (1) the curled tail at the bottom, (2) the round dark body, (3) the curled tip on top of the head, (4) the small blue-green flame floating at its side, (5) empty.

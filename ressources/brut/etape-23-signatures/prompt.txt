@@ -1,0 +1,22 @@
+Generate 5 separate 16:9 images. Each image is an animation sprite sheet for ONE special attack effect of a pixel art game: 8 frames laid out in a 4×2 grid (4 columns, 2 rows), read left to right, top row then bottom row.
+
+ATTACHED FILES:
+- 1-bible.png: the art bible. Match its palette, pixel density and hard pixel edges.
+- 2-signatures-lot1.png: six special effects already made for this game. The new ones are the SAME family: same size, same richness, same pixel density, made of LIGHT and energy with no dark outline.
+- 3-combat.png: a screenshot of the battle, to show the scale and the night mood.
+- 4-creatures.png: the five creatures that use these attacks (left to right: Prismot, Serpinet, Gouttelin, Bourdonnet, Rubiclat).
+
+RULES FOR EVERY SHEET:
+- Pure black background (#000000) everywhere: the effects will be added on screen as light.
+- 8 frames of ONE continuous animation: anticipation, build-up, peak (frames 4-5, the biggest and brightest), then dissipation to almost nothing in frame 8.
+- The effect stays centered in each cell, at the same anchor point and the same scale from frame to frame, so the frames line up when played. Leave a margin around it: nothing touches the cell edges.
+- No grid lines, no borders, no frame numbers, no text, no creatures: only the effect.
+- Pixel art: hard pixel edges, no blur, no smooth gradients, no anti-aliasing. Glow is drawn with pixel dithering and bright pixel clusters.
+- No eyes, no faces, no skulls, no demons, no symbols, no runes, no dice, no coins, no cards.
+
+THE FIVE EFFECTS:
+1. "Volte" (lightning, crystal robot): two fast crossing slashes of pale cyan and violet light, one after the other, forming an X at the peak, with crystal splinters and small electric sparks flying off, then the X shatters into glittering dust.
+2. "Venin" (nature, robot snake): a spit of glowing green sap that bursts into a spreading cloud of acid-green droplets and thin magenta energy lines, wide and low so it also covers the neighbours of the target, then drips and fades.
+3. "Ressac apaisant" (healing water): a soft wave of clear blue water and white foam rising from the ground and rolling outward in a wide gentle arc, with small golden light motes floating up; calm and soothing, never aggressive.
+4. "Prise de la mante" (shadow and nature, winged shadow orb): two curved scythe-shaped streaks of golden-yellow light closing like pincers on an invisible target, a tight dark-violet vortex with a yellow rim at the peak, then small stunned sparks circling and fading.
+5. "Cristallisation" (fire crystal, ruby): sharp ruby-red crystals growing fast from the ground and closing into a faceted cage at the peak, glowing pink-white inside, then one shard breaks off and flies away horizontally to one side (toward the enemy standing behind the target; the game mirrors the sheet when needed) while the cage shatters into red glints.

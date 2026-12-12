@@ -1,0 +1,24 @@
+Generate ONE 16:9 image: an animation sprite sheet of 8 frames for a pixel art game, laid out in a 4x2 grid (4 columns, 2 rows), read left to right, top row then bottom row, on a flat pure magenta background (#FF00FF).
+
+THE OBJECT: the "Reserve", a jar-lantern that slowly fills with light while the player is away. A round glass jar with a bronze collar, a bronze handle ring on top and a cork stopper, of the SAME family as the lanterns of the game's interface kit (2-kit-lanterne.jpg) and the hanging lanterns of the route screen (3-route.png): warm bronze metal, dark outline, glass with a few white highlights. Inside, the light is a warm amber liquid glow (#facf7b and its darker ambers) with a few floating golden motes. It must stay readable when shown about 40 pixels tall on a 640x360 screen: bold simple shape, few details.
+
+ATTACHED FILES:
+- 1-bible.png: the art bible (palette, pixel density, hard pixel edges).
+- 2-kit-lanterne.jpg: the interface kit, for the bronze, the glass and the style.
+- 3-route.png: the route screen, where the jar will sit.
+
+THE 8 FRAMES (same jar, same size, same place in every cell):
+1. Empty: clear dark glass, cork in, no light.
+2. One third full: amber light at the bottom.
+3. Two thirds full.
+4. Full: glowing amber to the neck, a soft glow around the glass, motes inside.
+5. The cork lifts a little, light leaks around it.
+6. The cork pops off upward (still inside the cell), a jet of golden light bursts out of the neck.
+7. Golden light motes pour out and rise from the open neck, the jar half empty.
+8. The jar empty again, open, a last faint glow at the bottom, the cork lying beside it.
+
+RULES:
+- The jar stays centered in each cell, at the same anchor point and the same scale in every frame, so the frames line up when played. Leave a margin: nothing touches the cell edges.
+- Pixel art: hard pixel edges, no blur, no smooth gradients, no anti-aliasing; glow drawn with pixel clusters.
+- The magenta is perfectly flat #FF00FF everywhere outside the object, with a hard edge: no halo, no shadow on it, no magenta inside the object.
+- No grid lines, no frame numbers, no text, no coins, no gems, no chests, no faces, no eyes.

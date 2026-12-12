@@ -1,0 +1,20 @@
+Generate 3 separate 16:9 images. Each image is an animation sprite sheet for ONE effect of a pixel art game: 8 frames laid out in a 4x2 grid (4 columns, 2 rows), read left to right, top row then bottom row.
+
+These are the powers of the three Guardians, the bosses that close each chapter. They must feel heavier and more ominous than the creatures' attacks, while staying in the SAME family.
+
+ATTACHED FILES:
+- 1-bible.png: the art bible. Match its palette, pixel density and hard pixel edges.
+- 2-effets-faits.png: the special effects already in the game. Same size, same richness, same pixel density, made of LIGHT and energy with no dark outline.
+- 3-combat-gardien.png: a battle against a Guardian, to show the scale and the night mood.
+
+RULES FOR EVERY SHEET:
+- Pure black background (#000000) everywhere: the effects are added on screen as light.
+- The effect stays centered in each cell, at the same anchor point and the same scale from frame to frame, so the frames line up when played. Leave a margin around it: nothing touches the cell edges.
+- No grid lines, no borders, no frame numbers, no text, no creatures: only the effect.
+- Pixel art: hard pixel edges, no blur, no smooth gradients, no anti-aliasing. Glow is drawn with pixel dithering and bright pixel clusters.
+- No eyes, no faces, no skulls, no demons, no symbols, no runes, no letters, no dice, no coins, no cards.
+
+THE THREE EFFECTS:
+1. "Veille des pierres" (the ward of the standing stones, chapter 1, a heather moor): a protective ring around an invisible creature standing on the ground. Frames 1-3: small pale stone shards rise from the ground in a ring, trailing pale lilac and warm amber light. Frames 4-5: the ring is complete, a low wall of floating stone shards joined by a thin dome of pale lilac light (frames 4 and 5 are almost identical, the game loops them while the ward holds). Frames 6-8: the dome cracks, the shards burst outward and fall as grey dust and a few amber sparks, down to almost nothing.
+2. "Marée montante" (the rising tide, chapter 2, a marsh at night): a heavy, menacing wave, unlike a soft healing wave: dark teal and deep blue water with a bright white foam crest and cold cyan highlights. Frames 1-2: dark water swells from the ground. Frames 3-5: it rises into a tall curling wave and crashes down (frame 5 the biggest, with a burst of foam and drops). Frames 6-8: the water spreads flat across the ground, drains away and leaves a few cyan droplets.
+3. "Sporée" (the spore burst, chapter 3, a forest of giant glowing mushrooms): Frames 1-2: a soft glow swells at ground level, cyan and pale green. Frames 3-5: a puff of glowing spores bursts upward and outward, round clouds of cyan, pale green and a little violet light, with many tiny bright specks (frame 5 the biggest). Frames 6-8: the spores drift upward and fade into a few floating specks, like fireflies.

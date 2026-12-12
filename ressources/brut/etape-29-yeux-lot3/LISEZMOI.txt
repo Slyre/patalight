@@ -1,0 +1,9 @@
+Étape 29 : les yeux de Ferlou et d'Écuyor, fermés et « touché ». Nouvelle conversation Gemini.
+Indépendante de l'étape 28 : tu peux les lancer en même temps.
+
+1-bible.png    la bible graphique
+2-mechas.png   Ferlou et Écuyor sur fond magenta : l'image à retoucher
+prompt.txt     le texte à coller dans Gemini, avec les deux images jointes
+
+Ce que Gemini doit rendre : 2 images (yeux fermés, yeux touchés).
+(Brumet est un être vivant : il n'a pas d'yeux, rien à faire pour lui.)

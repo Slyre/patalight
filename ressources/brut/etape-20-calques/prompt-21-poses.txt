@@ -1,0 +1,24 @@
+Thank you, the 5 layer images are good. Now one more image, from the same 2-planche.png:
+
+Return ONE image with the same 11 creatures in their COMBAT POSE, ready to attack toward the LEFT.
+
+RULES:
+- Exactly the same size, the same 4×3 grid and the same flat magenta background (#FF00FF) as 2-planche.png.
+- Each creature stays in its own cell, at the same scale, centered, standing on the same ground line as in 2-planche.png (floating creatures keep the same height above the ground).
+- Same design, same colors, same palette, same pixel grid, hard pixel edges, no blur, no anti-aliasing, no added glow or shadow.
+- Only the pose changes: lean, stretch, raise or open the pieces; do not add new parts.
+- Living creatures (cells 1, 2, 3, 4, 5, 7, 10, 11) still have no eyes.
+- No text, no numbers, no grid lines.
+
+THE POSES:
+1. Fire wisp: leaning forward to the left, flames swept back, golden core brighter.
+2. Shadow raptor: crouched low, head lowered toward the left, tail raised, claws forward.
+3. Coiled shadow snake: neck drawn back, ready to strike to the left, tail flame raised high.
+4. White snow wisp: leaning forward to the left, ice horns pointing left, pink scarf blown back.
+5. Shadow flame: stretched toward the left, cyan crystals spread out.
+6. Robot eaglet: wings half open, beak forward to the left, talons braced.
+7. Water drop: leaning left, water swirls whipping forward to the left.
+8. Crystal robot: lunging to the left, crystal fins spread wide, one arm forward.
+9. Robot snake: raised high, hood open, head forward to the left.
+10. Winged shadow orb: wings raised high, body tilted forward to the left.
+11. Ruby: shards drawn in tight around the ruby, the sharpest one pointed to the left.
