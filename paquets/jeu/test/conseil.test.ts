@@ -44,4 +44,12 @@ describe('le conseil après une défaite', () => {
     // une Onde en réserve : on recompose d'abord, l'Appel n'est pas proposé
     expect(conseilApresDefaite(equipe2, braise, ['rempart', 'braise', 'azur'], true).levier).toBe('equipe');
   });
+  it('ne dit « exposée » que si une créature hors de l’équipe peut venir la couvrir (audit)', () => {
+    const depart: CaseDeFormation[] = [['rempart', 'avant', 1], ['azur', 'arriere', 1], ['braise', 'arriere', 0]];
+    const adv: CaseDeFormation[] = [['aigle', 'avant', 1]];
+    // trois créatures, toutes en équipe : couvrir Tisonnet exposerait une autre rangée, le conseil passe à la suite
+    expect(conseilApresDefaite(depart, adv, ['rempart', 'azur', 'braise']).texte).not.toMatch(/exposée/);
+    // une quatrième en réserve : le conseil a un sens
+    expect(conseilApresDefaite(depart, adv, ['rempart', 'azur', 'braise', 'aigle']).texte).toMatch(/exposée/);
+  });
 });

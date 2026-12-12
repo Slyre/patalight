@@ -47,7 +47,10 @@ export function chargerAuDemarrage(): void {
     const s = lireSauvegarde(texte);
     creeLe = s.cree_le;
     Object.assign(etat, depuisSauvegarde(s));
-    if (avant === 1) etat.alerte = 'Nouveau : l’Appel et le Registre. Cadeau de départ : 1 000 Cire, et 100 Cire pour le premier palier du Registre.';
+    // les paliers du Registre rapprochés : ceux qu'une ancienne partie atteignait déjà viennent d'être payés
+    const rattrapes = etat.partie.appels.paliers - s.appels.paliers;
+    if (rattrapes > 0) etat.alerte = `Paliers du Registre rapprochés (4, 8, 12 et 16 créatures) : +${Math.round(etat.partie.cire - s.monnaies.cire)} Cire et +${rattrapes * 5} % de Lueur pour ceux que tu avais déjà.`;
+    if (avant === 1) etat.alerte = 'Nouveau : l’Appel et le Registre. Cadeau de départ : 1 000 Cire, et la Cire des paliers du Registre déjà atteints.';
     revenirApres(absenceDepuis(s, new Date()));
   } catch (e) {
     // une sauvegarde illisible n'est jamais effacée : on la met de côté et l'on repart de zéro
@@ -56,8 +59,11 @@ export function chargerAuDemarrage(): void {
   }
 }
 
+/** Après « Nouvelle partie », plus rien n'écrit l'ancienne (la page se recharge, et `pagehide` sauverait). */
+let remiseAZero = false;
+
 export function sauver(): void {
-  if (EPHEMERE) return;
+  if (EPHEMERE || remiseAZero) return;
   const maintenant = new Date();
   creeLe ??= maintenant.toISOString();
   try {
@@ -135,4 +141,40 @@ export function importer(): Promise<string | undefined> {
     });
     champ.click();
   });
+}
+
+/**
+ * Nouvelle partie (Réglages, après confirmation) : l'ancienne est gardée de côté dans le navigateur,
+ * puis la page se recharge sur une partie neuve.
+ */
+export function recommencer(): void {
+  if (EPHEMERE) return window.location.reload();
+  remiseAZero = true;
+  try {
+    const ancienne = stockage()?.getItem(CLE);
+    if (ancienne) stockage()?.setItem(`${CLE}.avant-remise.${Date.now()}`, ancienne);
+    stockage()?.removeItem(CLE);
+    stockage()?.removeItem(CLE_D_ACCUEIL);
+  } catch {
+    // stockage refusé : rien à effacer
+  }
+  window.location.reload();
+}
+
+/** La bienvenue d'une partie neuve se montre une fois (jamais dans une partie d'essai). */
+const CLE_D_ACCUEIL = 'patalight.accueil';
+export function doitAccueillir(): boolean {
+  if (EPHEMERE) return false;
+  try {
+    return etat.partie.combats === 0 && etat.partie.franchies === 0 && localStorage.getItem(CLE_D_ACCUEIL) === null;
+  } catch {
+    return false;
+  }
+}
+export function marquerAccueilli(): void {
+  try {
+    localStorage.setItem(CLE_D_ACCUEIL, '1');
+  } catch {
+    // stockage refusé : la bienvenue reviendra, sans gravité
+  }
 }

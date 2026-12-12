@@ -21,7 +21,11 @@ export interface EtatDuJeu {
   /** Ta formation : jusqu'à cinq créatures sur les six cases, composée à l'écran d'Équipe. */
   equipe: CaseDeFormation[];
   /** Le dernier résultat, montré au retour sur la Route. */
-  dernierResultat?: { etape: number; victoire: boolean; lueur: number; debloque: boolean; deblocages?: string[] };
+  dernierResultat?: { etape: number; victoire: boolean; lueur: number; debloque: boolean; deblocages?: string[]; arret?: boolean };
+  /** Le joueur a touché le jeu depuis le lancement (clic ou touche) : l'enchaînement attend ce premier geste. */
+  geste: boolean;
+  /** Les défaites de suite à la première étape pas encore franchie : à trois, l'enchaînement s'arrête. */
+  echecsALaFrontiere: number;
   /** Ce qui s'est passé pendant l'absence, raconté une fois sur la Route. */
   absence?: ResumeDAbsence;
   /** Un message à montrer une fois (sauvegarde illisible…). */
@@ -53,10 +57,21 @@ function equipeInitiale(): CaseDeFormation[] {
 export const etat: EtatDuJeu = {
   partie: { ...nouvellePartie(depart, graine), flamme: flammeDemandee, franchies: etapeDemandee },
   etape: 0,
-  enchainer: true,
+  // une partie neuve n'enchaîne pas : on lance soi-même les premiers combats (la Route le propose après 1-3) ;
+  // ?demo enchaîne d'office (elle filme le chapitre seule)
+  enchainer: params.has('demo'),
+  geste: false,
+  echecsALaFrontiere: 0,
   demo: params.has('demo'),
   vitesse: [1, 2, 4].includes(vitesse) ? vitesse : 1,
   son: !params.has('muet'),
   reculs: 0,
   equipe: equipeInitiale(),
 };
+
+// le premier geste du joueur (clic, doigt, touche) : avant lui, rien ne part tout seul
+if (typeof window !== 'undefined') {
+  const geste = () => (etat.geste = true);
+  window.addEventListener('pointerdown', geste, { once: true, capture: true });
+  window.addEventListener('keydown', geste, { once: true, capture: true });
+}

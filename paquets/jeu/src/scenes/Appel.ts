@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { habiller, texteFixe } from './apparence';
 import type { Apparence } from '../variantes';
+import { partsArrondies } from '../textes';
 import { APPEL, BONUS_PAR_PALIER, RARETES, tauxAvecGaranties, garantiesActives, lancerLAppel, peutAppeler, prochainesGaranties, remplirLaReserve, type Rarete, type Revelation } from '@patalight/coeur';
 import { creatures, equilibrage } from '@patalight/donnees';
 import { poolDeLAppel } from '../creatures';
@@ -60,6 +61,11 @@ export class Appel extends Phaser.Scene {
   /** Une révélation en cours : les boutons attendent, un appui accélère. */
   private enCours = false;
   private presse = false;
+  /** « Tout révéler » : chaque venue qui reste passe aussitôt. */
+  private toutReveler = false;
+  private boutonTout?: Bouton;
+  /** Ce que montrent les compteurs pendant la révélation : la partie d'avant, prix payé. */
+  private affichee?: typeof etat.partie;
   private scene10: Phaser.GameObjects.GameObject[] = [];
   private fenetre: Phaser.GameObjects.GameObject[] = [];
   private boutonsFenetre: Bouton[] = [];
@@ -72,6 +78,9 @@ export class Appel extends Phaser.Scene {
     this.parti = false;
     this.enCours = false;
     this.presse = false;
+    this.toutReveler = false;
+    this.affichee = undefined;
+    this.boutonTout = undefined;
     this.scene10 = [];
     this.fenetre = [];
     this.boutonsFenetre = [];
@@ -134,8 +143,10 @@ export class Appel extends Phaser.Scene {
     // au clavier : A appelle une fois, D dix fois, T ouvre les taux ; Espace ou Entrée pressent une révélation
     this.input.keyboard?.on('keydown', (e: KeyboardEvent) => {
       const k = e.key.toLowerCase();
+      // derrière les Réglages, Échap ne fait que les fermer (ils ont leur propre écoute)
+      if (fenetreOuverte(this) && this.fenetre.length === 0) return;
       if (this.enCours && (e.key === ' ' || e.key === 'Enter')) this.presse = true;
-      else if (e.key === 'Escape') this.fermerLaFenetre();
+      else if (e.key === 'Escape') this.enCours ? this.revelerTout() : this.fermerLaFenetre();
       // une touche maintenue ne relance pas d'Appel, et rien ne part derrière les Réglages
       else if (e.repeat || (fenetreOuverte(this) && this.fenetre.length === 0)) return;
       else if (k === 'a' && !this.enCours && this.fenetre.length === 0) this.b1.declencher();
@@ -165,8 +176,12 @@ export class Appel extends Phaser.Scene {
     }
   }
 
+  /**
+   * Les compteurs. Pendant une révélation, ils montrent la partie d'avant l'Appel, prix payé (`this.affichee`) :
+   * la Cire gagnée et les garanties remises à zéro ne se voient qu'une fois tout révélé (sinon, elles éventent le résultat).
+   */
   private majCompteurs(): void {
-    const p = etat.partie;
+    const p = this.affichee ?? etat.partie;
     this.cireTexte.setText(Math.floor(p.cire).toLocaleString('fr-FR'));
     const pool = poolDeLAppel();
     const actives = garantiesActives(pool);
@@ -177,7 +192,7 @@ export class Appel extends Phaser.Scene {
     if (morceaux.length === 0) morceaux.push('Les garanties s’éveilleront avec les premières Épiques');
     this.garantieTexte.setText(morceaux.join('    '));
     // sans de quoi appeler, on dit où trouver la Cire
-    this.aideTexte?.setText(peutAppeler(p, 1) ? 'Clavier : A ×1 · D ×10 · T taux · 1 à 4 onglets · R Réglages' : 'Cire : primes d’étape, Réserve (15 par heure), découvertes');
+    this.aideTexte?.setText(this.enCours ? (this.boutonTout ? 'Espace : plus vite · Échap : tout révéler' : 'Espace ou appui : plus vite') : peutAppeler(p, 1) ? 'Clavier : A ×1 · D ×10 · T taux · 1 à 4 onglets · R Réglages' : 'Cire : primes d’étape, Réserve (15 par heure), découvertes');
     this.aideTexte?.setY(BAS.y + 36);
     this.varianteTexte.setText(`Variante garantie dans ${g.variante} Appel${g.variante > 1 ? 's' : ''} · ${p.appels.total} Appel${p.appels.total > 1 ? 's' : ''} au total`);
     const pret = !this.enCours;
@@ -227,16 +242,32 @@ export class Appel extends Phaser.Scene {
     this.viderLeResume();
     // un Phare d'élément : mêmes taux, la créature vient de son élément quand sa rareté y en a une
     const prefere = Appel.phare ? new Set(creatures.filter((c) => c.element === Appel.phare).map((c) => c.id)) : undefined;
+    const avant = etat.partie;
     const r = lancerLAppel(etat.partie, poolDeLAppel(), nombre, prefere);
     etat.partie = r.etat;
     // l'Appel est écrit tout de suite : fermer l'onglet pendant la révélation ne perd rien
     sauver();
     this.enCours = true;
+    this.toutReveler = false;
+    this.affichee = { ...avant, cire: avant.cire - (nombre === 10 ? APPEL.prixDix : APPEL.prix) };
+    // un ×10 se passe d'un geste : « Tout révéler » (ou Échap), et le rang des dix arrive aussitôt
+    if (nombre === 10) this.boutonTout = new Bouton(this, 560, 48, 70, 18, 'Tout révéler', () => this.revelerTout(), 'petit', 'etiquette');
     this.majCompteurs();
     void this.reveler(r.revelations, r.cireGagnee).then(() => {
       this.enCours = false;
+      this.affichee = undefined;
+      this.boutonTout?.detruire();
+      this.boutonTout = undefined;
       this.majCompteurs();
     });
+  }
+
+  /** Tout révéler : les venues qui restent passent d'un coup, le rang des dix paraît. */
+  private revelerTout(): void {
+    if (!this.enCours) return;
+    this.toutReveler = true;
+    this.presse = true;
+    this.boutonTout?.activer(false, 'Tout révéler');
   }
 
   private async reveler(revelations: Revelation[], cireGagnee: number): Promise<void> {
@@ -246,12 +277,12 @@ export class Appel extends Phaser.Scene {
     else this.fanal.play('fanal-allume');
     await this.animer(MOUVEMENT_REDUIT ? 120 : 560, (k) => this.dessinerHalo(0.45 + k * 0.9, C.braise[4]!));
     for (let i = 0; i < revelations.length; i++) {
-      this.presse = false;
+      this.presse = this.toutReveler;
       await this.uneRevelation(revelations[i]!, i, revelations.length);
     }
     if (revelations.length > 1) {
       // la dixième reste à l'écran le temps d'être vue (c'est souvent elle que la garantie amène), puis le rang des dix
-      this.presse = false;
+      this.presse = this.toutReveler;
       await this.attendre(1400, true);
       this.montrerLeResume(revelations, cireGagnee);
     }
@@ -277,7 +308,7 @@ export class Appel extends Phaser.Scene {
       `Dix venues : ${nouvelles.length} nouvelle${nouvelles.length > 1 ? 's' : ''}${nouvelles.length ? ` (${nouvelles.join(', ')})` : ''}, ${eclats} Éclat${eclats > 1 ? 's' : ''}.`,
       hautes.length ? `Dont ${hautes.join(', ')}.` : '',
       variantes.length ? `Variantes : ${variantes.join(', ')}.` : '',
-      cireGagnee > 0 ? `+${cireGagnee} Cire.` : '',
+      cireGagnee > 0 ? `+${cireGagnee} Cire${revelations.some((r) => r.palier) ? `, dont ${revelations.reduce((t, r) => t + (r.palier ?? 0), 0)} ${revelations.filter((r) => r.palier).length > 1 ? 'des paliers' : 'du palier'} du Registre` : ''}.` : '',
       solde,
     ].filter(Boolean).join(' ');
   }
@@ -348,11 +379,13 @@ export class Appel extends Phaser.Scene {
     objets.push(nom, sous, ligne);
     if (r.palier > 0) objets.push(texte(this, PONTON.x, 114, `Palier du Registre : +${r.palier} Cire`, { couleur: C.foudre[4]!, police: 'etiquette', contour: true }, [0.5, 0.5]).setDepth(720));
     if (n > 1) objets.push(texte(this, 18, 48, `${i + 1} / ${n}`, { couleur: C.parchemin[1]!, police: 'chiffre', contour: true }, [0, 0.5]).setDepth(720));
-    // le lecteur d'écran reçoit le bilan à la fin (une annonce par venue serait écrasée par la suivante)
+    // le lecteur d'écran suit chaque venue d'un ×10 (sa zone est un journal : les phrases s'enchaînent), puis le bilan ;
+    // « Tout révéler » saute droit au bilan
+    if (n > 1 && !this.toutReveler) direAuLecteur(`${i + 1} sur ${n} : ${d.nom}, ${NOM_DE_RARETE[r.rarete]}${r.gain.type === 'nouvelle' ? ', nouvelle' : ''}${r.variante ? ', variante' : ''}.`);
 
     // la dernière (ou la seule) reste à l'écran jusqu'au prochain geste ; les autres passent d'elles-mêmes
     if (i < n - 1) {
-      this.presse = false;
+      this.presse = this.toutReveler;
       await this.attendre(r.gain.type === 'nouvelle' || RANG[r.rarete] >= 2 || r.variante ? 900 : 450, true);
       await this.animer(this.presse ? 60 : 200, (k) => objets.forEach((o) => (o as unknown as Phaser.GameObjects.Components.Alpha).setAlpha?.(1 - k)));
       objets.forEach((o) => o.destroy());
@@ -392,7 +425,13 @@ export class Appel extends Phaser.Scene {
     });
     const nouvelles = revelations.filter((r) => r.gain.type === 'nouvelle').length;
     const titre = nouvelles > 0 ? `${nouvelles} nouvelle${nouvelles > 1 ? 's' : ''} au Registre` : 'Aucune nouvelle : des Éclats pour l’Éveil';
-    const t = texte(this, 320, 178, cireGagnee > 0 ? `${titre} · +${cireGagnee} Cire` : titre, { couleur: C.parchemin[2]!, police: 'nom', contour: true }, [0.5, 0.5]).setDepth(720);
+    // la Cire gagnée, dite en détail : découvertes, paliers du Registre, Éveils déjà payés (audit : « +400 » pour 6 × 50 sans le palier)
+    const paliers = revelations.reduce((t, r) => t + (r.palier ?? 0), 0);
+    const decouvertes = revelations.filter((r) => r.gain.type === 'nouvelle').length * APPEL.cireDeDecouverte;
+    const reste = cireGagnee - paliers - decouvertes;
+    const nPaliers = revelations.filter((r) => r.palier).length;
+    const detail = [decouvertes ? `${decouvertes} des nouvelles` : '', paliers ? `${paliers} ${nPaliers > 1 ? 'des paliers' : 'du palier'} du Registre` : '', reste > 0 ? `${reste} des Éveils complets` : ''].filter(Boolean);
+    const t = texte(this, 320, 178, cireGagnee > 0 ? `${titre} · +${cireGagnee} Cire${detail.length > 1 ? ` (${detail.join(' + ')})` : ''}` : titre, { couleur: C.parchemin[2]!, police: 'nom', contour: true }, [0.5, 0.5]).setDepth(720);
     this.scene10.push(t);
     const legende = [revelations.some((r) => r.gain.type === 'nouvelle') ? 'Ruban d’or : nouvelle au Registre' : '', revelations.some((r) => r.variante) ? 'V : variante Autre-lueur · P : variante Prisme' : ''].filter(Boolean).join(' · ');
     if (legende) this.scene10.push(texte(this, 320, y + l + 30, legende, { couleur: C.parchemin[1]!, police: 'etiquette', contour: true }, [0.5, 0.5]).setDepth(720));
@@ -411,7 +450,10 @@ export class Appel extends Phaser.Scene {
     const P = 5001;
     const pool = poolDeLAppel();
     // aujourd'hui : avec les créatures en jeu, garanties comprises (la chaîne des compteurs, calculée)
-    const taux = tauxAvecGaranties(pool);
+    // chaque colonne arrondie au dixième sans que son total s'écarte de 100 %
+    const taux = partsArrondies(tauxAvecGaranties(pool));
+    const prevus = partsArrondies(APPEL.taux);
+    const reels = partsArrondies(APPEL.tauxReels);
     this.data.set('fenetre', true);
     const voile = this.add.rectangle(0, 0, 640, 360, hex(C.nuit[0]!), 0.75).setOrigin(0, 0).setDepth(5000).setInteractive();
     voile.on('pointerdown', () => this.fermerLaFenetre());
@@ -436,8 +478,8 @@ export class Appel extends Phaser.Scene {
     RARETES.forEach((r, i) => {
       const y = 84 + i * 17;
       ecrire(110, y, NOM_DE_RARETE[r], COULEUR_DE_RARETE[r]);
-      ecrire(272, y, pc(APPEL.taux[r]), C.parchemin[1]!, [1, 0.5], 'chiffre');
-      ecrire(352, y, pc(APPEL.tauxReels[r]), C.parchemin[1]!, [1, 0.5], 'chiffre');
+      ecrire(272, y, pc(prevus[r]), C.parchemin[1]!, [1, 0.5], 'chiffre');
+      ecrire(352, y, pc(reels[r]), C.parchemin[1]!, [1, 0.5], 'chiffre');
       ecrire(436, y, pc(taux[r]), C.parchemin[2]!, [1, 0.5], 'chiffre');
       ecrire(530, y, String(pool.filter((c) => c.rarete === r).length), C.parchemin[2]!, [1, 0.5], 'chiffre');
     });
@@ -451,7 +493,7 @@ export class Appel extends Phaser.Scene {
       'Tant qu’une rareté n’a aucune créature en jeu, sa part va à celle du dessous.',
       `Variantes : Autre-lueur 2 %, Prisme 0,2 % ; une garantie au ${APPEL.variantes.garantie}e Appel sans variante.`,
       `Un doublon donne 1 Éclat. Une fois les 5 étoiles payées, il donne de la Cire : ${RARETES.map((r) => APPEL.cireDuSurplus[r]).join(', ')} selon la rareté.`,
-      `Une créature nouvelle : ${APPEL.cireDeDecouverte} Cire. Paliers du Registre (entrées : Cire) : ${paliers}, et +${Math.round(BONUS_PAR_PALIER * 100)} % de Lueur chacun.`,
+      `Une créature nouvelle : ${APPEL.cireDeDecouverte} Cire. Paliers du Registre (créatures : Cire) : ${paliers}, et +${Math.round(BONUS_PAR_PALIER * 100)} % de Lueur chacun.`,
     ];
     // une ligne de plus avec un Phare : on serre l'interligne
     const pas = lignes.length > 8 ? 15 : 17;
@@ -460,7 +502,7 @@ export class Appel extends Phaser.Scene {
     b.monterAu(P + 1);
     this.boutonsFenetre.push(b);
     direAuLecteur(
-      `Taux. ${RARETES.map((r) => `${NOM_DE_RARETE[r]} : prévu ${pc(APPEL.taux[r])}, garanties comprises ${pc(APPEL.tauxReels[r])}, aujourd’hui garanties comprises ${pc(taux[r])}, ${pool.filter((c) => c.rarete === r).length} en jeu`).join('. ')}. ${lignes.join(' ')} Échap pour fermer.`,
+      `Taux. ${RARETES.map((r) => `${NOM_DE_RARETE[r]} : prévu ${pc(prevus[r])}, garanties comprises ${pc(reels[r])}, aujourd’hui garanties comprises ${pc(taux[r])}, ${pool.filter((c) => c.rarete === r).length} en jeu`).join('. ')}. ${lignes.join(' ')} Échap pour fermer.`,
     );
   }
 

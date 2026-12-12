@@ -9,7 +9,7 @@ import { etapeDeLaRoute, formations, graineDuCombat, ROUTE } from '../route';
 import { jouer } from '../sons';
 import { creerHalo } from './Route';
 import { ANIMS_DE_STATUT, coupAuContact, creerTexturesDeCoups, departDeCoup, effetDeStatut, impactDeCoup, jouerCoupSur, volDeCoup } from './coups';
-import { Bouton, C, CAMP, HAUTEUR, TUBE, cadrer, cartel, creerAnimations, entrerParVolet, quitterVers, chargerLesImages, filet, hex, medaillon, panneau, plaque, portrait, poserDecor, poserSprite, positionDeCase, souffle, texte, type StyleDeTexte, type Texte } from './commun';
+import { Bouton, C, CAMP, HAUTEUR, TUBE, cadrer, cartel, creerAnimations, entrerParVolet, quitterVers, chargerLesImages, filet, hex, medaillon, panneau, plaque, direAuLecteur, portrait, poserDecor, poserSprite, positionDeCase, souffle, texte, type StyleDeTexte, type Texte } from './commun';
 import { secouer } from './commun';
 import { regarder } from './repos';
 import { habiller, poser, texteFixe } from './apparence';
@@ -121,8 +121,13 @@ export class Combat extends Phaser.Scene {
   private acteurs: string[] = [];
   private graine = 1;
   private vitesse = 1;
+  private boutonPasser?: Bouton;
   private generation = 0;
   private t0 = 0;
+  /** L'issue du combat, connue d'avance, pour Passer. */
+  private resultatFinal?: { vainqueur: Camp; actions: number };
+  /** L'écran de fin est posé : rien ne le repose. */
+  private fini = false;
   /** Le défi de la semaine, quand c'est lui qu'on joue. */
   private defi?: DefiDeLaSemaine;
   /** Le Gardien de l'étape (jamais pendant le défi). */
@@ -186,9 +191,39 @@ export class Combat extends Phaser.Scene {
     // l'arrivée d'un gardien sonne comme un gong
     const gardien = this.gardienDeLEtape;
     if (gardien) this.time.delayedCall(200, () => jouer('gong'));
+    this.resultatFinal = { vainqueur: resultat.vainqueur, actions: resultat.actions };
+    this.fini = false;
     this.poserInterface();
     this.signaler(false);
     void this.rejouer(resultat.journal.slice(1), this.generation);
+  }
+
+  /**
+   * Passer (Échap) : le combat est déjà joué d'avance (journal déterministe) ; on saute à son issue, sans rien
+   * changer au résultat. La relecture s'arrête (la génération change), puis l'écran de fin paraît.
+   */
+  private passer(): void {
+    if (this.fini || !this.resultatFinal) return;
+    this.generation += 1;
+    this.bandeauSpeciale?.destroy();
+    this.voile?.destroy();
+    // le terrain se fige à l'issue : plus d'élan ni d'éclair en cours ; le camp vaincu s'efface
+    // les coups prévus plus tard ne viendront pas ; chaque animation en cours saute à sa fin (et ce qu'elle devait
+    // effacer s'efface : chiffres, éclats)
+    this.time.removeAllEvents();
+    for (const t of this.tweens.getTweens()) t.complete();
+    for (const v of this.vues.values()) {
+      v.dx = 0;
+      v.dy = 0;
+      const vaincu = v.camp !== this.resultatFinal.vainqueur;
+      v.sprite.clearTint().setAlpha(vaincu ? 0.25 : 1);
+      if (vaincu) {
+        v.debout = false;
+        for (const o of [v.barres, v.socle, v.provocation, v.etoiles, v.aura, ...v.icones]) o?.setAlpha(0.25);
+      }
+    }
+    direAuLecteur(`Combat passé : ${this.resultatFinal.vainqueur === 'joueur' ? 'victoire' : 'défaite'}.`);
+    this.finir(this.resultatFinal.vainqueur, this.resultatFinal.actions);
   }
 
   override update(temps: number, delta: number): void {
@@ -286,9 +321,23 @@ export class Combat extends Phaser.Scene {
       this.appliquerVitesse();
       this.boutonVitesse.ecrire(`×${this.vitesse}`);
     }, 'petit');
-    // avant l'étape 1-3, une seule vitesse : le bouton reste éteint
-    if (vitessesOuvertes(etat.partie.franchies).length === 1) this.boutonVitesse.activer(false, '×1');
-    this.input.keyboard?.on('keydown-SPACE', () => this.boutonVitesse.declencher());
+    // avant l'étape 1-3, une seule vitesse : le bouton reste grisé, mais dit pourquoi quand on le touche
+    if (vitessesOuvertes(etat.partie.franchies).length === 1) {
+      this.boutonVitesse.activer(false, '×1');
+      const zone = this.add.zone(599, 336, 33, 16).setOrigin(0, 0).setDepth(1004).setInteractive({ useHandCursor: true });
+      zone.on('pointerdown', () => this.direVitesseFermee());
+    }
+    this.input.keyboard?.on('keydown-SPACE', () => (vitessesOuvertes(etat.partie.franchies).length === 1 ? this.direVitesseFermee() : this.boutonVitesse.declencher()));
+    // Passer : l'issue tout de suite (Échap)
+    this.boutonPasser = new Bouton(this, 548, 336, 47, 16, 'Passer', () => this.passer(), 'petit', 'etiquette');
+    this.input.keyboard?.on('keydown-ESC', () => this.passer());
+  }
+
+  /** La vitesse ×2 n'est pas encore là : on le dit, à l'écran et au lecteur. */
+  private direVitesseFermee(): void {
+    const t = this.texte(615, 326, '×2 après l’étape 1-3', { couleur: C.parchemin[2]!, police: 'etiquette', contour: true }, [1, 0.5]).setDepth(1105);
+    this.tweens.add({ targets: t, alpha: 0, delay: 1400, duration: 300, onComplete: () => t.destroy() });
+    direAuLecteur('La vitesse ×2 s’ouvre après l’étape 1-3. Échap pour passer le combat.');
   }
 
   private appliquerVitesse(): void {
@@ -523,6 +572,8 @@ export class Combat extends Phaser.Scene {
   private async jouerTour(evenements: Evenement[]): Promise<void> {
     let retour: (() => void) | undefined;
     for (const e of evenements) {
+      // « Passer » a posé l'issue : la suite du tour ne se joue plus
+      if (this.fini) return;
       switch (e.type) {
         case 'tour':
           this.majCompteur(e.numero);
@@ -639,6 +690,8 @@ export class Combat extends Phaser.Scene {
           // un temps d'arrêt : le coup qui éteint une créature se sent
           jouer('ko');
           const cible = this.vues.get(e.cible)!;
+          // le lecteur d'écran suit les temps forts du combat : les K.O., les spéciales, l'issue
+          direAuLecteur(`${cible.fiche.nom}${cible.camp === 'joueur' ? ', de ton équipe,' : ''} est à terre.`);
           cible.veille?.destroy();
           cible.veille = undefined;
           cible.sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
@@ -864,6 +917,7 @@ export class Combat extends Phaser.Scene {
       });
     // le nom de la capacité arrive dans un bandeau de biais, comme au théâtre (guide de style, 8.8)
     jouer('speciale');
+    direAuLecteur(`${v.fiche.nom}${v.camp === 'joueur' ? '' : ', en face,'} lance ${nom}.`);
     this.bandeauSpeciale?.destroy();
     const bandeau = this.add.container(700, 160).setDepth(1100).setAngle(-5);
     this.bandeauSpeciale = bandeau;
@@ -997,6 +1051,9 @@ export class Combat extends Phaser.Scene {
   }
 
   private finir(vainqueur: Camp, actions: number): void {
+    if (this.fini) return;
+    this.fini = true;
+    this.boutonPasser?.detruire();
     if (this.defi) return this.finirLeDefi(this.defi, vainqueur, actions);
     const victoire = vainqueur === 'joueur';
     const e = etapeDeLaRoute(this.etape);
@@ -1006,8 +1063,18 @@ export class Combat extends Phaser.Scene {
     const debloque = etat.partie.franchies > avant.franchies;
     const gagne = victoire ? etat.partie.lueur - avant.lueur : 0;
     etat.reculs = victoire ? 0 : etat.reculs + 1;
+    // trois défaites de suite à l'étape qu'on n'a pas encore franchie : l'enchaînement s'arrête (comme hors ligne)
+    let arret = false;
+    if (this.etape === avant.franchies && etat.enchainer) {
+      etat.echecsALaFrontiere = victoire ? 0 : etat.echecsALaFrontiere + 1;
+      if (etat.echecsALaFrontiere >= 3 && etat.enchainer) {
+        etat.enchainer = false;
+        etat.echecsALaFrontiere = 0;
+        arret = true;
+      }
+    }
     const ouvert = nouveauxDeblocages(avant.franchies, etat.partie.franchies).map((d) => d.cle);
-    etat.dernierResultat = { etape: this.etape, victoire, lueur: Math.round(gagne), debloque, deblocages: ouvert };
+    etat.dernierResultat = { etape: this.etape, victoire, lueur: Math.round(gagne), debloque, deblocages: ouvert, ...(arret ? { arret } : {}) };
     if (victoire) {
       // une première victoire sonne la fanfare (section 8.7)
       jouer(debloque ? 'fanfare' : 'victoire');
@@ -1062,6 +1129,7 @@ export class Combat extends Phaser.Scene {
   private afficherLaFin(victoire: boolean, titreTexte: string, note: string, vainqueur: Camp, actions: number, breloque?: Breloque): void {
     this.celebrer(vainqueur);
     const ligne2 = breloque ? `Breloque : ${BRELOQUES[breloque].nom}` : undefined;
+    direAuLecteur(`${victoire ? 'Victoire' : 'Défaite'} : ${titreTexte}. ${note}.${ligne2 ? ` ${ligne2}.` : ''} Clique ou attends pour revenir à la Route.`);
     const fond = this.panneau(210, 140, 220, ligne2 ? 92 : 84, 'panneau-grand').setDepth(1200).setAlpha(0);
     const pl = plaque(this, 320, 132, victoire ? 'Victoire' : 'Défaite', victoire ? C.braise[4]! : C.aube[3]!);
     pl.fond.setDepth(1201).setAlpha(0);

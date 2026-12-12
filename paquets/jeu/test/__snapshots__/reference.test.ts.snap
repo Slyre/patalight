@@ -18,17 +18,17 @@ exports[`les combats de référence > quatre duels à cinq contre cinq entre les
 
 exports[`les combats de référence > une étape sur trois de la Route et les trois Gardiens, équipe de départ deux niveaux au-dessus 1`] = `
 [
-  "1-1 La lisière : joueur en 14 actions · action 14, bonus 1, bouclier 1, brulure 2, debut 1, degats 12, energie 24, fin 1, ko 3, passif 1, soin 4, statut 1, statut_fin 1, tour 14 · 372c1e86",
-  "1-4 Le cercle de pierres : joueur en 16 actions · action 16, bonus 1, bouclier 1, debut 1, degats 14, energie 27, fin 1, ko 3, soin 7, statut 1, tour 16 · 1d70650f",
-  "1-7 Les dolmens : joueur en 25 actions · action 25, bonus 1, bouclier 2, debut 1, degats 22, energie 41, fin 1, ko 6, soin 9, statut 1, statut_fin 1, tour 25 · 01dc003a",
-  "1-10 Le Gardien de la lande : adversaire en 17 actions · action 17, bouclier 1, debut 1, degats 16, energie 29, fin 1, ko 4, mecanique 1, passif 1, soin 5, statut 1, tour 17 · 2090283c",
-  "2-3 L'eau dormante : adversaire en 14 actions · action 14, bonus 2, bouclier 1, debut 1, degats 13, energie 24, fin 1, ko 3, passif 1, soin 7, statut 3, tour 14 · 173b3777",
-  "2-6 Les nénuphars : adversaire en 23 actions · action 23, bonus 3, bouclier 3, debut 1, degats 18, energie 41, fin 1, ko 4, soin 12, statut 5, statut_fin 2, tour 23 · f554068f",
-  "2-9 La brume basse : adversaire en 16 actions · action 16, bonus 1, bouclier 1, debut 1, degats 15, energie 28, fin 1, ko 3, soin 4, statut 3, statut_fin 1, tour 16 · b4e2159f",
-  "2-10 Le Gardien du marais : adversaire en 17 actions · action 16, bonus 1, bouclier 1, debut 1, degats 15, energie 33, fin 1, ko 3, mecanique 1, soin 9, statut 2, statut_fin 1, tour 17 · d530cdda",
-  "3-2 Les lamelles : adversaire en 30 actions · action 30, bonus 5, bouclier 3, debut 1, degats 24, energie 53, fin 1, ko 5, passif 2, soin 14, statut 2, statut_fin 2, tour 30 · aa3d036f",
-  "3-5 Les spores bleues : adversaire en 21 actions · action 20, bouclier 2, debut 1, degats 18, energie 35, fin 1, ko 3, passe 1, passif 2, soin 11, statut 2, statut_fin 1, tour 21 · 0c0e5903",
-  "3-8 Le tapis de mousse : adversaire en 22 actions · action 22, bonus 3, bouclier 1, debut 1, degats 19, energie 43, fin 1, ko 3, passif 2, soin 11, statut 2, tour 22 · 192e43d3",
-  "3-10 Le Gardien de la forêt : adversaire en 14 actions · action 14, bonus 1, bouclier 1, debut 1, degats 13, energie 24, fin 1, ko 3, passif 2, soin 1, statut 1, tour 14 · 9a6f0f04",
+  "1-1 La lisière : joueur en 14 actions · action 14, bonus 1, bouclier 1, brulure 2, debut 1, degats 12, energie 24, fin 1, ko 3, passif 1, soin 7, statut 1, statut_fin 1, tour 14 · a7ca1dca",
+  "1-4 Le cercle de pierres : joueur en 16 actions · action 16, bonus 1, bouclier 1, debut 1, degats 14, energie 27, fin 1, ko 3, soin 8, statut 3, tour 16 · f0541c0a",
+  "1-7 Les dolmens : adversaire en 16 actions · action 16, bouclier 1, debut 1, degats 15, energie 27, fin 1, ko 4, soin 6, tour 16 · b9c064be",
+  "1-10 Le Gardien de la lande : adversaire en 17 actions · action 17, bouclier 1, debut 1, degats 16, energie 29, fin 1, ko 4, mecanique 1, passif 1, soin 3, statut 1, tour 17 · 02d362c6",
+  "2-3 L'eau dormante : adversaire en 24 actions · action 24, bonus 5, bouclier 3, debut 1, degats 18, energie 44, fin 1, ko 3, passif 1, soin 15, statut 6, statut_fin 1, tour 24 · 78d9a25d",
+  "2-6 Les nénuphars : adversaire en 16 actions · action 16, bonus 1, bouclier 1, debut 1, degats 15, energie 29, fin 1, ko 3, soin 5, statut 3, statut_fin 1, tour 16 · c6402f51",
+  "2-9 La brume basse : adversaire en 25 actions · action 25, bonus 4, bouclier 2, debut 1, degats 21, energie 46, fin 1, ko 4, soin 13, statut 4, statut_fin 2, tour 25 · 36c5c633",
+  "2-10 Le Gardien du marais : adversaire en 17 actions · action 16, bonus 1, bouclier 1, debut 1, degats 15, energie 33, fin 1, ko 3, mecanique 1, soin 10, statut 2, statut_fin 1, tour 17 · 0e9ae09e",
+  "3-2 Les lamelles : adversaire en 21 actions · action 21, bonus 3, bouclier 1, debut 1, degats 18, energie 38, fin 1, ko 4, passif 2, soin 11, statut 2, statut_fin 1, tour 21 · f6f95bdb",
+  "3-5 Les spores bleues : adversaire en 22 actions · action 22, bonus 1, bouclier 2, debut 1, degats 19, energie 37, fin 1, ko 4, passif 2, soin 5, statut 2, tour 22 · e93f9882",
+  "3-8 Le tapis de mousse : adversaire en 23 actions · action 23, bonus 4, bouclier 1, debut 1, degats 19, energie 44, fin 1, ko 3, passif 2, soin 14, statut 3, tour 23 · 093b5a88",
+  "3-10 Le Gardien de la forêt : adversaire en 14 actions · action 14, bonus 1, bouclier 1, debut 1, degats 13, energie 24, fin 1, ko 3, passif 2, soin 1, statut 1, tour 14 · bd32a2f1",
 ]
 `;

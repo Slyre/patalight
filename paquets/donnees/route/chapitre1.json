@@ -9,14 +9,14 @@
       1
     ],
     [
+      "azur",
+      "arriere",
+      1
+    ],
+    [
       "braise",
       "arriere",
       0
-    ],
-    [
-      "azur",
-      "arriere",
-      2
     ]
   ],
   "etapes": [
@@ -58,7 +58,7 @@
           0
         ],
         [
-          "cobra",
+          "aigle",
           "arriere",
           2
         ]

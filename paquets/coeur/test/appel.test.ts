@@ -129,6 +129,23 @@ describe("l'Appel dans la partie", () => {
     expect(() => lancerLAppel({ ...p, cire: 99 }, COMPLET, 1)).toThrow(/100 Cire/);
   });
 
+  it('le compteur de variante suit l’Appel ×10 : remis à zéro par la variante, puis un par venue qui suit (audit)', () => {
+    let vues = 0;
+    for (let graine = 1; graine < 400 && vues < 5; graine++) {
+      const p = { ...nouvellePartie(['c0'], graine), appels: { ...appelsVierges(), sansVariante: 1 } };
+      const r = lancerLAppel(p, COMPLET, 10);
+      const derniere = r.revelations.map((v) => v.variante !== null).lastIndexOf(true);
+      if (derniere < 0) {
+        expect(prochainesGaranties(r.etat.appels).variante).toBe(APPEL.variantes.garantie - 11);
+        continue;
+      }
+      vues++;
+      // une variante au 6e Appel du ×10 : quatre venues après elle, donc 96 au compteur
+      expect(prochainesGaranties(r.etat.appels).variante).toBe(APPEL.variantes.garantie - (9 - derniere));
+    }
+    expect(vues).toBeGreaterThan(0);
+  });
+
   it("l'Éveil coûte 1, 2, 3, 4 puis 5 Éclats", () => {
     let p: EtatDePartie = { ...nouvellePartie(['c0']), collection: { c0: { eveil: 0, eclats: 3, variantes: [] } } };
     p = eveillerDansLaPartie(p, 'c0');
@@ -201,7 +218,9 @@ describe('les cas limites de l’Appel', () => {
 
   it('une partie neuve compte comme acquis les paliers que ses créatures de départ atteignent', () => {
     expect(nouvellePartie(['c0', 'c1', 'c2']).appels.paliers).toBe(0);
-    expect(nouvellePartie(COMPLET.slice(0, 11).map((c) => c.id)).appels.paliers).toBe(1);
+    // paliers à 4, 8, 12 et 16 entrées : onze en atteignent deux
+    expect(nouvellePartie(COMPLET.slice(0, 11).map((c) => c.id)).appels.paliers).toBe(2);
+    expect(nouvellePartie(COMPLET.slice(0, 16).map((c) => c.id)).appels.paliers).toBe(4);
   });
 });
 

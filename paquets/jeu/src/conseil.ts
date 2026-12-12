@@ -54,8 +54,10 @@ export function conseilApresDefaite(
   }
 
   // 3. une créature de l'arrière sans Abri
+  // seulement si une créature hors de l'équipe peut venir la couvrir (avec trois créatures pour six cases, on ne couvre
+  // qu'une rangée : le conseil serait impossible à suivre — audit)
   const exposee = exposees(equipe)[0];
-  if (exposee) return { texte: `${donnees(exposee).nom} est exposée à l’arrière : place quelqu’un devant elle.`, levier: 'equipe' };
+  if (exposee && reserve.length > 0) return { texte: `${donnees(exposee).nom} est exposée à l’arrière : mets une créature dans la colonne Avant, sur sa rangée.`, levier: 'equipe' };
 
   // 4. l'élément fort manque à la collection : l'Appel, en avant-dernier recours (jamais avant ce qu'on peut faire avec ce qu'on a)
   if (dominant && n >= 2 && appelPossible) {

@@ -1,4 +1,4 @@
-import { BRELOQUES, etapeJouable, peutAppeler, lireSynergies, MECANIQUES, plafondDeLaReserve, puissanceDEquipe, releverLaReserve, remplirLaReserve, lueurParMinuteDeLaPartie, monterLaFlamme, peutMonterLaFlamme, prixDeLaFlamme } from '@patalight/coeur';
+import { BRELOQUES, primeDeLEtape, etapeJouable, peutAppeler, lireSynergies, MECANIQUES, plafondDeLaReserve, puissanceDEquipe, releverLaReserve, remplirLaReserve, lueurParMinuteDeLaPartie, monterLaFlamme, peutMonterLaFlamme, prixDeLaFlamme } from '@patalight/coeur';
 import { chapitres, creatures, equilibrage } from '@patalight/donnees';
 import Phaser from 'phaser';
 import { etat } from '../etat';
@@ -8,9 +8,9 @@ import { attendLeJoueur, etapeAutomatique, etapeDeLaRoute, etapesDuChapitre, ROU
 import { apparenceDe, cleVisuelle, formeDe, statsDansLaPartie } from '../creatures';
 import { DEFI, defiDeLaSemaine, defiOuvert, defiReleve, empechement, flammeDuDefi, semaineDe, stadeDuDefi } from '../defi';
 import { compact } from '../textes';
-import { sauver } from '../persistance';
+import { doitAccueillir, marquerAccueilli, sauver } from '../persistance';
 import { jouer } from '../sons';
-import { Bouton, direAuLecteur, C, cadrer, cartel, entrerParVolet, faireArriver, quitterVers, chargerLesImages, filet, hex, panneau, plaque, portrait, poserDecor, poserOnglets, poserSprite, positionDeCase, souffle, texte, type Texte } from './commun';
+import { Bouton, direAuLecteur, murmurer, MOUVEMENT_REDUIT, C, cadrer, cartel, entrerParVolet, faireArriver, quitterVers, chargerLesImages, filet, hex, panneau, plaque, portrait, poserDecor, poserOnglets, poserSprite, positionDeCase, souffle, texte, type Texte } from './commun';
 
 /**
  * La Route du jalon 1, habillée du kit Lanterne.
@@ -99,6 +99,8 @@ export class Route extends Phaser.Scene {
     this.deblocagesDuRecit = [];
     this.releve = false;
     if (etat.enchainer) etat.etape = etapeAutomatique(etat.partie, etat.reculs);
+    // sans enchaînement, une victoire qui débloque mène quand même à l'étape suivante (audit : on restait sur l'étape gagnée)
+    else if (etat.dernierResultat?.victoire && etat.dernierResultat.debloque && etat.dernierResultat.etape === etat.etape) etat.etape = Math.min(etat.partie.franchies, ROUTE.length - 1);
     this.chapitreVu = etapeDeLaRoute(etat.etape).chapitre;
   }
 
@@ -153,6 +155,7 @@ export class Route extends Phaser.Scene {
     // en bas à gauche : l'enchaînement
     new Bouton(this, 10, 332, 99, 19, '', () => {
       etat.enchainer = !etat.enchainer;
+      etat.echecsALaFrontiere = 0;
       this.depuis = 0;
       this.majEnchainer();
     }, 'sombre');
@@ -174,12 +177,80 @@ export class Route extends Phaser.Scene {
     this.signaler();
     const p = etat.partie;
     // d'abord ce qui presse (le combat suivant part dans 3 s), puis l'essentiel ; la liste des touches, une seule fois (H la redit)
-    const presse = etat.enchainer && !attendLeJoueur(p, etat.etape) && !etat.absence ? 'Combat suivant dans 3 secondes, Espace pour arrêter. ' : '';
+    const presse = etat.enchainer && (etat.geste || etat.demo) && !attendLeJoueur(p, etat.etape) && !etat.absence ? 'Combat suivant dans 3 secondes, Espace pour arrêter. ' : '';
     if (resultat) direAuLecteur(`${presse}${resultat} ${this.phraseDEtape()}`);
     else direAuLecteur(`${presse}Route. ${this.phraseDEtape()} Flamme ${p.flamme}, ${Math.floor(p.lueur)} Lueur, ${Math.floor(p.cire)} Cire.${Route.touchesDites ? ' H pour l’aide du clavier.' : ` ${AIDE_DE_LA_ROUTE}`}`);
     Route.touchesDites = true;
     faireArriver(this);
     entrerParVolet(this);
+    // le cadeau de départ dort encore après la première victoire : l'onglet d'Appel le rappelle (audit : 1-4 demande une
+    // créature de l'Appel, et rien n'y menait)
+    if (p.appels.total === 0 && p.franchies >= 1 && peutAppeler(p, 10) && Object.keys(p.collection).length < creatures.length) {
+      const rappel = texte(this, 557, 38, 'Ton cadeau : 10 Appels t’attendent ici', { couleur: C.braise[4]!, police: 'etiquette', contour: true }, [1, 0]).setDepth(1003);
+      if (!MOUVEMENT_REDUIT) this.tweens.add({ targets: rappel, y: 41, yoyo: true, repeat: -1, duration: 600, ease: 'Sine.easeInOut' });
+      if (!resultat) direAuLecteur('Ton cadeau de départ paie dix Appels : touche 3 pour l’onglet Appel.');
+    }
+        // une partie neuve : un mot d'accueil, une seule fois, qui présente les monnaies et la Flamme
+    if (doitAccueillir()) this.time.delayedCall(MOUVEMENT_REDUIT ? 0 : 450, () => this.ouvrirLaBienvenue());
+  }
+
+  /** La bienvenue d'une partie neuve : ce qu'on fait sur la Route, et les mots du jeu (audit : rien ne les présentait). */
+  private ouvrirLaBienvenue(): void {
+    if (this.data.get('fenetre') || this.parti) return;
+    this.data.set('fenetre', true);
+    const objets: Phaser.GameObjects.GameObject[] = [];
+    const P = 5001;
+    objets.push(this.add.rectangle(0, 0, 640, 360, hex(C.nuit[0]!), 0.72).setOrigin(0, 0).setDepth(5000).setInteractive());
+    const cadre = panneau(this, 118, 58, 404, 248, 'panneau-grand').setDepth(P);
+    objets.push(cadre);
+    const pl = plaque(this, 320, 50, 'Bienvenue sur la Route');
+    pl.fond.setDepth(P + 1);
+    pl.texte.setDepth(P + 2);
+    objets.push(pl.fond, pl.texte);
+    const lignes: [string, string][] = [
+      ['', 'Tes créatures se battent seules. Choisis l’étape, puis Combattre (Entrée).'],
+      ['Lueur', 'chaque victoire en donne, et la Réserve en garde même quand tu es absent.'],
+      ['Flamme', 'le niveau de toute l’équipe. « Raviver la Flamme » (F) la monte, contre de la Lueur.'],
+      ['Cire', 'paie l’Appel, qui fait venir de nouvelles créatures (onglet Appel).'],
+      ['Éclats', 'un double tiré à l’Appel : il éveille la créature (une étoile de plus).'],
+      ['Cœurs', 'premières victoires et Réserve en donnent ; ils font évoluer une créature (Registre).'],
+    ];
+    let y = 78;
+    for (const [mot, phrase] of lignes) {
+      if (mot) {
+        const m = texte(this, 138, y, mot, { couleur: C.braise[4]!, police: 'nom' }, [0, 0]).setDepth(P + 2);
+        objets.push(m);
+      }
+      const corps = texte(this, mot ? 196 : 138, y + (mot ? 1 : 0), phrase, { couleur: C.parchemin[2]!, police: mot ? 'etiquette' : 'nom' }, [0, 0]).setDepth(P + 2);
+      corps.setStyle({ wordWrap: { width: mot ? 306 : 364 } });
+      objets.push(corps);
+      y += Math.max(mot ? 16 : 20, corps.height + 7);
+    }
+    objets.push(filet(this, 138, y + 2, 364).setDepth(P + 1));
+    objets.push(texte(this, 320, y + 14, 'Les combats s’enchaînent tout seuls quand tu allumes « Enchaîner » (Espace).', { couleur: C.parchemin[1]!, police: 'etiquette' }, [0.5, 0.5]).setDepth(P + 2));
+    objets.push(texte(this, 320, y + 28, 'Rien de payant, jamais.', { couleur: C.seve[3]!, police: 'etiquette' }, [0.5, 0.5]).setDepth(P + 2));
+    let touches: ((e: KeyboardEvent) => void) | undefined;
+    const fermer = () => {
+      if (touches) this.input.keyboard?.off('keydown', touches);
+      this.data.set('fenetre', false);
+      objets.forEach((o) => o.destroy());
+      bouton.detruire();
+      marquerAccueilli();
+      direAuLecteur(`Route. ${this.phraseDEtape()} Entrée pour combattre.`);
+    };
+    // le panneau s'arrête sous le bouton, à la hauteur du texte
+    cadre.setSize(404, y + 76 - 58);
+    const bouton = new Bouton(this, 260, y + 42, 120, 22, 'Commencer', fermer, 'principal', 'nom');
+    bouton.monterAu(P + 3);
+    touches = (e: KeyboardEvent) => {
+      if (e.repeat) return;
+      if (e.key === 'Enter' || e.key === 'Escape' || e.key === ' ') {
+        e.stopImmediatePropagation();
+        fermer();
+      }
+    };
+    this.input.keyboard?.on('keydown', touches);
+    direAuLecteur(`Bienvenue sur la Route. ${lignes.map(([m, l]) => (m ? `${m} : ${l}` : l)).join(' ')} Rien de payant, jamais. Entrée pour commencer.`);
   }
 
   override update(temps: number, delta: number): void {
@@ -196,7 +267,8 @@ export class Route extends Phaser.Scene {
     if (montre !== this.lueurAffichee) this.majLueur();
 
     this.jaugeEnchainement.clear();
-    if (!etat.enchainer || this.parti || attendLeJoueur(etat.partie, etat.etape) || etat.absence || this.data.get('fenetre')) return;
+    // rien ne part tout seul avant le premier geste du joueur (au lancement, ou après un rechargement)
+    if (!etat.enchainer || (!etat.geste && !etat.demo) || this.parti || attendLeJoueur(etat.partie, etat.etape) || etat.absence || this.data.get('fenetre')) return;
     this.depuis += delta;
     // ?demo : la Flamme monte toute seule, un niveau toutes les 0,5 s
     if (etat.demo && peutMonterLaFlamme(etat.partie, equilibrage.economie) && this.depuis > 600 + this.achatsDemo * 500) {
@@ -228,10 +300,12 @@ export class Route extends Phaser.Scene {
     }
     if (k === 'enter') this.lancer();
     else if (k === 'd' && defiOuvert(etat.partie)) this.ouvrirLeDefi();
+    else if (k === 'd') murmurer(this, 'Le défi de la semaine s’ouvre après le dernier Gardien (étape 3-10).');
     else if (k === 'f') this.acheterLaFlamme();
     else if (k === 'v') this.relever();
     else if (k === ' ') {
       etat.enchainer = !etat.enchainer;
+      etat.echecsALaFrontiere = 0;
       this.depuis = 0;
       this.majEnchainer();
       direAuLecteur(etat.enchainer ? 'Enchaîner : oui' : 'Enchaîner : non');
@@ -251,7 +325,7 @@ export class Route extends Phaser.Scene {
     const e = etapeDeLaRoute(etat.etape);
     const noms = e.adversaires.map(([id]) => creatures.find((c) => c.id === id)!.nom).join(', ');
     const m = e.gardien ? MECANIQUES[e.gardien.mecanique] : undefined;
-    return `Étape ${e.chapitre + 1}-${e.rang + 1}, ${e.nom}${m ? `, Gardien : ${m.nom}, ${m.texte}` : ''}. Adversaires : ${noms}. +${e.lueur} Lueur par victoire.${etat.etape < etat.partie.franchies ? ' Déjà franchie.' : ''}`;
+    return `Étape ${e.chapitre + 1}-${e.rang + 1}, ${e.nom}${m ? `, Gardien : ${m.nom}, ${m.texte}` : ''}. Adversaires : ${noms}. +${e.lueur} Lueur par victoire.${etat.etape < etat.partie.franchies ? ' Déjà franchie.' : ` Première victoire : +${primeDeLEtape(etat.partie, Boolean(e.gardien), equilibrage.economie).lueur} Lueur et +${primeDeLEtape(etat.partie, Boolean(e.gardien), equilibrage.economie).cire} Cire de plus.`}`;
   }
 
   private signaler(): void {
@@ -616,7 +690,8 @@ export class Route extends Phaser.Scene {
     lignes.forEach((l, i) => {
       const y = Y0 + 44 + i * 15;
       const lib = texte(this, xl, y, l.libelle, { couleur: C.parchemin[1]!, police: 'nom' }, [0, 0.5]).setDepth(P + 1).setAlpha(0);
-      const val = texte(this, xv, y, l.roule !== undefined ? '+0' : l.valeur, { couleur: l.couleur ?? C.parchemin[2]!, police: l.roule !== undefined ? 'chiffre' : 'nom' }, [1, 0.5]).setDepth(P + 1).setAlpha(0);
+      // sans mouvement, la valeur finale tout de suite ; sinon elle roule depuis +0
+      const val = texte(this, xv, y, l.roule !== undefined ? (MOUVEMENT_REDUIT ? `+${compact(l.roule)}` : '+0') : l.valeur, { couleur: l.couleur ?? C.parchemin[2]!, police: l.roule !== undefined ? 'chiffre' : 'nom' }, [1, 0.5]).setDepth(P + 1).setAlpha(0);
       this.recit.push(lib, val);
       const delai = 300 + i * 380;
       // la ligne paraît : elle arrive de 12 px et dépasse de 2 px avant de se poser
@@ -626,7 +701,7 @@ export class Route extends Phaser.Scene {
         this.tweens.chain({ targets: o, tweens: [{ x: x0 + 2, alpha: 1, duration: 150, delay: delai, ease: 'Quad.easeOut' }, { x: x0, duration: 30 }] });
       }
       this.time.delayedCall(delai, () => jouer('lueur', i * 2));
-      if (l.roule !== undefined) {
+      if (l.roule !== undefined && !MOUVEMENT_REDUIT) {
         const compteur = { v: 0 };
         this.tweens.add({ targets: compteur, v: l.roule, delay: delai + 120, duration: 520, ease: 'Cubic.easeOut', onUpdate: () => val.setText(`+${compact(Math.round(compteur.v))}`) });
       }
@@ -740,7 +815,8 @@ export class Route extends Phaser.Scene {
     const noms = e.adversaires.map(([id]) => creatures.find((c) => c.id === id)!.nom).join(' · ');
     // un Gardien : sa carte s'allonge pour dire sa mécanique
     const m = e.gardien ? MECANIQUES[e.gardien.mecanique] : undefined;
-    const h = m ? 99 : 75;
+    // une étape pas encore franchie dit aussi sa prime de première victoire (audit : « +5 » annoncé, 55 reçus)
+    const h = (m ? 99 : 75) + (franchie ? 0 : 10);
     const fond = panneau(this, 230, 116, 180, h, 'panneau-grand');
     const titre = texte(this, 320, 133, e.nom, { couleur: e.gardien ? C.aube[3]! : C.braise[4]!, police: 'titre' }, [0.5, 0.5]).setDepth(1002);
     const sep = filet(this, 246, 144, 148);
@@ -756,6 +832,11 @@ export class Route extends Phaser.Scene {
     const gain = texte(this, 316, yGain, `+${e.lueur}`, { couleur: C.parchemin[2]!, police: 'chiffre' }, [0.5, 0.5]).setDepth(1002);
     const icone = this.add.image(gain.x + gain.width / 2 + 8, yGain, 'monnaie-lueur').setScale(0.6).setDepth(1002);
     this.infos.push(gain, icone);
+    if (!franchie) {
+      const prime = primeDeLEtape(etat.partie, Boolean(e.gardien), equilibrage.economie);
+      const morceaux = [`+${prime.lueur} Lueur`, `+${prime.cire} Cire`, ...(prime.coeurs ? [`+${prime.coeurs} Cœur${prime.coeurs > 1 ? 's' : ''}`] : []), ...(prime.breloque ? ['une breloque'] : [])];
+      this.infos.push(texte(this, 320, yGain + 12, `1re victoire : ${morceaux.join(', ')}`, { couleur: C.braise[4]!, police: 'etiquette' }, [0.5, 0.5]).setDepth(1002));
+    }
     const sousLaCarte = 116 + h + 5;
     if (franchie) this.infos.push(texte(this, 320, sousLaCarte, 'déjà franchie', { couleur: C.parchemin[1]!, police: 'texte', contour: true }, [0.5, 0]).setDepth(1002));
     else if (attendLeJoueur(etat.partie, etat.etape)) this.infos.push(texte(this, 320, sousLaCarte, 'Le Gardien t\'attend : lance le combat quand tu es prêt', { couleur: C.aube[3]!, police: 'texte', contour: true }, [0.5, 0]).setDepth(1002));
@@ -782,8 +863,18 @@ export class Route extends Phaser.Scene {
     const fini = r.victoire && r.debloque && etapeDeLaRoute(r.etape).gardien !== undefined;
     // ce que la victoire vient d'ouvrir passe en bandeau, l'un après l'autre
     (r.deblocages ?? []).forEach((cle, i) => this.time.delayedCall(1500 + i * 2600, () => this.annoncerDeblocage(cle)));
+    // après 1-3 (×2 ouvert), l'enchaînement se propose, une fois les bandeaux passés
+    if (r.victoire && r.debloque && r.etape === 2 && !etat.enchainer)
+      this.time.delayedCall(1500 + (r.deblocages ?? []).length * 2600, () => !etat.enchainer && murmurer(this, 'Envie de souffler ? Allume « Enchaîner » (Espace) : les combats s’enchaînent seuls.', 318));
     // une défaite n'a pas de texte flottant : le bandeau du conseil la dit
-    if (!r.victoire) return `Défaite. Conseil : ${this.poserConseil(r.etape)}`;
+    if (!r.victoire) {
+      const conseil = this.poserConseil(r.etape);
+      if (r.arret) {
+        const t = texte(this, 320, 236, 'Trois défaites de suite : l’enchaînement s’arrête', { couleur: C.aube[3]!, police: 'nom', contour: true }, [0.5, 0.5]).setDepth(1100);
+        this.tweens.add({ targets: t, alpha: 0, delay: 3500, duration: 600, onComplete: () => t.destroy() });
+      }
+      return r.arret ? `Défaite. Trois défaites de suite à cette étape : l'enchaînement s'arrête. Conseil : ${conseil}` : `Défaite. Conseil : ${conseil}`;
+    }
     const ligne = fini ? (r.etape === ROUTE.length - 1 ? 'La Route est finie !' : 'Chapitre terminé !') : `+${r.lueur} Lueur`;
     if (r.victoire) this.fairePleuvoirLaLueur(r.etape, r.lueur);
     const img = texte(this, 320, 220, ligne, { couleur: r.victoire ? C.braise[4]! : C.aube[3]!, police: r.victoire && !fini ? 'gros' : 'titre', contour: true }, [0.5, 0.5]).setDepth(1100);

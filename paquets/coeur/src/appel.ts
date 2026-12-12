@@ -34,10 +34,11 @@ export const APPEL = {
   /** Une créature nouvelle au Registre rapporte de la Cire, puis chaque palier. */
   cireDeDecouverte: 50,
   paliersDuRegistre: [
-    { entrees: 6, cire: 100 },
-    { entrees: 12, cire: 200 },
-    { entrees: 18, cire: 300 },
-    { entrees: 24, cire: 500 },
+    // un quart, la moitié, trois quarts, puis tout le Registre (16 créatures en jeu ; il en comptait 24 sur le papier)
+    { entrees: 4, cire: 100 },
+    { entrees: 8, cire: 200 },
+    { entrees: 12, cire: 300 },
+    { entrees: 16, cire: 500 },
   ],
 } as const;
 

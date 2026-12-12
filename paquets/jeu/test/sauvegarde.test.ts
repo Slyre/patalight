@@ -1,4 +1,4 @@
-import { nouvellePartie, plafondDeLaReserve, releverLaReserve, remplirLaReserve } from '@patalight/coeur';
+import { APPEL, nouvellePartie, plafondDeLaReserve, releverLaReserve, remplirLaReserve } from '@patalight/coeur';
 import { equilibrage, equipeDeDepart } from '@patalight/donnees';
 import { describe, expect, it } from 'vitest';
 import { calculerAbsence, PAS_D_ABSENCE } from '../src/absence';
@@ -68,6 +68,35 @@ describe('la sauvegarde', () => {
   });
 });
 
+describe('la Réserve pendant une courte absence (audit : 6 min, 0 Lueur ?)', () => {
+  it('six minutes à l’étape 1-2 mettent six minutes de Lueur dans la Réserve, et un peu de Cire', () => {
+    const p = { ...nouvellePartie(equipeDeDepart.map(([id]) => id), 5), franchies: 1, flamme: 2 };
+    const { partie, resume } = calculerAbsence(p, equipeDeDepart, 6 * 60 * 1000);
+    const parMinute = 10 * 1.08; // le rythme de l'étape 1-2
+    expect(resume.lueur).toBeGreaterThanOrEqual(6 * parMinute - 1e-6);
+    expect(partie.reserve.lueur).toBeCloseTo(resume.lueur, 6);
+    expect(resume.cire).toBeGreaterThanOrEqual(1.5 - 1e-9);
+  });
+});
+
+describe('les paliers du Registre rapprochés', () => {
+  it('une ancienne partie qui en atteint déjà de nouveaux les reçoit au chargement, Cire comprise, une seule fois', () => {
+    const s = versSauvegarde(etatDeTest(), new Date('2026-12-20T21:30:02Z'), '2026-12-20T14:58:11Z');
+    // neuf entrées (quatre de l'état de test et cinq de plus), un seul palier payé sous l'ancienne règle (6 entrées)
+    const plus = Object.fromEntries(['orage', 'aigle', 'flammeche', 'cobra', 'lames'].map((id) => [id, { eveil: 0, eclats: 0, variantes: [] }]));
+    const ancienne = { ...s, collection: { ...s.collection, ...plus }, appels: { ...s.appels, paliers: 1 } };
+    const n = Object.keys(ancienne.collection).length;
+    const dus = APPEL.paliersDuRegistre.filter((p) => n >= p.entrees);
+    const e = depuisSauvegarde(ancienne);
+    expect(dus).toHaveLength(2);
+    expect(e.partie.appels.paliers).toBe(2);
+    expect(e.partie.cire).toBe(ancienne.monnaies.cire + dus.slice(1).reduce((t, p) => t + p.cire, 0));
+    // relue, elle ne paie plus rien
+    const relue = depuisSauvegarde(versSauvegarde(e, new Date('2026-12-20T21:31:00Z'), '2026-12-20T14:58:11Z'));
+    expect(relue.partie.cire).toBe(e.partie.cire);
+  });
+});
+
 describe('la migration vers la version 2 (l’Appel)', () => {
   it('garde les onze créatures d’avant, ajoute le cadeau de départ, et donne toujours la même graine', () => {
     const v2 = versSauvegarde(etatDeTest(), new Date('2026-12-20T21:30:02Z'), '2026-12-20T14:58:11Z');
@@ -76,9 +105,9 @@ describe('la migration vers la version 2 (l’Appel)', () => {
     const lue = lireSauvegarde(JSON.stringify(v1));
     expect(lue.version).toBe(2);
     expect(Object.keys(lue.collection)).toHaveLength(11);
-    // le cadeau, et le palier des six entrées que les onze atteignent déjà
-    expect(lue.monnaies.cire).toBe(250 + 1000 + 100);
-    expect(lue.appels.paliers).toBe(1);
+    // le cadeau, et les paliers des quatre et huit entrées que les onze atteignent déjà
+    expect(lue.monnaies.cire).toBe(250 + 1000 + 100 + 200);
+    expect(lue.appels.paliers).toBe(2);
     // l'équipe d'avant reste valide : toutes ses créatures sont dans la collection
     expect(() => depuisSauvegarde(lue)).not.toThrow();
     expect(lue.equipe.every(([id]) => lue.collection[id])).toBe(true);

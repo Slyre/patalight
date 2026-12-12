@@ -2,7 +2,7 @@ import { APPEL, eveillerDansLaPartie, lireSynergies, monterLaFlamme, peutEveille
 import { creatures as toutes, equilibrage, type CaseDeFormation, type CreatureDeDonnees, chapitres } from '@patalight/donnees';
 import Phaser from 'phaser';
 import { apparenceDe, coutDeLaSpeciale, eveilDe, texteDeLaSpeciale, texteDuPassif, ficheDeLaPartie, cleVisuelle, nomDansLaPartie, nomDeLaSpeciale, stadeDeLaPartie, statsDansLaPartie } from '../creatures';
-import { equipeApresGeste, exposees, type Cible, type Colonne, type Origine } from '../equipe';
+import { MAX_EQUIPE, equipeApresGeste, exposees, type Cible, type Colonne, type Origine } from '../equipe';
 import { dansLesPlaces, placesDEquipe } from '../deblocages';
 import { etat } from '../etat';
 import { affichage } from '../echelle';
@@ -252,7 +252,7 @@ export class Equipe extends Phaser.Scene {
     plaque(this, 320, RESERVE.y - 8, 'Tes créatures');
     // le Registre en mode « choisir » : toute la collection, filtres compris, pour trouver vite une créature (section 7.1) ;
     // le bouton se tient sur le bord du panneau, à la hauteur de la plaque du titre
-    const auRegistre = new Bouton(this, RESERVE.x + RESERVE.l - 80, RESERVE.y - 8, 70, 17, 'Chercher (C)', () => this.aller('registre', { choisir: true }), 'petit', 'etiquette');
+    const auRegistre = new Bouton(this, RESERVE.x + RESERVE.l - 80, RESERVE.y - 8, 70, 17, 'Choisir (C)', () => this.aller('registre', { choisir: true }), 'petit', 'etiquette');
     auRegistre.monterAu(1004);
 
     // au centre du bandeau du haut : la Flamme, et de quoi la raviver sans quitter l'écran
@@ -1276,6 +1276,8 @@ export class Equipe extends Phaser.Scene {
     }
     jouer('pose');
     this.redessiner();
+    // le lecteur d'écran entend ce qui a bougé : qui entre, qui change de case, qui sort
+    direAuLecteur(this.mouvementsEnMots(avantEquipe, apres));
     this.annoncerPaliers(avant, lireSynergies(membres(etat.equipe)));
     this.roulerPuissance();
     // chaque créature qui a changé de case retombe sur la sienne
@@ -1283,6 +1285,19 @@ export class Equipe extends Phaser.Scene {
       const ancienne = avantEquipe.find(([i]) => i === id);
       if (!ancienne || ancienne[1] !== col || ancienne[2] !== r) this.poserAvecRebond(id, caseDe(col, r));
     }
+  }
+
+  /** Les changements d'une formation à l'autre, en une phrase. */
+  private mouvementsEnMots(avant: readonly CaseDeFormation[], apres: readonly CaseDeFormation[]): string {
+    const ou = (col: string, r: number) => `${col === 'avant' ? 'avant' : 'arrière'} ${['haut', 'milieu', 'bas'][r]}`;
+    const phrases: string[] = [];
+    for (const [id, col, r] of apres) {
+      const a = avant.find(([i]) => i === id);
+      if (!a) phrases.push(`${this.nomDe(id)} entre en ${ou(col, r)}`);
+      else if (a[1] !== col || a[2] !== r) phrases.push(`${this.nomDe(id)} passe en ${ou(col, r)}`);
+    }
+    for (const [id] of avant) if (!apres.some(([i]) => i === id)) phrases.push(`${this.nomDe(id)} quitte l’équipe`);
+    return phrases.length ? `${phrases.join(', ')}. ${apres.length} sur ${MAX_EQUIPE}.` : 'Rien n’a bougé.';
   }
 
   private retirerAnnuler(): void {

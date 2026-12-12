@@ -7,13 +7,32 @@ import { Atelier } from './scenes/Atelier';
 import { Appel } from './scenes/Appel';
 import { Registre } from './scenes/Registre';
 import { Route } from './scenes/Route';
-import { chargerAuDemarrage, demarrerLaSauvegardeAutomatique } from './persistance';
+import { chargerAuDemarrage, demarrerLaSauvegardeAutomatique, EPHEMERE } from './persistance';
 
 // l'application installable (section 9.1) : le service garde le jeu pour le hors-connexion ;
 // jamais en développement ni pendant les captures (il servirait de vieilles copies)
 if ('serviceWorker' in navigator && import.meta.env.PROD && !new URLSearchParams(window.location.search).has('capture')) {
   window.addEventListener('load', () => void navigator.serviceWorker.register('./sw.js').catch(() => undefined));
 }
+
+// une partie d'essai (?etape, ?flamme…) ne sauvegarde rien : un bandeau le dit, hors captures
+if (EPHEMERE && !new URLSearchParams(window.location.search).has('capture')) {
+  const bandeau = document.createElement('div');
+  bandeau.id = 'essai';
+  bandeau.setAttribute('role', 'status');
+  bandeau.textContent = 'Partie d’essai : rien n’est sauvegardé';
+  document.body.appendChild(bandeau);
+}
+
+// un téléphone tenu droit : l'invitation à tourner (CSS) ; son texte est posé quand elle paraît, pour qu'un lecteur
+// d'écran l'annonce (une alerte vide qui se remplit est lue, une alerte seulement montrée ne l'est pas)
+const tourner = document.getElementById('tourner-texte');
+const portrait = window.matchMedia('(orientation: portrait) and (max-width: 700px)');
+const direTourner = () => {
+  if (tourner) tourner.textContent = portrait.matches ? 'Tourne ton téléphone : Patalight se joue à l’horizontale.' : '';
+};
+portrait.addEventListener('change', direTourner);
+direTourner();
 
 // la partie sauvegardée, et ce qui s'est passé pendant l'absence, avant la première scène
 chargerAuDemarrage();
@@ -47,7 +66,7 @@ const jeu = new Phaser.Game({
   banner: false,
   scale: {
     mode: Phaser.Scale.NONE,
-    zoom: 1 / window.devicePixelRatio,
+    zoom: mesurer().zoomCanevas,
     expandParent: false,
     autoRound: false,
   },
@@ -63,7 +82,9 @@ function ajuster(): void {
     jeu.scale.resize(LARGEUR_DE_BASE * echelle.facteur, HAUTEUR_DE_BASE * echelle.facteur);
     for (const scene of jeu.scene.getScenes(true)) scene.events.emit('echelle');
   }
-  jeu.scale.setZoom(1 / window.devicePixelRatio);
+  jeu.scale.setZoom(echelle.zoomCanevas);
+  // à l'échelle fractionnaire, le canevas est réduit : un lissage léger vaut mieux que des pixels inégaux
+  jeu.canvas.style.imageRendering = echelle.fractionnaire ? 'auto' : 'pixelated';
   jeu.canvas.style.left = `${echelle.gaucheCss}px`;
   jeu.canvas.style.top = `${echelle.hautCss}px`;
 

@@ -9,7 +9,7 @@ import { sauver } from '../persistance';
 import { jouer } from '../sons';
 import { compact, insecable } from '../textes';
 import { COULEUR_DE_RARETE, NOM_DE_RARETE } from './Appel';
-import { AIDE_ONGLETS, Bouton, C, HAUTEUR, LARGEUR, MOUVEMENT_REDUIT, etoiles, fenetreOuverte, cadrer, chargerLesImages, direAuLecteur, entrerParVolet, faireArriver, filet, hex, ombre, panneau, poserDecor, poserOnglets, portrait, quitterVers, texte, type Texte } from './commun';
+import { AIDE_ONGLETS, Bouton, murmurer, C, HAUTEUR, LARGEUR, MOUVEMENT_REDUIT, etoiles, fenetreOuverte, cadrer, chargerLesImages, direAuLecteur, entrerParVolet, faireArriver, filet, hex, ombre, panneau, poserDecor, poserOnglets, portrait, quitterVers, texte, type Texte } from './commun';
 import { aSonRepos, composerRepos, faireCligner } from './repos';
 import { habiller, texteFixe } from './apparence';
 import { NOM_D_APPARENCE, type Apparence } from '../variantes';
@@ -126,7 +126,7 @@ export class Registre extends Phaser.Scene {
     // les paliers : en pied de la grille (le bandeau du haut appartient aux onglets)
     this.palierTexte = texte(this, GRILLE.x + 14, GRILLE.y + GRILLE.h - 12, '', { couleur: C.parchemin[1]!, police: 'etiquette' }, [0, 0.5]).setDepth(1002);
     this.palierTexte.setStyle({ wordWrap: { width: GRILLE.l - 28 }, maxLines: 2 });
-    texte(this, GRILLE.x + 14, GRILLE.y + GRILLE.h - 26, this.choisir ? 'Choisis une créature pour l’Équipe : appui ou Entrée · Échap : retour sans choisir' : 'Clavier : flèches, Entrée, E Éveil, O évoluer, B breloque, V apparence, Tab filtres, Page · ' + AIDE_ONGLETS, { couleur: this.choisir ? C.foudre[4]! : C.parchemin[1]!, police: 'etiquette' }, [0, 0.5]).setDepth(1002);
+    texte(this, GRILLE.x + 14, GRILLE.y + GRILLE.h - 26, this.choisir ? 'Choisis une créature pour l’Équipe : appui ou Entrée · Échap : retour sans choisir' : `Clavier : flèches, Entrée, E Éveil, O évoluer, ${breloquesOuvertes(etat.partie.franchies) ? 'B breloque, ' : ''}V apparence, Tab filtres, Page · ` + AIDE_ONGLETS, { couleur: this.choisir ? C.foudre[4]! : C.parchemin[1]!, police: 'etiquette' }, [0, 0.5]).setDepth(1002);
 
     panneau(this, GRILLE.x, GRILLE.y - 24, GRILLE.l, GRILLE.h + 24, 'panneau-grand');
     FILTRES.forEach((f, i) => {
@@ -180,7 +180,7 @@ export class Registre extends Phaser.Scene {
     const paliers = etat.partie.appels.paliers;
     const bonus = Math.round(BONUS_PAR_PALIER * 100);
     this.palierTexte.setText(
-      (paliers > 0 ? `Paliers : +${paliers * bonus} % de Lueur. ` : '') + (prochain ? `Palier suivant à ${prochain.entrees} entrées : +${prochain.cire} Cire et +${bonus} % de Lueur.` : 'Tous les paliers sont atteints.'),
+      (paliers > 0 ? `Paliers : +${paliers * bonus} % de Lueur. ` : '') + (prochain ? `Palier suivant à ${prochain.entrees} créatures : +${prochain.cire} Cire et +${bonus} % de Lueur.` : 'Tous les paliers sont atteints.'),
     );
   }
 
@@ -261,6 +261,7 @@ export class Registre extends Phaser.Scene {
     if (e.repeat && e.key.toLowerCase() === 'e') return;
     if (e.key.toLowerCase() === 'e' && this.ficheOuverte) return this.eveiller(this.ficheOuverte);
     // B : la breloque suivante
+    if (e.key.toLowerCase() === 'b' && !e.repeat && !breloquesOuvertes(etat.partie.franchies)) return murmurer(this, 'Les breloques s’ouvrent après l’étape 2-10, le deuxième Gardien.');
     if (e.key.toLowerCase() === 'b' && !e.repeat && this.ficheOuverte) return this.changerDeBreloque(this.ficheOuverte);
     // O : l'évolution, si la Flamme et les Cœurs la permettent
     if (e.key.toLowerCase() === 'o' && !e.repeat && this.ficheOuverte) return this.evoluer(this.ficheOuverte);

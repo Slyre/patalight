@@ -173,11 +173,15 @@ export function lireSauvegarde(texte: string): Sauvegarde {
 
 /** La sauvegarde redevient l'état du jeu. */
 export function depuisSauvegarde(s: Sauvegarde): EtatSauvegarde {
+  // les paliers du Registre ont été rapprochés (4, 8, 12, 16 au lieu de 6 à 24) : ceux qu'une ancienne partie
+  // atteint déjà sont payés au chargement, avec leur Cire
+  const atteints = Math.max(s.appels.paliers, paliersAtteints(Object.keys(s.collection).length));
+  const rattrapage = APPEL.paliersDuRegistre.slice(s.appels.paliers, atteints).reduce((t, p) => t + p.cire, 0);
   return {
     partie: {
       ...nouvellePartie(),
       lueur: s.monnaies.lueur,
-      cire: s.monnaies.cire,
+      cire: s.monnaies.cire + rattrapage,
       coeurs: s.monnaies.coeurs ?? 0,
       flamme: s.flamme,
       franchies: s.route.etapes_franchies,
@@ -186,7 +190,7 @@ export function depuisSauvegarde(s: Sauvegarde): EtatSauvegarde {
       collection: Object.fromEntries(Object.entries(s.collection).map(([id, c]): [string, Possession] => [id, { eveil: c.eveil, eclats: c.eclats, variantes: [...c.variantes], ...(c.apparence ? { apparence: c.apparence } : {}), ...(c.stade ? { stade: c.stade } : {}), ...(c.breloque ? { breloque: c.breloque } : {}) }])),
       ...(s.breloques ? { breloques: { ...s.breloques } } : {}),
       ...(s.defi_releve !== undefined ? { defiReleve: s.defi_releve } : {}),
-      appels: { total: s.appels.total, sansEpique: s.appels.sansEpique, sansLegendaire: s.appels.sansLegendaire, sansVariante: s.appels.sansVariante, paliers: s.appels.paliers },
+      appels: { total: s.appels.total, sansEpique: s.appels.sansEpique, sansLegendaire: s.appels.sansLegendaire, sansVariante: s.appels.sansVariante, paliers: atteints },
       graine: s.appels.graine >>> 0,
     },
     etape: Math.min(s.route.etape_choisie, s.route.etapes_franchies),

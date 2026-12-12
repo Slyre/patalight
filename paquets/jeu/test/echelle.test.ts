@@ -33,16 +33,42 @@ describe('échelle entière en pixels physiques', () => {
     expect(e.deborde).toBe(false);
   });
 
-  it('garde l’échelle 1 dans une fenêtre trop petite, et le signale', () => {
+  it('réduit le jeu en douceur dans une fenêtre trop petite, sans le couper', () => {
     const e = calculerEchelle(500, 300, 1);
     expect(e.facteur).toBe(1);
-    expect(e.gaucheCss).toBe(0);
-    expect(e.deborde).toBe(true);
+    expect(e.fractionnaire).toBe(true);
+    expect(e.deborde).toBe(false);
+    expect(e.largeurCss).toBeCloseTo(500, 9);
+    expect(e.hauteurCss).toBeCloseTo(281.25, 9);
+    expect(e.hautCss).toBe(9);
+  });
+
+  it('remplit une petite fenêtre (audit : 800×600 et 1 024×768 restaient en 640×360)', () => {
+    const a = calculerEchelle(800, 600, 1);
+    expect(a.fractionnaire).toBe(true);
+    expect(a.facteur).toBe(2); // dessiné à l'échelle 2, puis réduit : les textes restent fins
+    expect(a.largeurCss).toBeCloseTo(800, 9);
+    expect(a.zoomCanevas).toBeCloseTo(0.625, 9);
+    const b = calculerEchelle(1024, 768, 1);
+    expect(b.largeurCss).toBeCloseTo(1024, 9);
+    expect(b.hauteurCss).toBeCloseTo(576, 9);
+    expect(b.hautCss).toBe(96);
+    // un téléphone à l'horizontale (812×375, rapport 3) : 2 436×1 125 pixels physiques, l'échelle entière 3 suffit
+    const t = calculerEchelle(812, 375, 3);
+    expect(t.fractionnaire).toBe(false);
+    expect(t.hauteurCss).toBe(360);
+  });
+
+  it('garde l’échelle entière dès qu’elle vaut 2 ou plus, ou qu’elle tombe juste', () => {
+    expect(calculerEchelle(1300, 740, 1).fractionnaire).toBe(false);
+    expect(calculerEchelle(640, 360, 1).fractionnaire).toBe(false);
+    expect(calculerEchelle(640, 360, 1).zoomCanevas).toBe(1);
   });
 
   it('choisit l’échelle sur la dimension la plus serrée', () => {
     expect(calculerEchelle(3000, 800, 1).facteur).toBe(2);
-    expect(calculerEchelle(700, 3000, 1).facteur).toBe(1);
+    expect(calculerEchelle(700, 3000, 1).facteur).toBe(2);
+    expect(calculerEchelle(700, 3000, 1).largeurCss).toBeCloseTo(700, 9);
   });
 
   it('tient un rapport de pixels invalide pour 1', () => {

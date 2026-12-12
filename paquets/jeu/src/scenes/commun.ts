@@ -2,9 +2,9 @@ import { APPEL, TOUTES_LES_BRELOQUES, type Camp, type Placement } from '@patalig
 import { creatures, formes, rampe, veille48 } from '@patalight/donnees';
 import Phaser from 'phaser';
 import { chargerLesCoups } from './coups';
-import { EPHEMERE, exporter, importer, sauver } from '../persistance';
+import { EPHEMERE, exporter, importer, recommencer, sauver } from '../persistance';
 import { etat } from '../etat';
-import { CLE_DU_MOUVEMENT, choixDuMouvement, MOUVEMENT_REDUIT as MR, type ChoixDuMouvement } from '../accessibilite';
+import { choisirLeMouvement, choixDuMouvement, MOUVEMENT_REDUIT as MR, type ChoixDuMouvement } from '../accessibilite';
 import { aSonRepos, chargerCalques, composerRepos, faireCligner, IMAGES_DE_REPOS } from './repos';
 import { habiller } from './apparence';
 import type { Apparence } from '../variantes';
@@ -686,13 +686,13 @@ export function ouvrirReglages(scene: Phaser.Scene): void {
   const voile = scene.add.rectangle(0, 0, 640, 360, hex(C.nuit[0]!), 0.7).setOrigin(0, 0).setDepth(5000).setInteractive();
   objets.push(voile);
   const P = 5001;
-  const fond = panneau(scene, 200, 84, 240, 206, 'panneau-grand').setDepth(P);
+  const fond = panneau(scene, 200, 84, 240, 230, 'panneau-grand').setDepth(P);
   objets.push(fond);
   const titre = plaque(scene, 320, 76, 'Réglages');
   titre.fond.setDepth(P + 1);
   titre.texte.setDepth(P + 2);
   objets.push(titre.fond, titre.texte);
-  const message = texte(scene, 320, 250, EPHEMERE ? 'Partie d’essai : rien n’est sauvegardé.' : 'La partie est sauvegardée dans ce navigateur.', { couleur: C.parchemin[1]!, police: 'etiquette' }, [0.5, 0.5]).setDepth(P + 2);
+  const message = texte(scene, 320, 274, EPHEMERE ? 'Partie d’essai : rien n’est sauvegardé.' : 'La partie est sauvegardée dans ce navigateur.', { couleur: C.parchemin[1]!, police: 'etiquette' }, [0.5, 0.5]).setDepth(P + 2);
   objets.push(message);
   let quitterClavier = () => {};
   const fermer = () => {
@@ -708,7 +708,7 @@ export function ouvrirReglages(scene: Phaser.Scene): void {
     boutons.push(b);
     return b;
   };
-  // au clavier : une lettre par réglage, écrite sur son bouton (S, M, P, X, I)
+  // au clavier : une lettre par réglage, écrite sur son bouton (S, M, P, X, I, N)
   const touches: Record<string, Bouton> = {};
   const son = bouton(96, `Son : ${etat.son ? 'oui' : 'non'} (S)`, () => {
     etat.son = !etat.son;
@@ -717,20 +717,14 @@ export function ouvrirReglages(scene: Phaser.Scene): void {
     direAuLecteur(`Son : ${etat.son ? 'oui' : 'non'}.`);
   });
   touches.s = son;
-  // le mouvement réduit : celui du système, ou forcé ; il s'applique au prochain lancement (la page se recharge)
+  // le mouvement réduit : celui du système, ou forcé ; il s'applique tout de suite
   const NOM_DU_MOUVEMENT: Record<ChoixDuMouvement, string> = { systeme: 'comme le système', oui: 'oui', non: 'non' };
   const mouvement = bouton(120, `Mouvement réduit : ${NOM_DU_MOUVEMENT[choixDuMouvement()]} (M)`, () => {
     const suite: Record<ChoixDuMouvement, ChoixDuMouvement> = { systeme: 'oui', oui: 'non', non: 'systeme' };
     const nouveau = suite[choixDuMouvement()];
-    try {
-      if (nouveau === 'systeme') localStorage.removeItem(CLE_DU_MOUVEMENT);
-      else localStorage.setItem(CLE_DU_MOUVEMENT, nouveau);
-    } catch {
-      /* stockage refusé : le choix ne tiendra pas */
-    }
+    choisirLeMouvement(nouveau);
     mouvement.ecrire(`Mouvement réduit : ${NOM_DU_MOUVEMENT[nouveau]} (M)`);
-    const effectif = nouveau === 'systeme' ? window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true : nouveau === 'oui';
-    const phrase = effectif === MR ? 'C’est déjà le cas à l’écran.' : 'Recharge la page pour l’appliquer.';
+    const phrase = MR ? 'Appliqué : les animations se calment.' : 'Appliqué : les animations reprennent.';
     message.setText(phrase);
     direAuLecteur(`Mouvement réduit : ${NOM_DU_MOUVEMENT[nouveau]}. ${phrase}`);
   });
@@ -746,8 +740,9 @@ export function ouvrirReglages(scene: Phaser.Scene): void {
   }
   touches.x = bouton(170, 'Exporter la sauvegarde (X)', () => {
     exporter();
-    message.setText('Fichier enregistré : garde-le en lieu sûr.');
-    direAuLecteur('Sauvegarde exportée dans un fichier : garde-le en lieu sûr.');
+    // le navigateur seul sait si le fichier est arrivé : on dit ce qu'on sait
+    message.setText('Téléchargement lancé : garde le fichier en lieu sûr.');
+    direAuLecteur('Téléchargement de la sauvegarde lancé : garde le fichier en lieu sûr.');
   });
   touches.i = bouton(194, 'Importer une sauvegarde (I)', () => {
     message.setText('Choisis le fichier…');
@@ -756,7 +751,20 @@ export function ouvrirReglages(scene: Phaser.Scene): void {
       direAuLecteur(erreur ? `Import refusé : ${erreur}.` : 'Import annulé.');
     });
   });
-  bouton(222, 'Fermer (Échap)', fermer);
+  // Nouvelle partie : un premier appui demande confirmation, le second efface (l'ancienne reste de côté)
+  let confirmer = false;
+  const neuve = bouton(218, 'Nouvelle partie (N)', () => {
+    if (!confirmer) {
+      confirmer = true;
+      neuve.ecrire('Confirmer : tout recommencer (N)');
+      message.setText(EPHEMERE ? 'Partie d’essai : elle repartira de zéro.' : 'Ta partie actuelle sera mise de côté. Encore N pour confirmer.');
+      direAuLecteur('Nouvelle partie : la partie actuelle sera mise de côté et le jeu repartira de zéro. Appuie encore sur N pour confirmer, Échap pour annuler.');
+      return;
+    }
+    recommencer();
+  });
+  touches.n = neuve;
+  bouton(242, 'Fermer (Échap)', fermer);
   const clavier = (e: KeyboardEvent) => {
     if (e.repeat || e.ctrlKey || e.metaKey || e.altKey) return;
     touches[e.key.toLowerCase()]?.declencher();
@@ -764,7 +772,7 @@ export function ouvrirReglages(scene: Phaser.Scene): void {
   // posé au tour suivant : la touche R qui ouvre la fenêtre ne la traverse pas
   scene.time.delayedCall(0, () => scene.data.get('fenetre') && scene.input.keyboard?.on('keydown', clavier));
   quitterClavier = () => scene.input.keyboard?.off('keydown', clavier);
-  direAuLecteur(`Réglages : S son, M mouvement réduit${document.fullscreenEnabled ? ', P plein écran' : ''}, X exporter la sauvegarde, I l’importer, Échap pour fermer.`);
+  direAuLecteur(`Réglages : S son, M mouvement réduit${document.fullscreenEnabled ? ', P plein écran' : ''}, X exporter la sauvegarde, I l’importer, N nouvelle partie, Échap pour fermer.`);
   scene.input.keyboard?.once('keydown-ESC', fermer);
 }
 
@@ -866,6 +874,18 @@ export function secouer(scene: Phaser.Scene, duree: number, force: number): void
  * Une zone lue par les lecteurs d'écran, hors du canevas : chaque choix au
  * clavier ou au doigt y est dit en une phrase.
  */
+/**
+ * Un mot bref en bas de l'écran (une touche qui ne fait encore rien, par exemple), dit aussi au lecteur d'écran :
+ * il paraît, reste un peu, puis s'efface. Un nouveau mot remplace le précédent.
+ */
+export function murmurer(scene: Phaser.Scene, phrase: string, y = 330): void {
+  (scene.data.get('murmure') as Phaser.GameObjects.GameObject | undefined)?.destroy();
+  const t = texte(scene, 320, y, phrase, { couleur: C.parchemin[2]!, police: 'nom', contour: true }, [0.5, 0.5]).setDepth(1200);
+  scene.data.set('murmure', t);
+  scene.tweens.add({ targets: t, alpha: 0, delay: 2200, duration: 400, onComplete: () => t.destroy() });
+  direAuLecteur(phrase);
+}
+
 export function direAuLecteur(phrase: string): void {
   let zone = document.getElementById('lecteur');
   if (!zone) {

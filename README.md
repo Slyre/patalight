@@ -23,10 +23,11 @@ Le plan du jeu fait référence : <https://claude.ai/artifact/LRS98TsnQCakmEjjUo
 
 | Écran | Touches |
 | --- | --- |
-| Partout | 1 à 4 : onglets · R : Réglages · H : aide · Échap : fermer une fenêtre |
+| Partout | 1 à 4 : onglets · R : Réglages (N : nouvelle partie) · H : aide · Échap : fermer une fenêtre |
 | Route | Entrée : combattre · F : raviver la Flamme · V : relever la Réserve · flèches : étape · Espace : enchaîner · D : défi de la semaine |
-| Équipe | flèches et Entrée : placer · C : chercher dans le Registre |
-| Appel | A : un Appel · D : dix Appels · T : taux · P : Phare d'élément |
+| Combat | Échap : passer à l'issue · Espace : vitesse (×2 dès l'étape 1-3) |
+| Équipe | flèches et Entrée : placer · C : choisir dans le Registre |
+| Appel | A : un Appel · D : dix Appels · Échap : tout révéler · T : taux · P : Phare d'élément |
 | Registre | flèches, Entrée : fiche · E : éveiller · O : évoluer · B : breloque · V : apparence · Tab : filtres |
 
 Les sons sont fabriqués par le navigateur (aucun fichier audio) ; il n'y a pas de musique.

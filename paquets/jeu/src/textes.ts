@@ -13,3 +13,22 @@ export const compact = (v: number): string => {
   const chiffres = n >= 100 ? 0 : n >= 10 ? 1 : 2;
   return `${n.toFixed(chiffres).replace('.', ',')}${suffixe}`;
 };
+
+/**
+ * Des parts qui font 1, arrondies au dixième de pour cent sans que le total s'écarte de 100 % :
+ * on arrondit vers le bas, puis on rend les dixièmes manquants aux plus grands restes.
+ */
+export function partsArrondies<K extends string>(parts: Record<K, number>): Record<K, number> {
+  const cles = Object.keys(parts) as K[];
+  const total = cles.reduce((t, k) => t + parts[k], 0);
+  const dixiemes = cles.map((k) => (parts[k] / (total || 1)) * 1000);
+  const bas = dixiemes.map(Math.floor);
+  let manque = 1000 - bas.reduce((t, v) => t + v, 0);
+  const ordre = dixiemes.map((v, i) => [v - bas[i]!, i] as const).sort((a, b) => b[0] - a[0]);
+  for (const [, i] of ordre) {
+    if (manque <= 0) break;
+    bas[i]! += 1;
+    manque--;
+  }
+  return Object.fromEntries(cles.map((k, i) => [k, bas[i]! / 1000])) as Record<K, number>;
+}
