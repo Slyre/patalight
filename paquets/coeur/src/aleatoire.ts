@@ -2,8 +2,8 @@
  * Générateur aléatoire à graine.
  *
  * Tout le hasard du jeu passe par ici : à graine égale, un combat se déroule
- * toujours de la même façon, à l'écran comme dans le calcul hors ligne.
- * L'algorithme est mulberry32 : un état de 32 bits, rapide, largement suffisant
+ * toujours de la même façon, à l’écran comme dans le calcul hors ligne.
+ * L’algorithme est mulberry32 : un état de 32 bits, rapide, largement suffisant
  * pour des critiques et des cibles tirées au sort.
  */
 export interface Aleatoire {
@@ -13,7 +13,7 @@ export interface Aleatoire {
   entier(max: number): number;
   /** Vrai avec la probabilité donnée, en pourcentage. */
   chance(pourcent: number): boolean;
-  /** L'état courant, pour reprendre la suite plus tard. */
+  /** L’état courant, pour reprendre la suite plus tard. */
   etat(): number;
 }
 
@@ -45,7 +45,7 @@ export function creerAleatoire(graine: number): Aleatoire {
 
 /**
  * Fabrique une graine à partir de plusieurs entiers, par exemple la graine de
- * la sauvegarde, le numéro de l'étape et le numéro de la tentative.
+ * la sauvegarde, le numéro de l’étape et le numéro de la tentative.
  * Deux listes différentes donnent, sauf malchance, deux graines différentes.
  */
 export function graineDe(...parties: number[]): number {

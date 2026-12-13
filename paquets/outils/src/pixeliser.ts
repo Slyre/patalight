@@ -1,13 +1,13 @@
 /**
- * Pixelisation d'une illustration : quand Gemini rend un dessin lisse au lieu de vrai pixel art,
- * on réduit nous-mêmes la créature à la taille d'un sprite, on la ramène à la palette du jeu,
- * on retire ce qui flotte autour, puis on l'entoure d'un contour d'un pixel.
+ * Pixelisation d’une illustration : quand Gemini rend un dessin lisse au lieu de vrai pixel art,
+ * on réduit nous-mêmes la créature à la taille d’un sprite, on la ramène à la palette du jeu,
+ * on retire ce qui flotte autour, puis on l’entoure d’un contour d’un pixel.
  *
  *  1. alpha rendu binaire, puis cadrage sur la créature ;
- *  2. réduction par moyenne de surface : chaque pixel du sprite moyenne le bloc d'illustration qu'il couvre ;
- *  3. chaque pixel prend la couleur la plus proche de la palette, puis l'image est limitée à N couleurs ;
+ *  2. réduction par moyenne de surface : chaque pixel du sprite moyenne le bloc d’illustration qu’il couvre ;
+ *  3. chaque pixel prend la couleur la plus proche de la palette, puis l’image est limitée à N couleurs ;
  *  4. les îlots détachés du corps (étincelles, gouttes, pollen) sont effacés ;
- *  5. contour extérieur d'un pixel, puis pose sur la toile, le bas sur la ligne de sol.
+ *  5. contour extérieur d’un pixel, puis pose sur la toile, le bas sur la ligne de sol.
  */
 import type { CouleurDePalette, PaletteIndexee, Rgb } from './couleur';
 import { plusProche } from './couleur';
@@ -25,7 +25,7 @@ export interface OptionsDePixelisation {
   couleursMax?: number;
   /** Un îlot plus petit que cette part du plus grand morceau est effacé. */
   ilotRelatif?: number;
-  /** Seuil d'opacité, de 0 à 255. */
+  /** Seuil d’opacité, de 0 à 255. */
   seuilAlpha?: number;
 }
 
@@ -78,7 +78,7 @@ export function pixeliser(origine: Image, options: OptionsDePixelisation): Pixel
   const l = Math.max(1, Math.round(lc * echelle));
   const h = Math.max(1, Math.round(hc * echelle));
 
-  // 2. réduction par moyenne de surface, pondérée par l'alpha
+  // 2. réduction par moyenne de surface, pondérée par l’alpha
   const opaque = new Uint8Array(l * h);
   const rgb: Rgb[] = new Array(l * h);
   for (let j = 0; j < h; j++) {
@@ -167,7 +167,7 @@ export function pixeliser(origine: Image, options: OptionsDePixelisation): Pixel
   });
   for (let p = 0; p < l * h; p++) if (opaque[p] && efface[etiquette[p]!]) opaque[p] = 0;
 
-  // 5. contour extérieur d'un pixel, sur un sprite agrandi d'une marge
+  // 5. contour extérieur d’un pixel, sur un sprite agrandi d’une marge
   const ls = l + 2, hs = h + 2;
   const sprite = creerImage(ls, hs);
   const contour = palette.contour.rgb;

@@ -9,22 +9,22 @@ export interface EtapeDeLaRoute extends EtapeDeRoute {
   numero: string;
 }
 
-/** Les trente étapes à la suite : l'état de la partie les compte d'un seul tenant. */
+/** Les trente étapes à la suite : l’état de la partie les compte d’un seul tenant. */
 export const ROUTE: readonly EtapeDeLaRoute[] = chapitres.flatMap((c, chapitre) =>
   c.etapes.map((e, rang) => ({ ...e, chapitre, rang, numero: `${chapitre + 1}-${rang + 1}` })),
 );
 
 export const etapeDeLaRoute = (etape: number): EtapeDeLaRoute => {
   const e = ROUTE[etape];
-  if (!e) throw new Error(`Pas d'étape ${etape + 1}`);
+  if (!e) throw new Error(`Pas d’étape ${etape + 1}`);
   return e;
 };
 
-/** Les étapes d'un chapitre, avec leur indice dans la Route. */
+/** Les étapes d’un chapitre, avec leur indice dans la Route. */
 export const etapesDuChapitre = (chapitre: number): { e: EtapeDeLaRoute; i: number }[] =>
   ROUTE.map((e, i) => ({ e, i })).filter(({ e }) => e.chapitre === chapitre);
 
-/** Les deux formations d'un combat de la Route. */
+/** Les deux formations d’un combat de la Route. */
 export function formations(etat: EtatDePartie, etape: number, equipe: readonly CaseDeFormation[] = equipeDeDepart): { joueur: Placement[]; adversaire: Placement[] } {
   const e = etapeDeLaRoute(etape);
   const poser = (cases: readonly CaseDeFormation[], flamme: number, gardien?: EtapeDeRoute['gardien'], eveils?: EtatDePartie['collection']): Placement[] =>
@@ -38,19 +38,19 @@ export function formations(etat: EtatDePartie, etape: number, equipe: readonly C
 }
 
 /**
- * Le choix de l'enchaînement automatique : la première étape pas encore
- * franchie. Chaque défaite d'affilée fait reculer d'une étape, le temps de
- * gagner de la Lueur là où l'on gagne ; une victoire remet le compteur à zéro.
+ * Le choix de l’enchaînement automatique : la première étape pas encore
+ * franchie. Chaque défaite d’affilée fait reculer d’une étape, le temps de
+ * gagner de la Lueur là où l’on gagne ; une victoire remet le compteur à zéro.
  */
 export function etapeAutomatique(etat: EtatDePartie, reculs = 0): number {
   const nouvelle = Math.min(etat.franchies, ROUTE.length - 1);
   return Math.max(0, nouvelle - reculs);
 }
 
-/** Les Gardiens attendent le joueur (section 3) : l'enchaînement ne lance pas tout seul un Gardien jamais vaincu. */
+/** Les Gardiens attendent le joueur (section 3) : l’enchaînement ne lance pas tout seul un Gardien jamais vaincu. */
 export const attendLeJoueur = (etat: EtatDePartie, etape: number): boolean => Boolean(etapeDeLaRoute(etape).gardien) && etape >= etat.franchies;
 
-/** La graine d'un combat : la même partie rejoue les mêmes combats. */
+/** La graine d’un combat : la même partie rejoue les mêmes combats. */
 export function graineDuCombat(etat: EtatDePartie, etape: number): number {
   return 1000 * (etape + 1) + etat.combats + 1;
 }

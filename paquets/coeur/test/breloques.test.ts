@@ -47,7 +47,7 @@ describe('les breloques en combat', () => {
     const j = duel(fiche('j', { breloque: 'briquet', stats: { pv: 3000, atq: 50, def: 30, vit: 300 } }), fiche('a'));
     expect(de(j, 'statut').filter((e) => e.statut === 'brulure' && e.cible.includes('adversaire'))).toHaveLength(1);
     const k = duel(fiche('j', { breloque: 'eteignoir', stats: { pv: 3000, atq: 50, def: 30, vit: 100 } }), fiche('a', { stats: { pv: 3000, atq: 50, def: 30, vit: 300 } }));
-    // l'adversaire, plus rapide, gagne de l'énergie en frappant ; chaque coup du joueur lui en reprend
+    // l’adversaire, plus rapide, gagne de l’énergie en frappant ; chaque coup du joueur lui en reprend
     const coups = de(k, 'degats').filter((e) => e.source.includes('joueur')).length;
     const baisses = de(k, 'energie').filter((e, i) => e.cible.includes('adversaire') && i > 0).length;
     expect(coups).toBeGreaterThan(0);
@@ -60,7 +60,7 @@ describe('les breloques en combat', () => {
       stats: { pv: 3000, atq: 50, def: 30, vit: 50 },
       speciale: { nom: 'Rafale', cout: 0, cible: 'temperament', effets: [{ type: 'frappes', nombre: 4, coef: 0.2 }] },
     });
-    // l'adversaire part avec 60 d'énergie et ne la dépense pas
+    // l’adversaire part avec 60 d’énergie et ne la dépense pas
     const cible = fiche('a', { stats: { pv: 3000, atq: 1, def: 30, vit: 1 }, passif: { nom: 'Affût', type: 'energie_initiale', montant: 60 } });
     const j = simulerCombat([en(multi)], [en(cible)], 3).journal;
     const i = j.findIndex((e) => e.type === 'action');
@@ -98,13 +98,13 @@ describe('l’inventaire des breloques', () => {
     p = porterBreloque(p, 'braise', 'verre');
     expect(p.collection.braise!.breloque).toBe('verre');
     expect(breloquesLibres(p, 'verre')).toBe(0);
-    // le second porteur n'en a pas : rien ne change
+    // le second porteur n’en a pas : rien ne change
     expect(porterBreloque(p, 'azur', 'verre')).toBe(p);
     p = porterBreloque(p, 'braise', null);
     expect(p.collection.braise!.breloque).toBeUndefined();
     p = porterBreloque(p, 'azur', 'verre');
     expect(p.collection.azur!.breloque).toBe('verre');
-    // une sorte qu'on n'a pas
+    // une sorte qu’on n’a pas
     expect(porterBreloque(p, 'braise', 'loupe')).toBe(p);
   });
 });

@@ -1,7 +1,7 @@
 /**
  * Une police pixel maison de 5 pixels de haut, en attendant la vraie police du
  * jeu (ressources/polices est encore vide). Chaque texte devient une petite
- * texture, contourée d'un pixel pour se lire sur le décor, et mise en cache.
+ * texture, contourée d’un pixel pour se lire sur le décor, et mise en cache.
  *
  * Les accents se posent au-dessus (deux rangées), la cédille en dessous : une
  * ligne fait donc 8 pixels, la lettre occupant les rangées 2 à 6.
@@ -83,7 +83,7 @@ const ACCENTS: Record<string, [string, 'aigu' | 'grave' | 'circonflexe' | 'trema
 
 export const HAUTEUR_DE_LIGNE = 8;
 
-/** Les pixels allumés d'un texte, sur une grille de largeur × 8. */
+/** Les pixels allumés d’un texte, sur une grille de largeur × 8. */
 export function grilleDuTexte(texte: string): { largeur: number; pixels: boolean[][] } {
   const colonnes: boolean[][] = []; // colonnes de 8 pixels
   const lettres = [...texte.toUpperCase()];
@@ -116,13 +116,13 @@ export function grilleDuTexte(texte: string): { largeur: number; pixels: boolean
 export interface StyleDeTexte {
   couleur: string;
   contour?: string;
-  /** Taille d'un pixel de police, en pixels de l'écran : 1 ou 2. */
+  /** Taille d’un pixel de police, en pixels de l’écran : 1 ou 2. */
   echelle?: number;
 }
 
 /**
  * Dessine le texte sur un canevas, contour compris : 1 pixel de marge de chaque
- * côté, à l'échelle de la police.
+ * côté, à l’échelle de la police.
  */
 export function canevasDuTexte(texte: string, style: StyleDeTexte): HTMLCanvasElement {
   const e = style.echelle ?? 1;

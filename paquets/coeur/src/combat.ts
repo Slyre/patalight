@@ -1,9 +1,9 @@
 /**
  * Le moteur de combat, section 4.6 du plan.
  *
- * Une file d'attente déterministe : à graine égale, un combat se déroule
+ * Une file d’attente déterministe : à graine égale, un combat se déroule
  * toujours de la même façon. Le moteur ne dessine rien : il rend un journal
- * d'événements que l'écran rejoue, ou que le calcul hors ligne résume.
+ * d’événements que l’écran rejoue, ou que le calcul hors ligne résume.
  */
 import { creerAleatoire, type Aleatoire } from './aleatoire';
 import type { Stats } from './formules';
@@ -26,27 +26,27 @@ export type Colonne = 'avant' | 'arriere';
 export type Effet =
   /** critiqueSous : le coup est critique à coup sûr si la cible a moins de cette part de ses PV (Curée). */
   | { type: 'degats'; coef: number; critiqueSous?: number }
-  /** Après la cible, le coup rebondit sur d'autres ennemis, cible exclue (Double entaille) ; parCumul : le coefficient
+  /** Après la cible, le coup rebondit sur d’autres ennemis, cible exclue (Double entaille) ; parCumul : le coefficient
    * monte avec les cumuls de Danse des lames, comptés au début de la capacité (Lames en cascade). */
   | { type: 'rebond'; nombre: number; coef: number; parCumul?: number }
-  /** Plusieurs frappes de suite : sur la cible (Sept éclats), ou chaque fois sur l'ennemi Marqué qui a le moins de PV,
-   * à défaut l'ennemi qui a le moins de PV (Ronde des quatre épées). */
+  /** Plusieurs frappes de suite : sur la cible (Sept éclats), ou chaque fois sur l’ennemi Marqué qui a le moins de PV,
+   * à défaut l’ennemi qui a le moins de PV (Ronde des quatre épées). */
   | { type: 'frappes'; nombre: number; coef: number; vise?: 'cible' | 'marque_moins_de_pv' }
-  /** Tant que la cible vient de tomber, il bondit sur l'ennemi qui a le moins de PV, au plus max fois (Hallali). */
+  /** Tant que la cible vient de tomber, il bondit sur l’ennemi qui a le moins de PV, au plus max fois (Hallali). */
   | { type: 'enchainer'; coef: number; max: number }
-  /** La cible perd tout ce qui l'aide : bonus à durée limitée, statuts favorables, Bouclier (Crochets d'acier). */
+  /** La cible perd tout ce qui l’aide : bonus à durée limitée, statuts favorables, Bouclier (Crochets d’acier). */
   | { type: 'retirer_bonus' }
   /** La cible est délivrée de ces statuts (Flamme gardienne). */
   | { type: 'retirer_statuts'; statuts: Statut[] }
-  /** Des effets si la cible porte ce statut au moment où la capacité la touche, d'autres sinon (Crinière ardente). */
+  /** Des effets si la cible porte ce statut au moment où la capacité la touche, d’autres sinon (Crinière ardente). */
   | { type: 'si_statut'; statut: Statut; alors: Effet[]; sinon?: Effet[] }
   /** Riposte pendant duree tours : qui le frappe, même à distance, reçoit ce statut (Forge vivante, Hérisse-rubis). */
   | { type: 'riposte'; statut: Statut; tours: number; duree: number }
-  /** Renvoi pendant duree tours : il renvoie pct % des dégâts de contact subis (Dos d'épines). */
+  /** Renvoi pendant duree tours : il renvoie pct % des dégâts de contact subis (Dos d’épines). */
   | { type: 'renvoi'; pct: number; duree: number }
   /** Sursis pendant duree tours : une fois, au lieu de tomber, il reste à 1 PV et récupère pct % de ses PV max (Veille éternelle). */
   | { type: 'sursis'; pct: number; duree: number }
-  /** Soin d'une part des PV max de la cible (Rempart doré). */
+  /** Soin d’une part des PV max de la cible (Rempart doré). */
   | { type: 'soin_pct'; pct: number }
   /** Les dégâts subis baissent de pct % pendant quelques tours (bonus « Réduction des dégâts »). */
   | { type: 'reduction'; pct: number; tours: number }
@@ -58,9 +58,9 @@ export type Effet =
   | { type: 'energie'; montant: number }
   /** La cible agit aussitôt après. */
   | { type: 'rejouer' }
-  /** D'autres effets sur les créatures autour de la cible : ses voisins de colonne, ou celui qui se tient derrière elle. */
+  /** D’autres effets sur les créatures autour de la cible : ses voisins de colonne, ou celui qui se tient derrière elle. */
   | { type: 'autour'; zone: 'voisins' | 'derriere' | 'en_face'; effets: Effet[] }
-  /** Des effets sur d'autres créatures que la cible de l'action (Surcharge : « aux autres alliés », « à toute l'équipe »). */
+  /** Des effets sur d’autres créatures que la cible de l’action (Surcharge : « aux autres alliés », « à toute l’équipe »). */
   | { type: 'sur'; cible: Cible; effets: Effet[] };
 
 export type Cible =
@@ -68,35 +68,35 @@ export type Cible =
   | 'soi'
   | 'allie_plus_blesse'
   | 'allie_plus_forte_atq'
-  /** L'ennemi atteignable qui a la plus haute ATQ, quel que soit le tempérament. */
+  /** L’ennemi atteignable qui a la plus haute ATQ, quel que soit le tempérament. */
   | 'ennemi_plus_forte_atq'
   | 'colonne_arriere_ennemie'
   | 'tous_ennemis'
   | 'tous_allies'
   /** Tous les alliés, le lanceur excepté. */
   | 'autres_allies'
-  /** L'ennemi qui a le moins de PV, Garde ignorée (Traque). */
+  /** L’ennemi qui a le moins de PV, Garde ignorée (Traque). */
   | 'ennemi_moins_de_pv'
   /** Les ennemis de la colonne avant (à défaut, tous) ; les alliés de la colonne avant (à défaut, tous). */
   | 'colonne_avant_ennemie'
   | 'colonne_avant_alliee'
-  /** Les deux alliés les plus blessés ; les deux alliés qui ont la plus haute ATQ, le lanceur excepté s'il en reste. */
+  /** Les deux alliés les plus blessés ; les deux alliés qui ont la plus haute ATQ, le lanceur excepté s’il en reste. */
   | 'deux_allies_plus_blesses'
   | 'deux_allies_plus_forte_atq'
-  /** Dans un « sur » : l'autre ennemi qui a la plus haute ATQ, la cible de l'action exceptée (Double faux) ;
-   * le même, pris d'abord dans la colonne arrière (Embuscade). Garde et Provocation ignorées. */
+  /** Dans un « sur » : l’autre ennemi qui a la plus haute ATQ, la cible de l’action exceptée (Double faux) ;
+   * le même, pris d’abord dans la colonne arrière (Embuscade). Garde et Provocation ignorées. */
   | 'autre_ennemi_plus_forte_atq'
   | 'arriere_plus_forte_atq_sauf_cible'
-  /** L'ennemi déjà ralenti qui a la plus haute ATQ (Hiver souverain) ; aucun s'il n'y en a pas. */
+  /** L’ennemi déjà ralenti qui a la plus haute ATQ (Hiver souverain) ; aucun s’il n’y en a pas. */
   | 'ennemi_ralenti_plus_forte_atq'
-  /** Lui, et l'allié qui se tient derrière lui (Bastion vivant). */
+  /** Lui, et l’allié qui se tient derrière lui (Bastion vivant). */
   | 'soi_et_allie_derriere';
 
 export interface Action {
   nom: string;
   cible: Cible;
   effets: Effet[];
-  /** D'autres volets, joués une fois chacun après le premier, chacun avec sa cible (une Apogée fait souvent trois choses). */
+  /** D’autres volets, joués une fois chacun après le premier, chacun avec sa cible (une Apogée fait souvent trois choses). */
   suite?: { cible: Cible; effets: Effet[] }[];
 }
 
@@ -105,7 +105,7 @@ export interface Capacite extends Action {
 }
 
 /**
- * Le passif d'une créature : un trait toujours actif, sans coût ni tour.
+ * Le passif d’une créature : un trait toujours actif, sans coût ni tour.
  * Chaque genre est une règle du moteur ; la fiche en donne les chiffres.
  */
 export type Passif = { nom: string } & (
@@ -113,29 +113,29 @@ export type Passif = { nom: string } & (
   | { type: 'riposte_contact'; statut: Statut; tours: number }
   /** Ses coups font plus mal à une cible qui porte ce statut (Souffle sur les braises). */
   | { type: 'bonus_contre_statut'; statut: Statut; pct: number }
-  /** Tant qu'il tient debout, les ennemis qui portent ce statut subissent plus de dégâts, de tous (Verglas). */
+  /** Tant qu’il tient debout, les ennemis qui portent ce statut subissent plus de dégâts, de tous (Verglas). */
   | { type: 'aura_degats_subis'; statut: Statut; pct: number }
-  /** Ses soins donnent aussi de l'énergie à la cible (Eau vive). */
+  /** Ses soins donnent aussi de l’énergie à la cible (Eau vive). */
   | { type: 'soins_donnent_energie'; montant: number }
-  /** Des points de critique en plus, et de l'énergie à chaque critique (Réfraction). */
+  /** Des points de critique en plus, et de l’énergie à chaque critique (Réfraction). */
   | { type: 'critique'; points: number; energieParCritique: number }
-  /** L'allié qui se tient devant lui gagne de la VIT (Vent arrière). */
+  /** L’allié qui se tient devant lui gagne de la VIT (Vent arrière). */
   | { type: 'allie_devant_vit'; points: number }
-  /** L'allié qui se tient devant lui récupère des PV au début de son tour (Veille bleue). */
+  /** L’allié qui se tient devant lui récupère des PV au début de son tour (Veille bleue). */
   | { type: 'allie_devant_soin'; pct: number }
-  /** Au début du combat, Marque l'ennemi qui a la plus haute ATQ (Détection thermique). */
+  /** Au début du combat, Marque l’ennemi qui a la plus haute ATQ (Détection thermique). */
   | { type: 'marque_debut'; tours: number }
-  /** Commence le combat avec de l'énergie (Affût). */
+  /** Commence le combat avec de l’énergie (Affût). */
   | { type: 'energie_initiale'; montant: number }
   /** Récupère des PV au début de son tour (Sève lente). */
   | { type: 'regen_tour'; pct: number }
-  /** Au début du combat, les alliés adjacents gagnent de l'énergie (Haute tension). */
+  /** Au début du combat, les alliés adjacents gagnent de l’énergie (Haute tension). */
   | { type: 'energie_adjacents_debut'; montant: number }
-  /** Une fois par combat, sous un seuil de PV, un Bouclier d'une part de ses PV max (Dernier rempart). */
+  /** Une fois par combat, sous un seuil de PV, un Bouclier d’une part de ses PV max (Dernier rempart). */
   | { type: 'bouclier_sous_seuil'; seuil: number; pct: number }
-  /** De l'énergie chaque fois qu'un ennemi tombe, quel que soit le coup (Meute). */
+  /** De l’énergie chaque fois qu’un ennemi tombe, quel que soit le coup (Meute). */
   | { type: 'energie_par_ko_ennemi'; montant: number }
-  /** De la VIT en plus ; chaque K.O. qu'il inflige lui donne de l'ATQ jusqu'à la fin du combat, un nombre de fois limité (Danse des lames). */
+  /** De la VIT en plus ; chaque K.O. qu’il inflige lui donne de l’ATQ jusqu’à la fin du combat, un nombre de fois limité (Danse des lames). */
   | { type: 'danse_des_lames'; vit: number; atqParKo: number; max: number }
 );
 
@@ -170,27 +170,27 @@ export interface FicheDeCombat {
   base: Action;
   speciale: Capacite;
   passif?: Passif;
-  /** La breloque qu'elle porte (étape U). */
+  /** La breloque qu’elle porte (étape U). */
   breloque?: Breloque;
 }
 
 /**
  * Les mécaniques propres des trois Gardiens (section 4.7, étape K) : chacune
- * demande une autre réponse de l'équipe.
- * - veille_des_pierres : tant qu'un de ses gardes tient debout, le Gardien ne
- *   subit que la moitié des dégâts (on abat l'escorte d'abord) ;
- * - maree_montante : à chacun de ses trois tours, avant d'agir, une vague
- *   frappe toute l'équipe adverse et lui retire de l'énergie (on encaisse, ou
- *   on prend l'élément qui résiste à l'Onde) ;
+ * demande une autre réponse de l’équipe.
+ * - veille_des_pierres : tant qu’un de ses gardes tient debout, le Gardien ne
+ *   subit que la moitié des dégâts (on abat l’escorte d’abord) ;
+ * - maree_montante : à chacun de ses trois tours, avant d’agir, une vague
+ *   frappe toute l’équipe adverse et lui retire de l’énergie (on encaisse, ou
+ *   on prend l’élément qui résiste à l’Onde) ;
  * - sporee : à deux tiers puis à un tiers de ses PV, il libère des spores qui
  *   soignent son camp et le rendent plus fort (on frappe fort et vite).
  */
 export type MecaniqueDeGardien = 'veille_des_pierres' | 'maree_montante' | 'sporee';
 
 export const MECANIQUES: Record<MecaniqueDeGardien, { nom: string; texte: string }> = {
-  veille_des_pierres: { nom: 'Veille des pierres', texte: 'Tant qu\'un de ses gardes tient debout, le Gardien ne subit que la moitié des dégâts.' },
-  maree_montante: { nom: 'Marée montante', texte: 'Tous les trois tours du Gardien, une vague frappe toute ton équipe et lui retire 25 d\'énergie.' },
-  sporee: { nom: 'Sporée', texte: 'À deux tiers puis à un tiers de ses PV, le Gardien soigne son camp de 20 % et gagne 20 % d\'ATQ.' },
+  veille_des_pierres: { nom: 'Veille des pierres', texte: 'Tant qu’un de ses gardes tient debout, le Gardien ne subit que la moitié des dégâts.' },
+  maree_montante: { nom: 'Marée montante', texte: 'Tous les trois tours du Gardien, une vague frappe toute ton équipe et lui retire 25 d’énergie.' },
+  sporee: { nom: 'Sporée', texte: 'À deux tiers puis à un tiers de ses PV, le Gardien soigne son camp de 20 % et gagne 20 % d’ATQ.' },
 };
 
 /** Le Gardien : PV ×3 et ATQ ×1,3 (section 4.7), plus sa mécanique. */
@@ -201,19 +201,19 @@ export interface Placement {
   colonne: Colonne;
   /** 0 en haut, 2 en bas. */
   rangee: 0 | 1 | 2;
-  /** Cette créature est le Gardien de l'étape. */
+  /** Cette créature est le Gardien de l’étape. */
   gardien?: MecaniqueDeGardien;
 }
 
 export type Evenement =
   | { type: 'debut'; unites: { id: string; camp: Camp; colonne: Colonne; rangee: number; fiche: string; pv: number; pvMax: number; energie: number; bouclier: number; gardien?: MecaniqueDeGardien }[] }
-  /** La mécanique d'un Gardien se déclenche : la scène la met en scène sur ces cibles. */
+  /** La mécanique d’un Gardien se déclenche : la scène la met en scène sur ces cibles. */
   | { type: 'mecanique'; porteur: string; mecanique: MecaniqueDeGardien; nom: string; cibles: string[] }
-  /** Une mécanique qui durait s'éteint (la Veille des pierres, quand le dernier garde tombe). */
+  /** Une mécanique qui durait s’éteint (la Veille des pierres, quand le dernier garde tombe). */
   | { type: 'mecanique_fin'; porteur: string; mecanique: MecaniqueDeGardien }
   | { type: 'tour'; acteur: string; numero: number }
   | { type: 'action'; acteur: string; nom: string; speciale: boolean; portee: Portee; cibles: string[] }
-  /** Un autre volet de la même capacité (Action.suite) : ses cibles, pour que l'écran sache où le jouer. */
+  /** Un autre volet de la même capacité (Action.suite) : ses cibles, pour que l’écran sache où le jouer. */
   | { type: 'volet'; acteur: string; nom: string; numero: number; cibles: string[] }
   | { type: 'degats'; source: string; cible: string; montant: number; critique: boolean; avantage: number; absorbe: number; pv: number; bouclier: number }
   | { type: 'brulure'; cible: string; montant: number; pv: number }
@@ -236,7 +236,7 @@ export interface ResultatDeCombat {
   journal: Evenement[];
 }
 
-/** Les statuts qui aident celui qui les porte : Crochets d'acier les lui retire. */
+/** Les statuts qui aident celui qui les porte : Crochets d’acier les lui retire. */
 export const STATUTS_FAVORABLES: readonly Statut[] = ['regeneration', 'provocation', 'riposte', 'renvoi', 'sursis'];
 
 /** Les constantes de la section 4.6, réglables. */
@@ -259,7 +259,7 @@ export const REGLES_DE_COMBAT = {
   pasDeLaNuit: 10,
   hausseParPas: 0.1,
   actionsMax: 300,
-  /** Usure : part des PV max perdue par chaque créature au début de son tour (0 : pas d'usure). Réglage d'expérience. */
+  /** Usure : part des PV max perdue par chaque créature au début de son tour (0 : pas d’usure). Réglage d’expérience. */
   usure: 0,
 };
 
@@ -271,7 +271,7 @@ export function avantageElementaire(attaquant: Element, defenseur: Element): num
   return 1;
 }
 
-/** Dégâts avant multiplicateurs : avec une DEF égale à l'ATQ, on encaisse la moitié. */
+/** Dégâts avant multiplicateurs : avec une DEF égale à l’ATQ, on encaisse la moitié. */
 export function degatsDeBase(atq: number, def: number, coef: number): number {
   return (coef * atq * atq) / (atq + def);
 }
@@ -322,7 +322,7 @@ interface Synergies {
   soinApresSpecialeFollet: boolean;
 }
 
-/** Résout un combat entier. L'adversaire est à gauche, le joueur à droite. */
+/** Résout un combat entier. L’adversaire est à gauche, le joueur à droite. */
 export function simulerCombat(joueur: readonly Placement[], adversaire: readonly Placement[], graine: number): ResultatDeCombat {
   const R = REGLES_DE_COMBAT;
   const alea: Aleatoire = creerAleatoire(graine);
@@ -384,7 +384,7 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
     if (s === 'vit' && u.fiche.breloque === 'ressort') fixe += EFFETS_DES_BRELOQUES.ressort;
     return Math.max(1, u.fiche.stats[s] * (1 + pct) + fixe);
   };
-  /** Les alliés debout qui se tiennent derrière u, dans sa rangée (u à l'avant). */
+  /** Les alliés debout qui se tiennent derrière u, dans sa rangée (u à l’avant). */
   const derriere = (u: Unite): Unite[] =>
     u.colonne !== 'avant' ? [] : unites.filter((v) => v.camp === u.camp && v.debout && v.colonne === 'arriere' && v.rangee === u.rangee);
   const allies = (u: Unite) => unites.filter((v) => v.camp === u.camp && v.debout);
@@ -400,10 +400,10 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
     type: 'debut',
     unites: unites.map((u) => ({ id: u.id, camp: u.camp, colonne: u.colonne, rangee: u.rangee, fiche: u.fiche.id, pv: u.pv, pvMax: u.pvMax, energie: u.energie, bouclier: u.bouclier, ...(u.gardien ? { gardien: u.gardien } : {}) })),
   });
-  // la Veille des pierres s'annonce dès le début : on sait qu'il faut abattre l'escorte
+  // la Veille des pierres s’annonce dès le début : on sait qu’il faut abattre l’escorte
   for (const u of unites) if (u.gardien === 'veille_des_pierres' && allies(u).length > 1) journal.push({ type: 'mecanique', porteur: u.id, mecanique: u.gardien, nom: MECANIQUES[u.gardien].nom, cibles: [u.id] });
 
-  // les passifs du début : Marque sur l'ennemi le plus fort, énergie d'avance
+  // les passifs du début : Marque sur l’ennemi le plus fort, énergie d’avance
   for (const u of unites) {
     const p = u.fiche.passif;
     if (p?.type === 'marque_debut') {
@@ -435,7 +435,7 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
     }
   }
 
-  // l'ordre du Vaillant : colonne avant, même rangée, rangée voisine, puis de haut en bas
+  // l’ordre du Vaillant : colonne avant, même rangée, rangée voisine, puis de haut en bas
   const ordreVaillant = (_acteur: Unite, ref: Unite) => (b: Unite, c: Unite) =>
     (b.colonne === 'avant' ? 0 : 1) - (c.colonne === 'avant' ? 0 : 1) ||
     Math.abs(b.rangee - ref.rangee) - Math.abs(c.rangee - ref.rangee) ||
@@ -443,7 +443,7 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
 
   const atteignables = (u: Unite): Unite[] => {
     let liste = ennemis(u);
-    // la Garde : tant qu'un allié tient debout devant, l'arrière ne peut pas être visé au contact
+    // la Garde : tant qu’un allié tient debout devant, l’arrière ne peut pas être visé au contact
     if (u.fiche.portee === 'contact' && liste.some((e) => e.colonne === 'avant')) liste = liste.filter((e) => e.colonne === 'avant');
     const provocateurs = liste.filter((e) => e.statuts.has('provocation'));
     return provocateurs.length > 0 ? provocateurs : liste;
@@ -467,7 +467,7 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
     }
   };
 
-  /** L'ennemi qui a le moins de PV, Garde ignorée, Provocation respectée. */
+  /** L’ennemi qui a le moins de PV, Garde ignorée, Provocation respectée. */
   const ennemiMoinsDePv = (u: Unite, exclus: readonly Unite[] = []): Unite | undefined => {
     let liste = ennemis(u).filter((v) => !exclus.includes(v));
     const provocateurs = liste.filter((e) => e.statuts.has('provocation'));
@@ -476,7 +476,7 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
   };
   const parAtq = (a: Unite, b: Unite) => stat(b, 'atq') - stat(a, 'atq');
 
-  /** ref : la cible de l'action en cours, pour les volets « sur » qui en dépendent. */
+  /** ref : la cible de l’action en cours, pour les volets « sur » qui en dépendent. */
   const cibles = (u: Unite, action: Pick<Action, 'cible'>, ref?: Unite): Unite[] => {
     switch (action.cible) {
       case 'soi':
@@ -505,7 +505,7 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
         return avant.length > 0 ? avant : liste;
       }
       case 'ennemi_plus_forte_atq': {
-        // la prise vise l'ennemi le plus fort où qu'il soit : ni la Garde ni la Provocation ne l'en détournent
+        // la prise vise l’ennemi le plus fort où qu’il soit : ni la Garde ni la Provocation ne l’en détournent
         const liste = ennemis(u).sort(ordreVaillant(u, u));
         const c = [...liste].sort((a, b) => stat(b, 'atq') - stat(a, 'atq'))[0];
         return c ? [c] : [];
@@ -548,16 +548,16 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
   };
 
   let actions = 0;
-  /** Celui dont c'est le tour : ce qu'il se pose à lui-même ne perd pas ce tour (section 4.6). */
+  /** Celui dont c’est le tour : ce qu’il se pose à lui-même ne perd pas ce tour (section 4.6). */
   let acteurCourant: Unite | undefined;
-  /** Les cibles déjà éteintes par l'action en cours (l'Éteignoir, une fois par attaque). */
+  /** Les cibles déjà éteintes par l’action en cours (l’Éteignoir, une fois par attaque). */
   const eteintes = new Set<Unite>();
   const multiplicateurDeNuit = (): number =>
     actions < R.debutDeLaNuit ? 1 : 1 + R.hausseParPas * (1 + Math.floor((actions - R.debutDeLaNuit) / R.pasDeLaNuit));
 
   const donnerEnergie = (u: Unite, montant: number): void => {
     if (!u.debout) return;
-    // un montant négatif retire de l'énergie (Grand circuit, Crochets d'acier), jamais sous zéro
+    // un montant négatif retire de l’énergie (Grand circuit, Crochets d’acier), jamais sous zéro
     u.energie = Math.max(0, Math.min(R.energieMax, u.energie + montant));
     journal.push({ type: 'energie', cible: u.id, energie: u.energie });
   };
@@ -566,7 +566,7 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
     u.debout = false;
     u.pv = 0;
     journal.push({ type: 'ko', cible: u.id });
-    // Meute : chaque ennemi qui tombe donne de l'énergie, quel que soit le coup
+    // Meute : chaque ennemi qui tombe donne de l’énergie, quel que soit le coup
     for (const m of unites) {
       const pm = m.fiche.passif;
       if (m.debout && m.camp !== u.camp && pm?.type === 'energie_par_ko_ennemi') {
@@ -574,19 +574,19 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
         donnerEnergie(m, pm.montant);
       }
     }
-    // Danse des lames : le K.O. qu'il inflige lui-même l'aiguise, jusqu'à la fin du combat
+    // Danse des lames : le K.O. qu’il inflige lui-même l’aiguise, jusqu’à la fin du combat
     const pp = par?.fiche.passif;
     if (par?.debout && par.camp !== u.camp && pp?.type === 'danse_des_lames' && par.cumulsDeDanse < pp.max) {
       par.cumulsDeDanse += 1;
       journal.push({ type: 'passif', porteur: par.id, nom: pp.nom });
       journal.push({ type: 'bonus', cible: par.id, stat: 'atq', pct: pp.atqParKo, tours: 0 });
     }
-    // le dernier garde tombe : la Veille des pierres s'éteint
+    // le dernier garde tombe : la Veille des pierres s’éteint
     for (const g of unites)
       if (g.debout && g.gardien === 'veille_des_pierres' && g.camp === u.camp && allies(g).length === 1) journal.push({ type: 'mecanique_fin', porteur: g.id, mecanique: g.gardien });
   };
 
-  /** Sporée : à chaque seuil de PV franchi, le camp du Gardien se soigne et le Gardien gagne de l'ATQ. */
+  /** Sporée : à chaque seuil de PV franchi, le camp du Gardien se soigne et le Gardien gagne de l’ATQ. */
   const sporee = (g: Unite): void => {
     const seuils = GARDIEN.spores.seuils;
     while (g.seuilsPasses < seuils.length && g.pv / g.pvMax <= seuils[g.seuilsPasses]!) {
@@ -599,7 +599,7 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
     }
   };
 
-  /** Marée montante : tous les trois tours du Gardien, une vague sur toute l'équipe adverse. */
+  /** Marée montante : tous les trois tours du Gardien, une vague sur toute l’équipe adverse. */
   const maree = (g: Unite): void => {
     g.toursDeGardien += 1;
     if (g.toursDeGardien % GARDIEN.vague.tous !== 0) return;
@@ -629,7 +629,7 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
     mettreKo(u, par);
   };
 
-  /** Des dégâts tels quels, sans critique ni multiplicateur (le Renvoi) : le Bouclier les absorbe d'abord. */
+  /** Des dégâts tels quels, sans critique ni multiplicateur (le Renvoi) : le Bouclier les absorbe d’abord. */
   const blesserTelQuel = (source: Unite, cible: Unite, brut: number): void => {
     let montant = Math.max(1, Math.round(brut));
     const absorbe = Math.min(cible.bouclier, montant);
@@ -668,13 +668,13 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
     journal.push({ type: 'degats', source: source.id, cible: cible.id, montant: montant + absorbe, critique, avantage, absorbe, pv: cible.pv, bouclier: cible.bouclier });
     if (cible.pv <= 0) tomber(cible, source);
     if (cible.debout) donnerEnergie(cible, R.energieParCoupRecu);
-    // les breloques d'attaque : le Briquet allume la première, l'Éteignoir souffle l'énergie de la cible
+    // les breloques d’attaque : le Briquet allume la première, l’Éteignoir souffle l’énergie de la cible
     if (cible.debout && source.fiche.breloque === 'briquet' && !source.briquetServi) {
       source.briquetServi = true;
       journal.push({ type: 'passif', porteur: source.id, nom: BRELOQUES.briquet.nom });
       poser(source, cible, 'brulure', EFFETS_DES_BRELOQUES.briquetTours);
     }
-    // l'Éteignoir agit une fois par attaque et par cible, même quand l'attaque frappe plusieurs fois (Sept éclats)
+    // l’Éteignoir agit une fois par attaque et par cible, même quand l’attaque frappe plusieurs fois (Sept éclats)
     if (cible.debout && source.fiche.breloque === 'eteignoir' && cible.energie > 0 && !eteintes.has(cible)) {
       eteintes.add(cible);
       cible.energie = Math.max(0, cible.energie - EFFETS_DES_BRELOQUES.eteignoir);
@@ -695,7 +695,7 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
       journal.push({ type: 'passif', porteur: cible.id, nom: 'Riposte' });
       poser(cible, source, cible.riposte.statut, cible.riposte.tours);
     }
-    // le Renvoi : une part des dégâts de contact revient à l'attaquant, telle quelle (comme la Riposte, seulement
+    // le Renvoi : une part des dégâts de contact revient à l’attaquant, telle quelle (comme la Riposte, seulement
     // si le défenseur tient encore debout)
     const renvoi = cible.statuts.get('renvoi');
     if (renvoi && cible.debout && source.debout && source.camp !== cible.camp && source.fiche.portee === 'contact' && montant + absorbe > 0) {
@@ -734,7 +734,7 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
             : v.colonne !== cible.colonne && v.rangee === cible.rangee),
     );
 
-  /** valeurFixe : le pourcentage d'un Renvoi ou d'un Sursis. */
+  /** valeurFixe : le pourcentage d’un Renvoi ou d’un Sursis. */
   const poser = (source: Unite, cible: Unite, statut: Statut, tours: number, valeurFixe = 0): void => {
     if (statut === 'etourdissement' && cible.immuniteEtourdissement > 0) return;
     const valeur = statut === 'brulure' ? stat(source, 'atq') * R.brulure * R.degats : statut === 'regeneration' ? stat(source, 'atq') * 0.3 : valeurFixe;
@@ -745,17 +745,17 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
 
   /** Les statuts de chaque cible au moment où la capacité la touche (si_statut). */
   const statutsAuLancement = new Map<Unite, Set<Statut>>();
-  /** Ce qui s'applique encore quand la cible vient de tomber : ce qui touche les autres. */
+  /** Ce qui s’applique encore quand la cible vient de tomber : ce qui touche les autres. */
   const APRES_K_O = new Set<Effet['type']>(['autour', 'rebond', 'sur', 'enchainer', 'si_statut']);
 
-  /** ref : la cible principale de l'action, quand l'effet touche quelqu'un d'autre. */
+  /** ref : la cible principale de l’action, quand l’effet touche quelqu’un d’autre. */
   const appliquerEffet = (source: Unite, cible: Unite, e: Effet, ref?: Unite): void => {
     switch (e.type) {
       case 'degats':
         frapper(source, cible, e.coef, e.critiqueSous !== undefined && cible.pv / cible.pvMax < e.critiqueSous);
         break;
       case 'rebond': {
-        // les autres ennemis, cible exclue, dans l'ordre du Vaillant vu depuis la cible
+        // les autres ennemis, cible exclue, dans l’ordre du Vaillant vu depuis la cible
         const autres = ennemis(source).filter((v) => v !== cible).sort(ordreVaillant(source, cible)).slice(0, e.nombre);
         const coef = e.coef + (e.parCumul ?? 0) * source.cumulsAuLancement;
         for (const v of autres) if (v.debout) frapper(source, v, coef);
@@ -773,7 +773,7 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
         }
         break;
       case 'enchainer': {
-        // tant que le dernier frappé tombe, il bondit sur l'ennemi qui a le moins de PV
+        // tant que le dernier frappé tombe, il bondit sur l’ennemi qui a le moins de PV
         let dernier = cible;
         for (let i = 0; i < e.max && !dernier.debout; i++) {
           const suivant = ennemiMoinsDePv(source);
@@ -784,7 +784,7 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
         break;
       }
       case 'retirer_bonus':
-        // la cible perd tout ce qui l'aide (décidé le 12 décembre) : bonus d'ATQ, de DEF, de VIT, Réduction des dégâts,
+        // la cible perd tout ce qui l’aide (décidé le 12 décembre) : bonus d’ATQ, de DEF, de VIT, Réduction des dégâts,
         // statuts favorables et Bouclier ; seuls ses malus restent
         cible.modificateurs = cible.modificateurs.filter((m) => m.stat !== 'reduction' && m.pct < 0);
         for (const st of STATUTS_FAVORABLES)
@@ -858,7 +858,7 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
       // les conditions (« si la cible brûlait déjà ») se lisent au moment où la capacité la touche, avant ses dégâts
       statutsAuLancement.set(cible, new Set(cible.statuts.keys()));
       for (const e of action.effets) {
-        // une cible mise K.O. ne reçoit plus rien, mais ce qui touche ses voisins s'applique quand même
+        // une cible mise K.O. ne reçoit plus rien, mais ce qui touche ses voisins s’applique quand même
         if (!cible.debout && !APRES_K_O.has(e.type)) continue;
         appliquerEffet(source, cible, e);
       }
@@ -926,7 +926,7 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
     }
     const regen = acteur.statuts.get('regeneration');
     if (acteur.debout && regen) soigner(acteur, acteur, regen.valeur);
-    // les passifs de début de tour : Sève lente, Veille bleue de l'allié derrière
+    // les passifs de début de tour : Sève lente, Veille bleue de l’allié derrière
     const pa = acteur.fiche.passif;
     if (acteur.debout && pa?.type === 'regen_tour' && acteur.pv < acteur.pvMax) soigner(acteur, acteur, (acteur.pvMax * pa.pct) / 100);
     // la Fiole de rosée
@@ -937,7 +937,7 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
         if (pd?.type === 'allie_devant_soin' && acteur.pv < acteur.pvMax) soigner(d, acteur, (acteur.pvMax * pd.pct) / 100);
       }
 
-    // la Marée montante monte avant que le Gardien agisse, même étourdi : c'est le marais, pas lui
+    // la Marée montante monte avant que le Gardien agisse, même étourdi : c’est le marais, pas lui
     if (acteur.debout && acteur.gardien === 'maree_montante') maree(acteur);
     if (acteur.debout && !vainqueurSiFini()) {
       if (acteur.statuts.has('etourdissement')) {
@@ -958,7 +958,7 @@ export function simulerCombat(joueur: readonly Placement[], adversaire: readonly
     // fin de tour
     if (acteur.debout) {
       if (acteur.croissance.pas > 0 && acteur.croissance.nombre < 10) acteur.croissance.nombre += 1;
-      // la prochaine échéance se calcule avant que les durées baissent : un Ralentissement d'un tour retarde bien le tour suivant
+      // la prochaine échéance se calcule avant que les durées baissent : un Ralentissement d’un tour retarde bien le tour suivant
       acteur.echeance += 1000 / stat(acteur, 'vit');
       for (const [s, v] of [...acteur.statuts]) {
         if (v.neuf) {
@@ -1001,7 +1001,7 @@ function preparerSynergies(equipe: Unite[]): Synergies {
   const element = compter((u) => u.fiche.element);
   const famille = compter((u) => u.fiche.famille);
   const s: Synergies = { brulureALAttaque: false, soinsRecus: 1, soinApresSpecialeFollet: false };
-  // les mêmes paliers que ceux que l'interface annonce
+  // les mêmes paliers que ceux que l’interface annonce
   const palier = palierDe;
 
   const braise = palier(element('braise'));

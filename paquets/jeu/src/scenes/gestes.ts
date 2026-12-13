@@ -3,13 +3,13 @@ import { C, hex } from './commun';
 
 /**
  * Les animations communes de la section 6.5 qui ne dépendent pas du combat :
- * l'entrée en scène, le touché d'un Follet ou d'une Ombre, et l'extinction du
- * K.O. Le combat et l'Atelier des créatures s'en servent tous les deux.
+ * l’entrée en scène, le touché d’un Follet ou d’une Ombre, et l’extinction du
+ * K.O. Le combat et l’Atelier des créatures s’en servent tous les deux.
  */
 
 const LUEUR: Record<string, string> = { braise: C.braise[4]!, onde: C.onde[4]!, seve: C.seve[4]!, foudre: C.foudre[4]! };
 
-/** Le halo d'entrée : un disque tramé, posé en lumière, de la couleur de l'élément. */
+/** Le halo d’entrée : un disque tramé, posé en lumière, de la couleur de l’élément. */
 function halo(scene: Phaser.Scene): string {
   const cle = 'geste-halo';
   if (scene.textures.exists(cle)) return cle;
@@ -31,8 +31,8 @@ function halo(scene: Phaser.Scene): string {
 }
 
 /**
- * L'entrée (400 ms) : la lueur apparaît seule, au cœur de la créature, puis le
- * corps se dessine par-dessus, d'abord tout blanc, et la lueur se retire.
+ * L’entrée (400 ms) : la lueur apparaît seule, au cœur de la créature, puis le
+ * corps se dessine par-dessus, d’abord tout blanc, et la lueur se retire.
  */
 export function entrerEnScene(scene: Phaser.Scene, sprite: Phaser.GameObjects.Sprite, socle: Phaser.GameObjects.Image | undefined, element: string, hauteur: number, delai = 0): Promise<void> {
   const alphaSocle = socle?.alpha ?? 0;
@@ -68,16 +68,16 @@ export function entrerEnScene(scene: Phaser.Scene, sprite: Phaser.GameObjects.Sp
   });
 }
 
-/** Le touché d'un Follet ou d'une Ombre (200 ms) : son noyau de lueur vacille deux fois. */
+/** Le touché d’un Follet ou d’une Ombre (200 ms) : son noyau de lueur vacille deux fois. */
 export function vaciller(scene: Phaser.Scene, sprite: Phaser.GameObjects.Sprite): void {
   const etapes = [0.45, 1, 0.7, 1];
   etapes.forEach((a, i) => scene.time.delayedCall(70 + i * 35, () => sprite.active && sprite.setAlpha(a)));
 }
 
 /**
- * Le K.O. (500 ms) : la lueur s'éteint en trois paliers pendant que le corps
- * s'assombrit, puis il s'affaisse de 4 px et disparaît. La fonction rend les
- * tweens à suivre ; l'affaissement est confié à qui déplace la créature.
+ * Le K.O. (500 ms) : la lueur s’éteint en trois paliers pendant que le corps
+ * s’assombrit, puis il s’affaisse de 4 px et disparaît. La fonction rend les
+ * tweens à suivre ; l’affaissement est confié à qui déplace la créature.
  */
 export function eteindre(scene: Phaser.Scene, sprite: Phaser.GameObjects.Sprite, socle: Phaser.GameObjects.Image | undefined, affaisser: (dy: number, duree: number) => void): Promise<void> {
   const paliers = [0xc8b8d0, 0x8a7898, 0x4a3e5a];

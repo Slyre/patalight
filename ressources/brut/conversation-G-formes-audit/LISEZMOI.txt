@@ -1,0 +1,18 @@
+Conversation G-formes-audit : les formes que l'audit visuel du 13 décembre a jugées hors des règles du jeu
+(allure d'ange ou de démon, visages lumineux sur des êtres vivants, ressemblance avec une franchise connue,
+évolutions qui ne ressemblent pas à la même créature).
+
+Une seule conversation Gemini, neuve. Colle les messages l'un après l'autre, dans l'ordre, chacun avec les images de son dossier :
+  message-1/ : colle prompt.txt avec toutes les images du dossier ; Gemini rend 4 images (1.png à 4.png : Rubiclat, Azurin, Gouttelin, Crépitin)
+  message-2/ : colle prompt.txt avec toutes les images du dossier ; Gemini rend 3 images (5.png à 7.png : Grésil, Bourdonnet, Lamille)
+  message-3/ : colle prompt.txt avec toutes les images du dossier ; Gemini rend 4 images (8.png à 11.png : Écuyor, Prismot, Ferlou, Aiglot)
+
+Attends que Gemini ait rendu toutes les images d'un message avant de coller le suivant. S'il s'arrête au milieu, écris « continue ».
+
+Vérifie d'un coup d'œil avant de me les envoyer : pas d'yeux ni de point lumineux sur la tête des Follets et des Ombres,
+pas d'ailes en éventail, pas de cornes. Si une image rate, redemande-la seule dans la même conversation
+(« Redo image N, the creature still has eyes » par exemple).
+
+Les rendus : enregistre-les sous 1.png à 11.png dans recu/ (ou envoie-les moi dans cet ordre). manifeste.json dit à quoi
+correspond chaque numéro. Ensuite, je les pixelise, puis je t'enverrai une deuxième conversation pour les calques,
+les yeux des Méchas et les poses de combat de ces formes.

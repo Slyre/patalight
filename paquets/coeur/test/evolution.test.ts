@@ -3,13 +3,13 @@ import { COEURS_DE_PRIME, evoluer, EVOLUTION, finirCombat, manquePourEvoluer, no
 
 const partie = (flamme: number, coeurs: number) => ({ ...nouvellePartie(['braise', 'azur'], 5), flamme, coeurs });
 
-describe("l'évolution (étape T)", () => {
+describe("l’évolution (étape T)", () => {
   it('dit ce qui manque, et rien quand la Flamme et les Cœurs suffisent', () => {
     expect(manquePourEvoluer(partie(10, 2), 'braise')).toEqual({ flamme: EVOLUTION[2].flamme, coeurs: EVOLUTION[2].coeurs - 2 });
     expect(manquePourEvoluer(partie(20, 2), 'braise')).toEqual({ coeurs: 3 });
     expect(manquePourEvoluer(partie(20, 5), 'braise')).toBeNull();
     expect(manquePourEvoluer(partie(20, 5), 'loup')).toBe('inconnue');
-    // une lignée sans forme dessinée s'arrête là
+    // une lignée sans forme dessinée s’arrête là
     expect(manquePourEvoluer(partie(20, 5), 'braise', () => false)).toBe('fini');
   });
 
@@ -40,7 +40,7 @@ describe("l'évolution (étape T)", () => {
   });
 });
 
-describe("l'évolution, sans forme dessinée", () => {
+describe("l’évolution, sans forme dessinée", () => {
   it('ne monte pas vers un stade qui n’existe pas', () => {
     const p = partie(40, 20);
     expect(evoluer(p, 'braise', () => false)).toBe(p);
@@ -58,7 +58,7 @@ describe('les Cœurs de la Réserve (décidé le 12 décembre)', () => {
     expect(r.coeurs).toBe(2);
     expect(r.etat.coeurs).toBe(2);
     expect(r.etat.reserve.coeurs).toBeCloseTo(0.5);
-    // une Réserve pleine n'en mûrit pas plus que son plafond
+    // une Réserve pleine n’en mûrit pas plus que son plafond
     const plein = remplirLaReserve(partie(1, 0), 100 * 3600 * 1000, equilibrage.economie);
     expect(plein.reserve.coeurs).toBeCloseTo(plafondDeLaReserve(0) / 7200);
   });

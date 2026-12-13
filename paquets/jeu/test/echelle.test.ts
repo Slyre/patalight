@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculerEchelle } from '../src/echelle';
+import { calculerEchelle, net, netDans } from '../src/echelle';
 
 describe('échelle entière en pixels physiques', () => {
   it('suit les échelles du guide de style', () => {
@@ -46,14 +46,14 @@ describe('échelle entière en pixels physiques', () => {
   it('remplit une petite fenêtre (audit : 800×600 et 1 024×768 restaient en 640×360)', () => {
     const a = calculerEchelle(800, 600, 1);
     expect(a.fractionnaire).toBe(true);
-    expect(a.facteur).toBe(2); // dessiné à l'échelle 2, puis réduit : les textes restent fins
+    expect(a.facteur).toBe(2); // dessiné à l’échelle 2, puis réduit : les textes restent fins
     expect(a.largeurCss).toBeCloseTo(800, 9);
     expect(a.zoomCanevas).toBeCloseTo(0.625, 9);
     const b = calculerEchelle(1024, 768, 1);
     expect(b.largeurCss).toBeCloseTo(1024, 9);
     expect(b.hauteurCss).toBeCloseTo(576, 9);
     expect(b.hautCss).toBe(96);
-    // un téléphone à l'horizontale (812×375, rapport 3) : 2 436×1 125 pixels physiques, l'échelle entière 3 suffit
+    // un téléphone à l’horizontale (812×375, rapport 3) : 2 436×1 125 pixels physiques, l’échelle entière 3 suffit
     const t = calculerEchelle(812, 375, 3);
     expect(t.fractionnaire).toBe(false);
     expect(t.hauteurCss).toBe(360);
@@ -74,5 +74,17 @@ describe('échelle entière en pixels physiques', () => {
   it('tient un rapport de pixels invalide pour 1', () => {
     expect(calculerEchelle(1920, 1080, 0).facteur).toBe(3);
     expect(calculerEchelle(1920, 1080, Number.NaN).facteur).toBe(3);
+  });
+});
+
+describe('les échelles nettes', () => {
+  it('tombent sur un nombre entier de pixels d’écran, sans changer la taille de plus d’un cinquième', () => {
+    expect(net(0.6, 3)).toBeCloseTo(2 / 3, 9);
+    expect(net(0.75, 3)).toBeCloseTo(2 / 3, 9);
+    expect(net(0.5, 2)).toBe(0.5);
+    // à 0,5 au facteur 3, 0,33 ou 0,67 changeraient trop la taille : on garde 0,5
+    expect(net(0.5, 3)).toBe(0.5);
+    expect(netDans(0.8, 3)).toBeCloseTo(2 / 3, 9);
+    expect(netDans(1.6667, 3)).toBeCloseTo(5 / 3, 9);
   });
 });

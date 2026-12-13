@@ -5,11 +5,11 @@ import { eteindre, entrerEnScene, vaciller } from './gestes';
 import { composerAvec, regarder, YEUX } from './repos';
 
 /**
- * L'Atelier des créatures (section 9.5), en développement seulement :
+ * L’Atelier des créatures (section 9.5), en développement seulement :
  * ?scene=atelier. On choisit une créature, on règle les pièces de son
  * squelette (calques, préréglage, phase, amplitude), la boucle se recompose
- * aussitôt, et l'on rejoue repos, attaque, touché, K.O. et entrée sur le décor
- * de combat. L'empilement est comparé à l'original, et le bloc « squelette »
+ * aussitôt, et l’on rejoue repos, attaque, touché, K.O. et entrée sur le décor
+ * de combat. L’empilement est comparé à l’original, et le bloc « squelette »
  * se copie pour la fiche (paquets/donnees/squelettes).
  */
 
@@ -63,7 +63,7 @@ export class Atelier extends Phaser.Scene {
     this.redessiner();
   }
 
-  /** La boucle recomposée avec le réglage courant, puis tout l'écran. */
+  /** La boucle recomposée avec le réglage courant, puis tout l’écran. */
   private redessiner(): void {
     const { id } = this.reglage;
     const cle = `atelier-${id}`;
@@ -77,7 +77,7 @@ export class Atelier extends Phaser.Scene {
     this.dy = 0;
     const fiche = creatures.find((c) => c.id === id)!;
 
-    // la créature à l'échelle 2, et à l'échelle 1 telle qu'en combat (côté adversaire, retournée)
+    // la créature à l’échelle 2, et à l’échelle 1 telle qu’en combat (côté adversaire, retournée)
     this.sprite = this.add.sprite(170, 262, cle, 0).setOrigin(0.5, 112 / T).setScale(2).setDepth(300);
     this.sprite.play(cle);
     this.petit = this.add.sprite(282, 262, cle, 0).setOrigin(0.5, 112 / T).setDepth(300).setFlipX(true);
@@ -113,7 +113,7 @@ export class Atelier extends Phaser.Scene {
     const ecart = this.ecartALOriginal();
     const controles = [
       `${this.reglage.calques <= 5 ? 'oui' : 'NON'} · cinq calques au plus`,
-      `${ecart === 0 ? 'oui' : `NON (${ecart} px)`} · empilement identique à l'original`,
+      `${ecart === 0 ? 'oui' : `NON (${ecart} px)`} · empilement identique à l’original`,
       `${YEUX[id] ? 'oui · yeux fermé et touché' : fiche.famille === 'mechas' ? 'NON · yeux manquants' : 'oui · aucun œil (vivant)'}`,
     ];
     this.objets.push(panneau(this, 360, 256, 270, 64));
@@ -153,7 +153,7 @@ export class Atelier extends Phaser.Scene {
     this.bouton(x + 180, y, 14, 16, 'x', () => this.modifier(() => this.reglage.pieces.splice(i, 1)));
   }
 
-  /** Combien de pixels de la première image diffèrent du sprite d'origine (alpha et couleur). */
+  /** Combien de pixels de la première image diffèrent du sprite d’origine (alpha et couleur). */
   private ecartALOriginal(): number {
     const { id } = this.reglage;
     const lire = (cle: string, frame?: string): Uint8ClampedArray | undefined => {
@@ -180,7 +180,7 @@ export class Atelier extends Phaser.Scene {
     return n;
   }
 
-  /** Le sprite d'origine en rouge par-dessus : ce qui dépasse se voit. */
+  /** Le sprite d’origine en rouge par-dessus : ce qui dépasse se voit. */
   private comparer(): void {
     if (this.comparaison) {
       this.comparaison.destroy();

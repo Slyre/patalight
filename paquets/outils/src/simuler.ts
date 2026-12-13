@@ -27,7 +27,7 @@ export interface ResultatDeSimulation {
   combats: number;
   dureeMoyenne: number;
   nuls: number;
-  /** Combats gagnés par le camp « joueur » : les équipes sont tirées pareil des deux côtés, l'écart à la moitié vient du départage. */
+  /** Combats gagnés par le camp « joueur » : les équipes sont tirées pareil des deux côtés, l’écart à la moitié vient du départage. */
   victoiresJoueur: number;
 }
 
@@ -37,7 +37,7 @@ export const PLAGE: [number, number] = [0.42, 0.6];
 export function former(choix: readonly CreatureDeDonnees[], flamme: number, tirer: (n: number) => number, stade = 1): Placement[] {
   const poids = (d: CreatureDeDonnees) => (d.role === 'rempart' ? 0 : d.portee === 'contact' ? 1 : d.role === 'guerisseur' ? 4 : 3);
   const tries = [...choix].sort((a, b) => poids(a) - poids(b) || tirer(3) - 1);
-  // une colonne n'a que trois cases : avec cinq créatures, au moins deux vont devant
+  // une colonne n’a que trois cases : avec cinq créatures, au moins deux vont devant
   const devant = Math.max(1, tries.length - 3, Math.min(3, tries.filter((d) => poids(d) <= 1).length || 2));
   const rangees = (n: number) => (n === 1 ? [1] : n === 2 ? [0, 2] : [0, 1, 2]);
   const avant = rangees(devant);
@@ -68,7 +68,7 @@ export function simuler(nombre: number, flamme: number, graine = 1, liste: reado
     const b = tirage();
     const r = simulerCombat(former(a, flamme, tirer, stade), former(b, flamme, tirer, stade), 10_000 + n);
     actions += r.actions;
-    // à la limite d'actions, le moteur donne la victoire à l'adversaire : on compte ces combats comme nuls
+    // à la limite d’actions, le moteur donne la victoire à l’adversaire : on compte ces combats comme nuls
     const nul = r.actions >= REGLES_DE_COMBAT.actionsMax;
     if (nul) nuls++;
     else if (r.vainqueur === 'joueur') victoiresJoueur++;

@@ -7,7 +7,7 @@ import { tournoi } from './tournoi';
  * Expériences sur les soutiens : on remplace en mémoire les stats de rôle et
  * les talents, et on mesure les taux de victoire de tout le monde, ainsi que
  * la part des combats gagnés par le camp « joueur » (équipes tirées pareil des
- * deux côtés : tout écart à 50 % vient des règles de départage). Rien n'est
+ * deux côtés : tout écart à 50 % vient des règles de départage). Rien n’est
  * écrit dans les données.
  */
 
@@ -17,7 +17,7 @@ const ROLES0 = structuredClone(equilibrage.roles) as Record<string, Stats>;
 const copie = (): Record<string, CreatureDeDonnees> => Object.fromEntries(creatures.map((c) => [c.id, structuredClone(c)]));
 const plus8 = (r: Stats): Partial<Stats> => ({ pv: Math.round(r.pv * 1.08), atq: Math.round(r.atq * 1.08), def: Math.round(r.def * 1.08) });
 
-/** Les identités voulues : Aiglot amplificateur, Azurin protecteur, Gouttelin relance l'équipe ; les hausses de la nuit retirées. */
+/** Les identités voulues : Aiglot amplificateur, Azurin protecteur, Gouttelin relance l’équipe ; les hausses de la nuit retirées. */
 const identites = (c: Record<string, CreatureDeDonnees>) => {
   c.aigle!.speciale = { ...c.aigle!.speciale, cout: 50, effets: [{ type: 'energie', montant: 30 }, { type: 'bonus', stat: 'atq', pct: 15, tours: 2 }, { type: 'rejouer' }] };
   c.aigle!.passif = { ...c.aigle!.passif!, points: 15 } as CreatureDeDonnees['passif'];

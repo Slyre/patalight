@@ -42,7 +42,7 @@ describe('les variantes (section 4.9)', () => {
     const etapes = cycleDuPrisme('braise').map((_, k) => tableDuPrisme('braise', k));
     expect(etapes.every((t) => t.size === 4)).toBe(true);
     expect(new Set(etapes.map((t) => [...t.values()].join())).size).toBe(5);
-    // une lueur qui n'est pas une rampe d'élément (le bec d'Aiglot) garde les six
+    // une lueur qui n’est pas une rampe d’élément (le bec d’Aiglot) garde les six
     expect(cycleDuPrisme('aigle')).toHaveLength(6);
     expect(tableAutreLueur('mante').size).toBe(12);
   });

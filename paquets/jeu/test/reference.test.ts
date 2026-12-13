@@ -6,9 +6,9 @@ import { formations, ROUTE } from '../src/route';
 
 /**
  * Les combats de référence (section 9.6) : des combats réels, rejoués à graine
- * fixe, dont on garde l'empreinte. Un changement du moteur, d'un talent ou des
- * stats en change l'issue ou le déroulé : le test le signale, et on regarde si
- * c'était voulu avant de mettre à jour l'instantané (vitest -u).
+ * fixe, dont on garde l’empreinte. Un changement du moteur, d’un talent ou des
+ * stats en change l’issue ou le déroulé : le test le signale, et on regarde si
+ * c’était voulu avant de mettre à jour l’instantané (vitest -u).
  */
 
 /** Une empreinte courte du journal : FNV-1a sur 32 bits, en hexadécimal. */
@@ -65,7 +65,7 @@ describe('les combats de référence', () => {
     const resultats = duels.map(([a, b, flamme, graine]) => simulerCombat(poser(a, flamme), poser(b, flamme), graine));
     const lignes = duels.map(([a, b], i) => `${a.join('+')} contre ${b.join('+')} : ${resume(resultats[i]!)}`);
     expect(lignes).toMatchSnapshot();
-    // ce que ces duels doivent couvrir, quelle que soit l'empreinte : la spéciale de Brumet part,
+    // ce que ces duels doivent couvrir, quelle que soit l’empreinte : la spéciale de Brumet part,
     // et Jet de braises embrase au moins un voisin de sa cible (décisions du 11 décembre)
     const journal = resultats.flatMap((r) => r.journal);
     expect(journal.some((e) => e.type === 'action' && e.nom === 'Ballet des lames')).toBe(true);

@@ -21,7 +21,7 @@ describe('images PNG', () => {
   it('refuse un fichier qui n’est pas un PNG, avec un conseil', () => {
     const chemin = join(dossier, 'capture.jpg');
     writeFileSync(chemin, Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0, 0, 0, 0, 0]));
-    expect(() => lirePng(chemin)).toThrow(/n'est pas un PNG/);
+    expect(() => lirePng(chemin)).toThrow(/n’est pas un PNG/);
   });
 
   it('agrandit au plus proche voisin', () => {
@@ -59,7 +59,7 @@ describe('grilles d’alignement', () => {
     const grille = grilleDAlignement({ colonnes: 3, rangees: 2, cote: 512, trait: 4 });
     expect([grille.largeur, grille.hauteur]).toEqual([1536, 1024]);
     expect(lirePixel(grille, 0, 0)).toEqual([255, 0, 255, 255]); // bord
-    expect(lirePixel(grille, 256, 256)).toEqual([0, 0, 0, 0]); // milieu d'une case
+    expect(lirePixel(grille, 256, 256)).toEqual([0, 0, 0, 0]); // milieu d’une case
     expect(lirePixel(grille, 512, 300)).toEqual([255, 0, 255, 255]); // frontière entre deux cases
     expect(lirePixel(grille, 510, 300)[3]).toBe(255);
     expect(lirePixel(grille, 509, 300)[3]).toBe(0);

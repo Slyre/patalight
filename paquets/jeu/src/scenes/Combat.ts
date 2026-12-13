@@ -1,3 +1,4 @@
+import { net } from '../echelle';
 import { SPECIALES } from '../mesures';
 import { BRELOQUES, finirCombat, MECANIQUES, remplirLaReserve, primeDeLEtape, simulerCombat, type Breloque, type Camp, type Evenement, type FicheDeCombat, type MecaniqueDeGardien, type Statut } from '@patalight/coeur';
 import { chapitres, equilibrage } from '@patalight/donnees';
@@ -20,18 +21,18 @@ import { MOUVEMENT_REDUIT } from '../accessibilite';
 import { DEFI, defiDeLaSemaine, defiReleve, formationsDuDefi, releverLeDefi, semaineDe, type DefiDeLaSemaine } from '../defi';
 
 /**
- * L'écran de combat du jalon 1.
+ * L’écran de combat du jalon 1.
  *
- * Le moteur du cœur résout tout le combat d'un coup et rend un journal ; cette
+ * Le moteur du cœur résout tout le combat d’un coup et rend un journal ; cette
  * scène ne décide rien, elle rejoue le journal, 0,65 s par action à ×1. Les
- * créatures sont animées en entier (sans calques) : respiration d'un pixel,
- * élan ou projectile, éclair blanc et recul à l'impact, chiffres de dégâts,
+ * créatures sont animées en entier (sans calques) : respiration d’un pixel,
+ * élan ou projectile, éclair blanc et recul à l’impact, chiffres de dégâts,
  * extinction au KO.
  */
 
 /**
  * Les animations sont réglées pour un tour de 400 ms de temps de jeu ; à ×1,
- * l'horloge de la scène tourne au ralenti pour qu'un tour dure 650 ms réelles.
+ * l’horloge de la scène tourne au ralenti pour qu’un tour dure 650 ms réelles.
  * Tout ralentit ensemble (élans, chiffres, attentes) : la chorégraphie ne bouge pas.
  */
 const MS_PAR_ACTION = 400;
@@ -46,16 +47,16 @@ const SECOUSSE = { coup: 2 / 640, critique: 4 / 640, ko: 6 / 640 };
 
 /**
  * Les statuts des stades 2 et 3 (Riposte, Renvoi, Sursis) attendent leurs planches et leurs icônes (étape 37) :
- * en attendant, ils empruntent celles d'un statut proche.
+ * en attendant, ils empruntent celles d’un statut proche.
  */
 
-/** Sous cette part de ses PV, une créature est à bout de forces : repos ralenti, corps affaissé d'un pixel. */
+/** Sous cette part de ses PV, une créature est à bout de forces : repos ralenti, corps affaissé d’un pixel. */
 const SEUIL_D_EPUISEMENT = 0.25;
 
-/** La teinte de la Riposte selon le statut qu'elle rend ; un statut sans couleur la laisse blanche. */
+/** La teinte de la Riposte selon le statut qu’elle rend ; un statut sans couleur la laisse blanche. */
 const TEINTE_DE_RIPOSTE: Record<string, number> = { brulure: hex(C.braise[3]!), ralentissement: hex(C.onde[3]!) };
 
-/** Le milieu des six cases d'un camp, au sol : là où se joue une Apogée. */
+/** Le milieu des six cases d’un camp, au sol : là où se joue une Apogée. */
 function milieuDuCamp(camp: Camp): { x: number; y: number } {
   const a = positionDeCase(camp, 'avant', 1);
   const b = positionDeCase(camp, 'arriere', 1);
@@ -71,13 +72,13 @@ interface Vue {
   /** Décalages animés : élan, recul. */
   dx: number;
   dy: number;
-  /** À bout de forces (sous 25 % de PV) : la respiration ralentit et le corps s'affaisse d'un pixel. */
+  /** À bout de forces (sous 25 % de PV) : la respiration ralentit et le corps s’affaisse d’un pixel. */
   epuise?: boolean;
   phase: number;
   flotte: boolean;
   sprite: Phaser.GameObjects.Sprite;
   anime: boolean;
-  /** L'apparence choisie (section 4.9) : celle de ta collection ; l'adversaire est ordinaire. */
+  /** L’apparence choisie (section 4.9) : celle de ta collection ; l’adversaire est ordinaire. */
   apparence: Apparence;
   socle: Phaser.GameObjects.Image;
   barres: Phaser.GameObjects.Graphics;
@@ -117,20 +118,20 @@ export class Combat extends Phaser.Scene {
   private annonceNuit?: Texte;
   private boutonVitesse!: Bouton;
   private ordre: Phaser.GameObjects.GameObject[] = [];
-  /** L'acteur de chaque tour, lu d'avance dans le journal : l'ordre des prochains tours. */
+  /** L’acteur de chaque tour, lu d’avance dans le journal : l’ordre des prochains tours. */
   private acteurs: string[] = [];
   private graine = 1;
   private vitesse = 1;
   private boutonPasser?: Bouton;
   private generation = 0;
   private t0 = 0;
-  /** L'issue du combat, connue d'avance, pour Passer. */
+  /** L’issue du combat, connue d’avance, pour Passer. */
   private resultatFinal?: { vainqueur: Camp; actions: number };
-  /** L'écran de fin est posé : rien ne le repose. */
+  /** L’écran de fin est posé : rien ne le repose. */
   private fini = false;
-  /** Le défi de la semaine, quand c'est lui qu'on joue. */
+  /** Le défi de la semaine, quand c’est lui qu’on joue. */
   private defi?: DefiDeLaSemaine;
-  /** Le Gardien de l'étape (jamais pendant le défi). */
+  /** Le Gardien de l’étape (jamais pendant le défi). */
   private get gardienDeLEtape() {
     return this.defi ? undefined : etapeDeLaRoute(this.etape).gardien;
   }
@@ -140,10 +141,10 @@ export class Combat extends Phaser.Scene {
   }
 
   init(donnees?: { defi?: boolean }): void {
-    // l'équipe ne dépasse jamais ses places (section 4.10)
+    // l’équipe ne dépasse jamais ses places (section 4.10)
     etat.equipe = dansLesPlaces(etat.equipe, etat.partie.franchies);
     this.etape = etat.etape;
-    // le défi de la semaine (étape U) : l'équipe et la graine viennent de la semaine
+    // le défi de la semaine (étape U) : l’équipe et la graine viennent de la semaine
     this.defi = donnees?.defi ? defiDeLaSemaine(semaineDe(Date.now())) : undefined;
     this.graine = this.defi ? (this.defi.semaine * 7919) >>> 0 : graineDuCombat(etat.partie, this.etape);
     // seules les vitesses débloquées (1-3 pour ×2, 2-10 pour ×4) sont proposées
@@ -179,16 +180,16 @@ export class Combat extends Phaser.Scene {
     if (debut?.type !== 'debut') throw new Error('Le journal doit commencer par « debut ».');
     const fiches = new Map([...joueur, ...adversaire].map((p) => [p.fiche.id, p.fiche]));
     for (const u of debut.unites) this.poserCreature(u, fiches.get(u.fiche)!);
-    // l'entrée en scène (6.5) : la lueur de chacun paraît, puis son corps, l'un après l'autre
+    // l’entrée en scène (6.5) : la lueur de chacun paraît, puis son corps, l’un après l’autre
     [...this.vues.values()].forEach((v, n) => {
       void entrerEnScene(this, v.sprite, v.socle, v.fiche.element, HAUTEUR[v.fiche.id]!, 180 + n * 55);
       // la jauge au-dessus de la tête paraît avec le corps
       v.barres.setAlpha(0);
-      this.tweens.add({ targets: v.barres, alpha: 1, duration: 160, delay: 340 + n * 55 });
+      this.tweens.add({ targets: v.barres, alpha: 1, duration: 160, delay: 480 + n * 55 });
     });
 
     this.acteurs = resultat.journal.flatMap((e) => (e.type === 'tour' ? [e.acteur] : []));
-    // l'arrivée d'un gardien sonne comme un gong
+    // l’arrivée d’un gardien sonne comme un gong
     const gardien = this.gardienDeLEtape;
     if (gardien) this.time.delayedCall(200, () => jouer('gong'));
     this.resultatFinal = { vainqueur: resultat.vainqueur, actions: resultat.actions };
@@ -199,17 +200,17 @@ export class Combat extends Phaser.Scene {
   }
 
   /**
-   * Passer (Échap) : le combat est déjà joué d'avance (journal déterministe) ; on saute à son issue, sans rien
-   * changer au résultat. La relecture s'arrête (la génération change), puis l'écran de fin paraît.
+   * Passer (Échap) : le combat est déjà joué d’avance (journal déterministe) ; on saute à son issue, sans rien
+   * changer au résultat. La relecture s’arrête (la génération change), puis l’écran de fin paraît.
    */
   private passer(): void {
     if (this.fini || !this.resultatFinal) return;
     this.generation += 1;
     this.bandeauSpeciale?.destroy();
     this.voile?.destroy();
-    // le terrain se fige à l'issue : plus d'élan ni d'éclair en cours ; le camp vaincu s'efface
-    // les coups prévus plus tard ne viendront pas ; chaque animation en cours saute à sa fin (et ce qu'elle devait
-    // effacer s'efface : chiffres, éclats)
+    // le terrain se fige à l’issue : plus d’élan ni d’éclair en cours ; le camp vaincu s’efface
+    // les coups prévus plus tard ne viendront pas ; chaque animation en cours saute à sa fin (et ce qu’elle devait
+    // effacer s’efface : chiffres, éclats)
     this.time.removeAllEvents();
     for (const t of this.tweens.getTweens()) t.complete();
     for (const v of this.vues.values()) {
@@ -234,7 +235,7 @@ export class Combat extends Phaser.Scene {
     for (const v of this.vues.values()) {
       const respiration = v.debout ? souffle(t, v.phase, v.flotte, v.anime) : v.flotte ? -3 : 0;
       const x = Math.round(v.x + v.dx);
-      // à bout de forces (Brave Exvius l'appelle « dying ») : sous 25 % de PV, le repos ralentit et le corps s'affaisse
+      // à bout de forces (Brave Exvius l’appelle « dying ») : sous 25 % de PV, le repos ralentit et le corps s’affaisse
       const epuise = v.debout && v.pv > 0 && v.pv / v.pvMax < SEUIL_D_EPUISEMENT;
       if (epuise !== !!v.epuise) {
         v.epuise = epuise;
@@ -271,7 +272,7 @@ export class Combat extends Phaser.Scene {
     return panneau(this, x, y, l, h, cle);
   }
 
-  /** Ce que lit l'outil de capture : où en est la scène et la partie. */
+  /** Ce que lit l’outil de capture : où en est la scène et la partie. */
   private signaler(fin: boolean, vainqueur?: Camp, actions?: number): void {
     const p = etat.partie;
     window.patalight = { scene: 'combat', fin, vainqueur, actions, etape: this.etape, vitesse: this.vitesse, flamme: p.flamme, lueur: Math.floor(p.lueur), franchies: p.franchies, combats: p.combats };
@@ -279,7 +280,7 @@ export class Combat extends Phaser.Scene {
 
   /**
    * Les deux équipes en haut, suspendues à leurs chaînes ; la lanterne du
-   * compte des actions au centre ; l'ordre des tours sur un rail en bas.
+   * compte des actions au centre ; l’ordre des tours sur un rail en bas.
    */
   private poserInterface(): void {
     // mesures prises sur la maquette de Gemini (1366×768), ramenées en pixels du monde
@@ -289,7 +290,7 @@ export class Combat extends Phaser.Scene {
       const membres = [...this.vues.values()].filter((v) => v.camp === camp);
       membres.sort((a, b) => Number(a.id.split('-')[2]) - Number(b.id.split('-')[2]));
       for (const cx of [x0 + 18, x0 + largeur - 27]) this.add.image(cx, -16, 'lk-chaine').setOrigin(0, 0).setDepth(999);
-      // jusqu'à cinq lignes de 18 px : le panneau reste dans le ciel, au-dessus du terrain
+      // jusqu’à cinq lignes de 18 px : le panneau reste dans le ciel, au-dessus du terrain
       const pas = membres.length > 3 ? 18 : 21.5;
       this.panneau(x0, 15, largeur, Math.round(14 + membres.length * pas + 8));
       plaque(this, x0 + largeur / 2, 7, camp === 'joueur' ? `Ton équipe · Flamme ${etat.partie.flamme}` : this.defi ? `Défi · ${this.defi.contrainte.titre}` : etapeDeLaRoute(this.etape).nom, CAMP[camp]);
@@ -321,19 +322,19 @@ export class Combat extends Phaser.Scene {
       this.appliquerVitesse();
       this.boutonVitesse.ecrire(`×${this.vitesse}`);
     }, 'petit');
-    // avant l'étape 1-3, une seule vitesse : le bouton reste grisé, mais dit pourquoi quand on le touche
+    // avant l’étape 1-3, une seule vitesse : le bouton reste grisé, mais dit pourquoi quand on le touche
     if (vitessesOuvertes(etat.partie.franchies).length === 1) {
       this.boutonVitesse.activer(false, '×1');
       const zone = this.add.zone(599, 336, 33, 16).setOrigin(0, 0).setDepth(1004).setInteractive({ useHandCursor: true });
       zone.on('pointerdown', () => this.direVitesseFermee());
     }
     this.input.keyboard?.on('keydown-SPACE', () => (vitessesOuvertes(etat.partie.franchies).length === 1 ? this.direVitesseFermee() : this.boutonVitesse.declencher()));
-    // Passer : l'issue tout de suite (Échap)
+    // Passer : l’issue tout de suite (Échap)
     this.boutonPasser = new Bouton(this, 548, 336, 47, 16, 'Passer', () => this.passer(), 'petit', 'etiquette');
     this.input.keyboard?.on('keydown-ESC', () => this.passer());
   }
 
-  /** La vitesse ×2 n'est pas encore là : on le dit, à l'écran et au lecteur. */
+  /** La vitesse ×2 n’est pas encore là : on le dit, à l’écran et au lecteur. */
   private direVitesseFermee(): void {
     const t = this.texte(615, 326, '×2 après l’étape 1-3', { couleur: C.parchemin[2]!, police: 'etiquette', contour: true }, [1, 0.5]).setDepth(1105);
     this.tweens.add({ targets: t, alpha: 0, delay: 1400, duration: 300, onComplete: () => t.destroy() });
@@ -345,7 +346,7 @@ export class Combat extends Phaser.Scene {
     this.tweens.timeScale = this.vitesse * RALENTI;
   }
 
-  /** Le cartel sous la lanterne, la nuit qui approche, et l'ordre des cinq prochains tours. */
+  /** Le cartel sous la lanterne, la nuit qui approche, et l’ordre des cinq prochains tours. */
   private majCompteur(n: number): void {
     this.compteur.forEach((o) => o.destroy());
     this.compteur = cartel(this, 320, 62, String(n), n >= 80 ? C.lune[3]! : C.parchemin[2]!, 'chiffre', 19);
@@ -375,23 +376,29 @@ export class Combat extends Phaser.Scene {
       const ennemi = v.camp === 'adversaire';
       const [fond, dedans] = medaillon(this, x, y, portrait(this, v.fiche.id, t - 6, ennemi, texteFixe(this, v.fiche.id, v.apparence)), 1001, t);
       if (premier) {
-        const halo = this.add.image(x + 14, 337, 'halo-lanterne').setBlendMode(Phaser.BlendModes.ADD).setScale(0.75).setDepth(1000);
+        const halo = this.add.image(x + 14, 337, 'halo-lanterne').setBlendMode(Phaser.BlendModes.ADD).setScale(net(0.75)).setDepth(1000);
         this.ordre.push(halo);
       }
-      // allié ou adversaire : l'anneau se teinte, et une gemme de couleur le dit sous le médaillon
+      // allié ou adversaire : l’anneau se teinte, et une gemme de couleur le dit sous le médaillon
       if (ennemi) fond!.setTint(premier ? 0xffa090 : 0xd88878);
       else if (!premier) fond!.setTint(0xc8b8a4);
       const gemme = this.add.graphics().setDepth(1003);
       const gx = x + t / 2;
       const gy = y + t - 1;
-      gemme.fillStyle(hex('#1a1220'), 1).fillRect(gx - 3, gy - 1, 6, 5);
-      gemme.fillStyle(hex(CAMP[v.camp]), 1).fillRect(gx - 2, gy, 4, 3);
-      gemme.fillStyle(hex('#ffffff'), 0.6).fillRect(gx - 2, gy, 1, 1);
+      // la forme dit le camp sans la couleur (audit D32) : un carré pour les tiens, un losange pour l’adversaire
+      if (ennemi) {
+        gemme.fillStyle(hex('#1a1220'), 1).fillTriangle(gx - 4, gy + 2, gx, gy - 2, gx + 4, gy + 2).fillTriangle(gx - 4, gy + 2, gx, gy + 6, gx + 4, gy + 2);
+        gemme.fillStyle(hex(CAMP[v.camp]), 1).fillTriangle(gx - 2, gy + 2, gx, gy, gx + 2, gy + 2).fillTriangle(gx - 2, gy + 2, gx, gy + 4, gx + 2, gy + 2);
+      } else {
+        gemme.fillStyle(hex('#1a1220'), 1).fillRect(gx - 3, gy - 1, 6, 5);
+        gemme.fillStyle(hex(CAMP[v.camp]), 1).fillRect(gx - 2, gy, 4, 3);
+        gemme.fillStyle(hex('#ffffff'), 0.6).fillRect(gx - 2, gy, 1, 1);
+      }
       this.ordre.push(fond!, dedans!, gemme);
     });
   }
 
-  /** Une ligne d'équipe : tube de vie rempli de lumière, traînée, bouclier, flammes d'énergie. */
+  /** Une ligne d’équipe : tube de vie rempli de lumière, traînée, bouclier, flammes d’énergie. */
   private dessinerLigne(v: Vue): void {
     const { tube, x, y, w } = v.ligne;
     tube.clear();
@@ -408,13 +415,13 @@ export class Combat extends Phaser.Scene {
       TUBE.bouclier.forEach((c, j) => tube.fillStyle(hex(c), 1).fillRect(x + 5 + n, y + 1 + j, b, 1));
       if (b < Math.round((dedans * v.bouclier) / v.pvMax)) tube.fillStyle(hex(TUBE.bouclier[1]!), 1).fillRect(x + 5, y + 1, n, 1);
     }
-    // l'icône du bouclier, à côté du nom, tant qu'il tient
+    // l’icône du bouclier, à côté du nom, tant qu’il tient
     v.ligne.icone?.destroy();
     v.ligne.icone = undefined;
-    if (v.bouclier > 0 && v.debout) v.ligne.icone = this.add.image(x + 3, y + 3, 'statut-bouclier').setScale(0.5).setDepth(1003);
+    if (v.bouclier > 0 && v.debout) v.ligne.icone = this.add.image(x + 3, y + 3, 'statut-bouclier').setScale(net(0.5)).setDepth(1003);
     if (!v.debout) for (const o of v.ligne.groupe) (o as unknown as Phaser.GameObjects.Components.Alpha).setAlpha?.(0.45);
 
-    // cinq flammes d'énergie ; toutes vives quand la spéciale est prête
+    // cinq flammes d’énergie ; toutes vives quand la spéciale est prête
     const e = v.debout ? Math.min(1, v.energie / v.fiche.speciale.cout) : 0;
     const allumees = Math.floor(e * 5 + 1e-9);
     v.ligne.flammes.forEach((f) => f.destroy());
@@ -438,13 +445,13 @@ export class Combat extends Phaser.Scene {
       b.fillStyle(hex(TUBE.bouclier[1]!), 1).fillRect(pv, 0, bl, 1);
       b.fillStyle(hex(TUBE.bouclier[0]!), 1).fillRect(pv, 1, bl, 1);
     }
-    // un liseré sous la barre : or pour ton équipe, rose pour l'adversaire
+    // un liseré sous la barre : or pour ton équipe, rose pour l’adversaire
     b.fillStyle(hex(CAMP[v.camp]), 1).fillRect(0, 3, 24, 1);
   }
 
   private poserCreature(u: Extract<Evenement, { type: 'debut' }>['unites'][number], fiche: FicheDeCombat): void {
     const { x, y } = positionDeCase(u.camp, u.colonne, u.rangee);
-    // une ombre portée, en pixels nets : c'est elle qui pose la créature sur le sol
+    // une ombre portée, en pixels nets : c’est elle qui pose la créature sur le sol
     const apparence: Apparence = u.camp === 'joueur' ? apparenceDe(etat.partie, fiche.id.replace(/-s[23]$/, '')) : 'ordinaire';
     const { sprite, ombre: socle, flotte, anime } = poserSprite(this, fiche.id, fiche.famille, u.camp, x, y, apparence);
     const barres = this.add.graphics().setDepth(800);
@@ -475,13 +482,13 @@ export class Combat extends Phaser.Scene {
     };
     if (u.gardien) {
       vue.gardien = u.gardien;
-      // un halo rouge au sol, qui respire : c'est lui, le Gardien
+      // un halo rouge au sol, qui respire : c’est lui, le Gardien
       vue.halo = this.add.image(x, y + 1, 'halo-lanterne').setBlendMode(Phaser.BlendModes.ADD).setTint(0xe1627c).setScale(1.7, 0.55).setDepth(y - 2);
     }
     this.vues.set(u.id, vue);
   }
 
-  /** L'arrivée d'un Gardien : sa mécanique, en grand, le temps de la lire. */
+  /** L’arrivée d’un Gardien : sa mécanique, en grand, le temps de la lire. */
   private presenterLeGardien(m: MecaniqueDeGardien): void {
     const { nom, texte: regle } = MECANIQUES[m];
     const fond = this.add.rectangle(320, 150, 300, 46, hex('#1e1620'), 0.9).setDepth(1099);
@@ -496,7 +503,7 @@ export class Combat extends Phaser.Scene {
     this.tweens.add({ targets: tout, alpha: 0, delay: 2200, duration: 300, onComplete: () => tout.forEach((o) => o.destroy()) });
   }
 
-  /** La mécanique d'un Gardien se déclenche : ses effets animés viennent de l'étape 26. */
+  /** La mécanique d’un Gardien se déclenche : ses effets animés viennent de l’étape 26. */
   private mecanique(e: Extract<Evenement, { type: 'mecanique' }>): void {
     const g = this.vues.get(e.porteur);
     if (!g) return;
@@ -504,9 +511,9 @@ export class Combat extends Phaser.Scene {
     const cibles = e.cibles.map((id) => this.vues.get(id)).filter((v): v is Vue => Boolean(v && v.debout));
     switch (e.mecanique) {
       case 'veille_des_pierres':
-        // l'anneau de pierres se lève, puis son dôme respire sur deux images tant que la garde tient
+        // l’anneau de pierres se lève, puis son dôme respire sur deux images tant que la garde tient
         if (!g.veille) {
-          const veille = this.add.sprite(g.x, g.y + 2, 'fx-veille-des-pierres', 0).setOrigin(0.5, 0.83).setScale(0.55).setDepth(g.y + 1).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.9);
+          const veille = this.add.sprite(g.x, g.y + 2, 'fx-veille-des-pierres', 0).setOrigin(0.5, 0.83).setScale(net(0.55)).setDepth(g.y + 1).setBlendMode(Phaser.BlendModes.ADD).setAlpha(0.9);
           veille.play('fx-veille-monte');
           veille.once('animationcomplete', () => veille.active && veille.play('fx-veille-tient'));
           g.veille = veille;
@@ -562,7 +569,7 @@ export class Combat extends Phaser.Scene {
     tours.push(tour);
     for (const t of tours) {
       if (!vivant()) return;
-      // un tour dure au moins MS_PAR_ACTION, en temps de jeu : ×2 et ×4 l'accélèrent
+      // un tour dure au moins MS_PAR_ACTION, en temps de jeu : ×2 et ×4 l’accélèrent
       const minimum = t[0]?.type === 'tour' ? this.attendre(MS_PAR_ACTION) : Promise.resolve();
       await this.jouerTour(t);
       await minimum;
@@ -572,7 +579,7 @@ export class Combat extends Phaser.Scene {
   private async jouerTour(evenements: Evenement[]): Promise<void> {
     let retour: (() => void) | undefined;
     for (const e of evenements) {
-      // « Passer » a posé l'issue : la suite du tour ne se joue plus
+      // « Passer » a posé l’issue : la suite du tour ne se joue plus
       if (this.fini) return;
       switch (e.type) {
         case 'tour':
@@ -581,7 +588,7 @@ export class Combat extends Phaser.Scene {
         case 'action': {
           {
             const acteur = this.vues.get(e.acteur)!;
-            // la pose de combat pendant l'action, puis retour à la boucle de repos
+            // la pose de combat pendant l’action, puis retour à la boucle de repos
             this.prendreLaPose(acteur, true);
             const fin = await this.elan(acteur, e);
             retour = () => {
@@ -593,7 +600,7 @@ export class Combat extends Phaser.Scene {
         }
         case 'volet': {
           // un autre volet de la capacité (une Apogée en fait souvent trois) : ses cibles passent dans la lumière,
-          // une lueur de l'élément de l'acteur s'allume sur chacune, puis ses effets tombent
+          // une lueur de l’élément de l’acteur s’allume sur chacune, puis ses effets tombent
           const acteur = this.vues.get(e.acteur);
           const cibles = e.cibles.map((id) => this.vues.get(id)).filter((c): c is Vue => !!c && c.debout);
           for (const c of cibles) {
@@ -607,7 +614,7 @@ export class Combat extends Phaser.Scene {
         }
         case 'degats':
           this.coup(this.vues.get(e.cible)!, e, this.vues.get(e.source));
-          // arrêt sur image à l'impact des coups forts (guide de style, 8.6)
+          // arrêt sur image à l’impact des coups forts (guide de style, 8.6)
           if (e.critique) await this.attendre(70);
           break;
         case 'brulure': {
@@ -687,10 +694,10 @@ export class Combat extends Phaser.Scene {
           break;
         }
         case 'ko': {
-          // un temps d'arrêt : le coup qui éteint une créature se sent
+          // un temps d’arrêt : le coup qui éteint une créature se sent
           jouer('ko');
           const cible = this.vues.get(e.cible)!;
-          // le lecteur d'écran suit les temps forts du combat : les K.O., les spéciales, l'issue
+          // le lecteur d’écran suit les temps forts du combat : les K.O., les spéciales, l’issue
           direAuLecteur(`${cible.fiche.nom}${cible.camp === 'joueur' ? ', de ton équipe,' : ''} est à terre.`);
           cible.veille?.destroy();
           cible.veille = undefined;
@@ -720,8 +727,8 @@ export class Combat extends Phaser.Scene {
     this.leverLeVoile();
   }
 
-  /** L'élan de l'acteur, jusqu'à l'instant de l'impact. Rend de quoi le ramener à sa place. */
-  /** La pose de combat (étape 21) remplace la boucle de repos le temps d'une action. */
+  /** L’élan de l’acteur, jusqu’à l’instant de l’impact. Rend de quoi le ramener à sa place. */
+  /** La pose de combat (étape 21) remplace la boucle de repos le temps d’une action. */
   private prendreLaPose(v: Vue, oui: boolean): void {
     if (!v.debout || !this.textures.exists(`pose-${v.fiche.id}`)) return;
     if (oui) poser(v.sprite, v.fiche.id, v.apparence);
@@ -746,12 +753,12 @@ export class Combat extends Phaser.Scene {
     if (fx && this.anims.exists(`fx-${fx.fx}`)) {
       const sens2 = v.camp === 'joueur' ? -1 : 1;
       if (cibles.some((c) => c.camp !== v.camp)) await this.tween({ targets: v, dx: -sens2 * 4, duration: 70, yoyo: true });
-      // une Apogée se joue une fois, au milieu du camp qu'elle vise (étape T) ; les autres sur soi ou sur chaque cible
+      // une Apogée se joue une fois, au milieu du camp qu’elle vise (étape T) ; les autres sur soi ou sur chaque cible
       const camp: Camp | undefined = fx.ou === 'camp-allie' ? v.camp : fx.ou === 'camp-ennemi' ? (v.camp === 'joueur' ? 'adversaire' : 'joueur') : undefined;
       const lieux: { x: number; y: number; camp: Camp; hauteur: number }[] = camp
         ? [{ ...milieuDuCamp(camp), camp, hauteur: 60 }]
         : (fx.ou === 'soi' ? [v] : cibles).map((c) => ({ x: c.x, y: c.y, camp: c.camp, hauteur: HAUTEUR[c.fiche.id]! }));
-      // l'effet se joue sur chaque lieu, en léger décalé ; on attend le pic du premier pour faire tomber les coups
+      // l’effet se joue sur chaque lieu, en léger décalé ; on attend le pic du premier pour faire tomber les coups
       const pics = lieux.map((c, n) => this.effetAnime(fx.fx, c.x, fx.sol ? c.y + 2 : c.y - c.hauteur / 2, fx.origine, fx.echelle, c.camp === 'adversaire' && fx.miroir === true, n * 70));
       await pics[0];
       secouer(this, 140, SECOUSSE.critique);
@@ -766,8 +773,8 @@ export class Combat extends Phaser.Scene {
     if (e.portee === 'contact') {
       const c = ennemies[0]!;
       const vers = { dx: c.x - v.x - sens * 24, dy: c.y - v.y };
-      // l'anticipation tenue (les durées par image de Brave Exvius) : on recule de 3 px et on tient deux images,
-      // puis l'élan part d'un coup
+      // l’anticipation tenue (les durées par image de Brave Exvius) : on recule de 3 px et on tient deux images,
+      // puis l’élan part d’un coup
       if (!MOUVEMENT_REDUIT) {
         await this.tween({ targets: v, dx: -sens * 3, duration: 40, ease: 'Stepped', easeParams: [1] });
         await this.attendre(70);
@@ -778,7 +785,7 @@ export class Combat extends Phaser.Scene {
       coupAuContact(this, c.x, c.y - HAUTEUR[c.fiche.id]! / 2, c.y, v.fiche.element, sens, genre, e.speciale);
       return () => void this.tween({ targets: v, dx: 0, dy: 0, duration: 160, ease: 'Quad.easeOut' });
     }
-    // à distance : un recul d'élan, l'éclat du départ, puis un projectile par cible, sur une courbe
+    // à distance : un recul d’élan, l’éclat du départ, puis un projectile par cible, sur une courbe
     await this.tween({ targets: v, dx: -sens * 3, duration: 60, yoyo: true });
     const depart = { x: v.x + sens * 14, y: v.y - HAUTEUR[v.fiche.id]! * 0.6 };
     departDeCoup(this, depart.x, depart.y, v.fiche.element, sens);
@@ -800,7 +807,7 @@ export class Combat extends Phaser.Scene {
       this.statutAnime(v, 'bouclier-coup', source !== undefined && source.x > v.x);
       jouer(brise ? 'bouclier-brise' : 'bouclier-coup');
     }
-    // l'éclair blanc et le recul
+    // l’éclair blanc et le recul
     v.sprite.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
     this.time.delayedCall(70, () => v.sprite.clearTint());
     // un Mécha plisse les yeux sous le coup (étape 22)
@@ -810,7 +817,7 @@ export class Combat extends Phaser.Scene {
     void this.tween({ targets: v, dx: v.dx + sens * 4, duration: 50, yoyo: true, ease: 'Quad.easeOut' });
     secouer(this, e.critique ? 110 : 60, e.critique ? SECOUSSE.critique : SECOUSSE.coup);
     jouer(e.critique ? 'critique' : 'coup');
-    const couleur = e.critique ? C.braise[3]! : e.avantage > 1 ? C.foudre[4]! : e.avantage < 1 ? C.pierre[2]! : C.blanc;
+    const couleur = e.critique ? C.braise[3]! : e.avantage > 1 ? C.foudre[4]! : e.avantage < 1 ? '#c4bccf' : C.blanc; // un coup mal choisi : gris clair, lisible sur le décor (audit D12 : 1,39:1)
     this.chiffre(v, e.critique ? `${e.montant}!` : `${e.montant}`, couleur, e.critique ? 2 : 1);
     this.tirerPv(v);
   }
@@ -831,14 +838,14 @@ export class Combat extends Phaser.Scene {
     this.dessinerLigne(v);
   }
 
-  /** Le rang d'icônes au-dessus de la créature : un statut, une icône (étourdissement mis à part : ses étoiles tournent). */
+  /** Le rang d’icônes au-dessus de la créature : un statut, une icône (étourdissement mis à part : ses étoiles tournent). */
   private dessinerStatuts(v: Vue): void {
     v.icones.forEach((i) => i.destroy());
     v.icones = [...v.statuts]
       .filter((s) => s !== 'etourdissement')
       .map((s) => {
-        const i = this.add.image(v.x, v.y, this.textures.exists(`statut-${s}`) ? `statut-${s}` : 'statut-marque').setScale(0.5).setDepth(802);
-        // l'icône de la Riposte prend, comme son animation, la couleur du statut qu'elle rendra
+        const i = this.add.image(v.x, v.y, this.textures.exists(`statut-${s}`) ? `statut-${s}` : 'statut-marque').setScale(net(0.5)).setDepth(802);
+        // l’icône de la Riposte prend, comme son animation, la couleur du statut qu’elle rendra
         const t = s === 'riposte' ? TEINTE_DE_RIPOSTE[statutDeLaRiposte(v.fiche.speciale) ?? ''] : undefined;
         return t !== undefined ? i.setTint(t) : i;
       });
@@ -856,7 +863,7 @@ export class Combat extends Phaser.Scene {
 
   /**
    * Un effet animé (8 images sur fond noir) posé en lumière additive. La
-   * promesse se résout au pic de l'animation (5e image) : c'est là que les
+   * promesse se résout au pic de l’animation (5e image) : c’est là que les
    * coups tombent.
    */
   private effetAnime(cle: string, x: number, y: number, origine: [number, number], echelle: number, retourne = false, delai = 0): Promise<void> {
@@ -887,12 +894,12 @@ export class Combat extends Phaser.Scene {
 
   private voile?: Phaser.GameObjects.Rectangle;
   private bandeauSpeciale?: Phaser.GameObjects.Container;
-  /** Les effets animés en cours : la lumière ne revient qu'une fois qu'ils sont finis. */
+  /** Les effets animés en cours : la lumière ne revient qu’une fois qu’ils sont finis. */
   private finsDEffets: Promise<void>[] = [];
   private enVedette: Vue[] = [];
 
   /**
-   * La spéciale se met en scène : le terrain s'assombrit, la créature reste
+   * La spéciale se met en scène : le terrain s’assombrit, la créature reste
    * dans la lumière, son nom et celui de la capacité passent en grand.
    */
   private async annoncerSpeciale(v: Vue, nom: string): Promise<void> {
@@ -904,8 +911,8 @@ export class Combat extends Phaser.Scene {
     v.socle.setDepth(749);
     this.effet('lueur', v.x, v.y - HAUTEUR[v.fiche.id]! / 2, 1.6);
     v.sprite.setTint(hex(C.braise[4]!)).setTintMode(Phaser.TintModes.ADD);
-    // l'attente avant la spéciale (le « magic standby » de Brave Exvius) : la créature se ramasse de 2 px pendant
-    // que l'énergie monte, puis se détend d'un coup ; par pas entiers, sur ses calques
+    // l’attente avant la spéciale (le « magic standby » de Brave Exvius) : la créature se ramasse de 2 px pendant
+    // que l’énergie monte, puis se détend d’un coup ; par pas entiers, sur ses calques
     if (!MOUVEMENT_REDUIT)
       this.tweens.chain({
         targets: v,
@@ -934,7 +941,7 @@ export class Combat extends Phaser.Scene {
     this.tweens.add({ targets: bandeau, x: -60, alpha: 0, duration: 160, delay: 200, ease: 'Cubic.easeIn', onComplete: () => { bandeau.destroy(); if (this.bandeauSpeciale === bandeau) this.bandeauSpeciale = undefined; } });
   }
 
-  /** La fin de la mise en scène d'une spéciale : la lumière revient sur tout le terrain. */
+  /** La fin de la mise en scène d’une spéciale : la lumière revient sur tout le terrain. */
   private leverLeVoile(): void {
     if (!this.voile) return;
     const voile = this.voile;
@@ -959,7 +966,7 @@ export class Combat extends Phaser.Scene {
     v.sprite.clearTint();
     this.effet('extinction', v.x, v.y - HAUTEUR[v.fiche.id]! / 2, 1.6);
     this.time.delayedCall(120, () => this.effet('fumee', v.x, v.y - 10, 1, -14));
-    // la lueur s'éteint en trois paliers, puis le corps s'affaisse de 4 px et disparaît (6.5)
+    // la lueur s’éteint en trois paliers, puis le corps s’affaisse de 4 px et disparaît (6.5)
     await eteindre(this, v.sprite, v.socle, (dy, duree) => this.tweens.add({ targets: v, dy, duration: duree, ease: 'Quad.easeIn' }));
   }
 
@@ -974,11 +981,11 @@ export class Combat extends Phaser.Scene {
 
   // ————————————————————————— petits effets
 
-  /** Une animation de statut ou de soin (planches de l'étape 19), posée sur la créature. */
+  /** Une animation de statut ou de soin (planches de l’étape 19), posée sur la créature. */
   private statutAnime(v: Vue, cle: string, retourne = false): void {
     if (!v.debout && cle !== 'soin') return;
-    // la Riposte est dessinée en blanc : elle prend la couleur du statut qu'elle rendra (manifeste F : braise pour
-    // la Brûlure de Forge vivante, onde pour le Ralentissement d'Hérisse-rubis), pas celle de l'élément du porteur
+    // la Riposte est dessinée en blanc : elle prend la couleur du statut qu’elle rendra (manifeste F : braise pour
+    // la Brûlure de Forge vivante, onde pour le Ralentissement d’Hérisse-rubis), pas celle de l’élément du porteur
     const teinte = cle === 'riposte' ? TEINTE_DE_RIPOSTE[statutDeLaRiposte(v.fiche.speciale) ?? ''] : undefined;
     effetDeStatut(this, ANIMS_DE_STATUT[cle] ? cle : 'marque', v.x, v.y, HAUTEUR[v.fiche.id]!, retourne, teinte);
   }
@@ -989,10 +996,33 @@ export class Combat extends Phaser.Scene {
     this.tweens.add({ targets: img, alpha: 0, y: y + montee, delay: 140, duration: 220, onComplete: () => img.destroy() });
   }
 
-  /** Un chiffre qui jaillit en arc au-dessus de la créature ; un critique gonfle d'abord. */
+  /**
+   * La victoire éclaire le terrain d’une lueur chaude et douce (un tiers d’opacité, 320 ms), pas d’un éclair blanc
+   * plein écran ; rien en mouvement réduit (audit D14).
+   */
+  private lueurDeVictoire(): void {
+    if (MOUVEMENT_REDUIT) return;
+    const r = this.add.rectangle(0, 0, 640, 360, 0xffecc8, 0.3).setOrigin(0, 0).setDepth(1090).setBlendMode(Phaser.BlendModes.ADD);
+    this.tweens.add({ targets: r, alpha: 0, duration: 320, ease: 'Quad.easeOut', onComplete: () => r.destroy() });
+  }
+
+  /**
+   * Les textes qui montent d’une même créature à moins d’une demi-seconde d’écart s’empilent au lieu de se
+   * recouvrir (audit D11 : « Four vivant » posé sur « 17 ») : rend l’étage du prochain, de 0 à 3.
+   */
+  private etages = new WeakMap<Vue, { t: number; n: number }>();
+  private etage(v: Vue): number {
+    const maintenant = this.time.now;
+    const p = this.etages.get(v);
+    const n = p && maintenant - p.t < 450 / this.vitesse ? (p.n + 1) % 4 : 0;
+    this.etages.set(v, { t: maintenant, n });
+    return n;
+  }
+
+  /** Un chiffre qui jaillit en arc au-dessus de la créature ; un critique gonfle d’abord. */
   private chiffre(v: Vue, contenu: string, couleur: string, echelle = 1): void {
     const x0 = v.x + Phaser.Math.Between(-4, 4);
-    const y0 = v.y - HAUTEUR[v.fiche.id]! - 8;
+    const y0 = v.y - HAUTEUR[v.fiche.id]! - 8 - this.etage(v) * 12;
     const derive = (v.camp === 'joueur' ? 1 : -1) * Phaser.Math.Between(8, 16);
     const img = this.texte(x0, y0, contenu, { couleur, police: echelle > 1 ? 'gros' : 'chiffre', contour: true }, [0.5, 1]).setDepth(950);
     const etat = { t: 0 };
@@ -1017,7 +1047,7 @@ export class Combat extends Phaser.Scene {
   private annoncerPassif(v: Vue, nom: string): void {
     if (!v.debout) return;
     const x0 = v.x;
-    const y0 = v.y - HAUTEUR[v.fiche.id]! - 18;
+    const y0 = v.y - HAUTEUR[v.fiche.id]! - 18 - this.etage(v) * 12;
     const t = this.texte(x0, y0, nom, { couleur: C.braise[4]!, police: 'nom', contour: true }, [0.5, 1]).setDepth(951).setAlpha(0);
     const halo = this.add.image(x0, y0 - 4, 'px-halo').setBlendMode(Phaser.BlendModes.ADD).setTint(0xf8962d).setScale(t.width / 22, 0.5).setAlpha(0).setDepth(950);
     this.tweens.add({ targets: [t, halo], alpha: { from: 0, to: 1 }, y: '-=6', duration: 160, ease: 'Quad.easeOut' });
@@ -1063,7 +1093,7 @@ export class Combat extends Phaser.Scene {
     const debloque = etat.partie.franchies > avant.franchies;
     const gagne = victoire ? etat.partie.lueur - avant.lueur : 0;
     etat.reculs = victoire ? 0 : etat.reculs + 1;
-    // trois défaites de suite à l'étape qu'on n'a pas encore franchie : l'enchaînement s'arrête (comme hors ligne)
+    // trois défaites de suite à l’étape qu’on n’a pas encore franchie : l’enchaînement s’arrête (comme hors ligne)
     let arret = false;
     if (this.etape === avant.franchies && etat.enchainer) {
       etat.echecsALaFrontiere = victoire ? 0 : etat.echecsALaFrontiere + 1;
@@ -1078,13 +1108,13 @@ export class Combat extends Phaser.Scene {
     if (victoire) {
       // une première victoire sonne la fanfare (section 8.7)
       jouer(debloque ? 'fanfare' : 'victoire');
-      // la nuit recule un instant : le terrain s'éclaircit
-      this.tweens.add({ targets: this.voileDeNuit, fillAlpha: 0, duration: 400 });
-      this.cameras.main.flash(260, 255, 236, 200);
+      // la nuit recule un instant : le terrain s’éclaircit
+      this.tweens.add({ targets: this.voileDeNuit, fillAlpha: 0, duration: MOUVEMENT_REDUIT ? 0 : 400 });
+      this.lueurDeVictoire();
     }
 
     // la première victoire porte sa prime : la Cire, qui paiera les Appels
-    // … et les Cœurs de lueur, qui paient l'évolution ; un Gardien donne aussi sa breloque (étape U)
+    // … et les Cœurs de lueur, qui paient l’évolution ; un Gardien donne aussi sa breloque (étape U)
     const coeurs = prime.coeurs ? ` · +${prime.coeurs} Cœur${prime.coeurs > 1 ? 's' : ''}` : '';
     const note = victoire && debloque ? (e.gardien ? `Le Gardien est vaincu ! +${prime.cire} Cire${coeurs}` : `Étape suivante débloquée · +${prime.cire} Cire${coeurs}`) : `${actions} actions`;
     const breloque = victoire && debloque ? prime.breloque : undefined;
@@ -1092,8 +1122,8 @@ export class Combat extends Phaser.Scene {
   }
 
   /**
-   * La posture de victoire (le « win » de Brave Exvius) : les vainqueurs debout font deux petits bonds, l'un après
-   * l'autre, et leur lueur s'avive un instant ; rien en mouvement réduit.
+   * La posture de victoire (le « win » de Brave Exvius) : les vainqueurs debout font deux petits bonds, l’un après
+   * l’autre, et leur lueur s’avive un instant ; rien en mouvement réduit.
    */
   private celebrer(vainqueur: Camp): void {
     if (MOUVEMENT_REDUIT) return;
@@ -1108,24 +1138,24 @@ export class Combat extends Phaser.Scene {
       });
   }
 
-  /** Le défi de la semaine fini : la prime une fois par semaine, rien d'autre ne bouge sur la Route. */
+  /** Le défi de la semaine fini : la prime une fois par semaine, rien d’autre ne bouge sur la Route. */
   private finirLeDefi(defi: DefiDeLaSemaine, vainqueur: Camp, actions: number): void {
     const victoire = vainqueur === 'joueur';
     const deja = defiReleve(etat.partie, defi.semaine);
     if (victoire) {
       etat.partie = releverLeDefi(etat.partie, defi);
-      // la prime est écrite tout de suite : fermer l'onglet sur l'écran de fin ne la perd pas
+      // la prime est écrite tout de suite : fermer l’onglet sur l’écran de fin ne la perd pas
       sauver();
       jouer(deja ? 'victoire' : 'fanfare');
-      this.tweens.add({ targets: this.voileDeNuit, fillAlpha: 0, duration: 400 });
-      this.cameras.main.flash(260, 255, 236, 200);
+      this.tweens.add({ targets: this.voileDeNuit, fillAlpha: 0, duration: MOUVEMENT_REDUIT ? 0 : 400 });
+      this.lueurDeVictoire();
     }
-    const note = !victoire ? `${actions} actions · le défi t'attend jusqu'à lundi` : deja ? 'Déjà relevé cette semaine : pas de prime' : `+${DEFI.cire} Cire`;
+    const note = !victoire ? `${actions} actions · le défi t’attend jusqu’à lundi` : deja ? 'Déjà relevé cette semaine : pas de prime' : `+${DEFI.cire} Cire`;
     const breloque = victoire && !deja ? defi.breloque : undefined;
     this.afficherLaFin(victoire, victoire ? 'Défi relevé' : 'Le défi tient bon', note, vainqueur, actions, breloque);
   }
 
-  /** Le panneau de fin : Victoire ou Défaite, ce qu'on a gagné, puis retour à la Route au clic ou après 2,5 s. */
+  /** Le panneau de fin : Victoire ou Défaite, ce qu’on a gagné, puis retour à la Route au clic ou après 2,5 s. */
   private afficherLaFin(victoire: boolean, titreTexte: string, note: string, vainqueur: Camp, actions: number, breloque?: Breloque): void {
     this.celebrer(vainqueur);
     const ligne2 = breloque ? `Breloque : ${BRELOQUES[breloque].nom}` : undefined;
@@ -1140,7 +1170,7 @@ export class Combat extends Phaser.Scene {
     const lignes: Phaser.GameObjects.GameObject[] = [];
     if (ligne2) {
       const t = this.texte(326, 202, ligne2, { couleur: C.braise[4]!, police: 'nom' }, [0.5, 0.5]).setDepth(1201).setAlpha(0);
-      const ic = this.add.image(Math.round(326 - t.width / 2 - 10), 202, `breloque-${breloque}`).setScale(0.5).setDepth(1201).setAlpha(0);
+      const ic = this.add.image(Math.round(326 - t.width / 2 - 10), 202, `breloque-${breloque}`).setScale(net(0.5)).setDepth(1201).setAlpha(0);
       lignes.push(t, ic);
     }
     const relance = this.texte(320, ligne2 ? 216 : 206, 'clique pour continuer', { couleur: C.parchemin[0]!, police: 'texte' }, [0.5, 0.5]).setDepth(1201).setAlpha(0);

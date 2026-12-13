@@ -1,6 +1,6 @@
 /**
- * Grilles d'alignement à joindre aux prompts de planche : des cases vides
- * délimitées par des traits magenta sur fond transparent. Le magenta n'est pas
+ * Grilles d’alignement à joindre aux prompts de planche : des cases vides
+ * délimitées par des traits magenta sur fond transparent. Le magenta n’est pas
  * dans la palette du jeu : un trait oublié par le modèle se repère tout de suite.
  */
 import { creerImage, type Image, type Rgba } from './image';
@@ -8,7 +8,7 @@ import { creerImage, type Image, type Rgba } from './image';
 export interface OptionsDAlignement {
   colonnes: number;
   rangees: number;
-  /** Côté d'une case, en pixels. */
+  /** Côté d’une case, en pixels. */
   cote: number;
   /** Épaisseur des traits, en pixels. */
   trait: number;
@@ -23,7 +23,7 @@ export function coteParDefaut(colonnes: number, rangees: number): number {
   if (plus <= 6) return 192;
   if (plus <= 8) return 128;
   if (plus <= 16) return 64;
-  // au-delà, c'est une trame de pixels : 12 pixels par case, soit 1 152 pour 96 cases
+  // au-delà, c’est une trame de pixels : 12 pixels par case, soit 1 152 pour 96 cases
   return 12;
 }
 
@@ -36,12 +36,12 @@ export function grilleDAlignement(options: OptionsDAlignement): Image {
   const couleur = options.couleur ?? [255, 0, 255, 255];
   const image = creerImage(colonnes * cote, rangees * cote);
 
-  // distance d'un pixel à la frontière de case la plus proche, sur un axe
+  // distance d’un pixel à la frontière de case la plus proche, sur un axe
   const surTrait = (p: number, taille: number): boolean => {
     const dansCase = p % cote;
     const avant = Math.floor(trait / 2);
     const apres = trait - avant;
-    if (p < trait || p >= taille - trait) return true; // bord extérieur, trait entier vers l'intérieur
+    if (p < trait || p >= taille - trait) return true; // bord extérieur, trait entier vers l’intérieur
     return dansCase < apres || dansCase >= cote - avant;
   };
 
@@ -60,9 +60,9 @@ export function grilleDAlignement(options: OptionsDAlignement): Image {
 }
 
 /**
- * Gabarit d'une toile : un cadre magenta d'une case d'épaisseur, posé juste
+ * Gabarit d’une toile : un cadre magenta d’une case d’épaisseur, posé juste
  * autour de la zone centrale où la créature doit tenir. Pour une toile de 128
- * cases et une zone de 96, l'intérieur du cadre fait exactement 96 × 96 cases.
+ * cases et une zone de 96, l’intérieur du cadre fait exactement 96 × 96 cases.
  */
 export function cadreCentral(options: { cases: number; zone: number; cote: number; couleur?: Rgba }): Image {
   const { cases, zone, cote } = options;

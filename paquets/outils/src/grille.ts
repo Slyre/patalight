@@ -1,9 +1,9 @@
 /**
- * Détection de la grille de pixels d'une image de pixel art agrandie.
+ * Détection de la grille de pixels d’une image de pixel art agrandie.
  *
  * Une image de 1 024 pixels qui montre un dessin de 96 cases a un pas de
  * 10,67 pixels par case : ses arêtes de couleur tombent sur une trame
- * régulière. On mesure donc l'énergie des arêtes colonne par colonne (puis
+ * régulière. On mesure donc l’énergie des arêtes colonne par colonne (puis
  * ligne par ligne), et on cherche le pas et le décalage du peigne qui en
  * ramasse le plus.
  */
@@ -12,17 +12,17 @@ import type { Image } from './image';
 export type Axe = 'x' | 'y';
 
 export interface AxeDeGrille {
-  /** Pixels d'image par case. */
+  /** Pixels d’image par case. */
   pas: number;
   /** Position de la première ligne de la trame, entre −pas/2 et +pas/2. */
   origine: number;
-  /** Nombre de cases que couvre l'image sur cet axe. */
+  /** Nombre de cases que couvre l’image sur cet axe. */
   cases: number;
-  /** Part de l'énergie des arêtes posée sur la trame, de 0 à 1. */
+  /** Part de l’énergie des arêtes posée sur la trame, de 0 à 1. */
   confiance: number;
-  /** Distance moyenne des arêtes à la trame, en pixels d'image. */
+  /** Distance moyenne des arêtes à la trame, en pixels d’image. */
   ecartMoyen: number;
-  /** 95 % de l'énergie des arêtes est à moins de cette distance de la trame. */
+  /** 95 % de l’énergie des arêtes est à moins de cette distance de la trame. */
   ecart95: number;
 }
 
@@ -34,7 +34,7 @@ export interface OptionsDeDetection {
   /** Bornes de la recherche libre, en pixels par case. */
   pasMin?: number;
   pasMax?: number;
-  /** En dessous de cette valeur, l'alpha compte pour zéro. */
+  /** En dessous de cette valeur, l’alpha compte pour zéro. */
   seuilAlpha?: number;
 }
 
@@ -44,7 +44,7 @@ const BRUIT = 24;
 /**
  * Énergie des arêtes : pour chaque frontière entre deux colonnes (ou deux
  * lignes) voisines, la somme des écarts de couleur le long de cette frontière.
- * La valeur d'indice k décrit la frontière entre les pixels k − 1 et k.
+ * La valeur d’indice k décrit la frontière entre les pixels k − 1 et k.
  */
 export function profilDesAretes(image: Image, axe: Axe, seuilAlpha = 16): Float64Array {
   const { largeur, hauteur, rgba } = image;
@@ -59,7 +59,7 @@ export function profilDesAretes(image: Image, axe: Axe, seuilAlpha = 16): Float6
       const j = i - pasVoisin;
       const a1 = rgba[i + 3]! < seuilAlpha ? 0 : rgba[i + 3]!;
       const a0 = rgba[j + 3]! < seuilAlpha ? 0 : rgba[j + 3]!;
-      // couleurs prémultipliées : un pixel transparent n'a pas de couleur
+      // couleurs prémultipliées : un pixel transparent n’a pas de couleur
       const d =
         Math.abs(rgba[i]! * a1 - rgba[j]! * a0) / 255 +
         Math.abs(rgba[i + 1]! * a1 - rgba[j + 1]! * a0) / 255 +
@@ -87,7 +87,7 @@ function interpoler(profil: Float64Array, position: number): number {
   return profil[k]! + (profil[k + 1]! - profil[k]!) * f;
 }
 
-/** Énergie ramassée par un peigne de pas et d'origine donnés, rapportée au total. */
+/** Énergie ramassée par un peigne de pas et d’origine donnés, rapportée au total. */
 function ramasser(lisse: Float64Array, taille: number, total: number, pas: number, origine: number): number {
   let x = origine;
   while (x < 0.5) x += pas;
@@ -98,13 +98,13 @@ function ramasser(lisse: Float64Array, taille: number, total: number, pas: numbe
 }
 
 /**
- * Trouve le pas et l'origine de la trame sur un axe.
- * Le score retire la part qu'un peigne ramasserait par hasard (2 / pas) : sans
+ * Trouve le pas et l’origine de la trame sur un axe.
+ * Le score retire la part qu’un peigne ramasserait par hasard (2 / pas) : sans
  * cela, un peigne deux fois plus fin gagnerait toujours.
  */
 export function detecterAxe(brut: Float64Array, options: OptionsDeDetection = {}): AxeDeGrille {
   const taille = brut.length - 1;
-  // Le bruit de couleur du modèle laisse un fond d'énergie à peu près uniforme :
+  // Le bruit de couleur du modèle laisse un fond d’énergie à peu près uniforme :
   // on le retire, en prenant pour fond la médiane du profil. Sur une vraie trame,
   // la plupart des frontières entre pixels ne portent aucune arête et la médiane est nulle.
   const tri = Array.from(brut.subarray(1, taille)).sort((u, v) => u - v);
@@ -114,7 +114,7 @@ export function detecterAxe(brut: Float64Array, options: OptionsDeDetection = {}
   let total = 0;
   for (let k = 0; k < lisse.length; k++) total += lisse[k]!;
   if (total <= 0) {
-    throw new Error("L'image n'a aucune arête : elle est vide ou d'une seule couleur.");
+    throw new Error("L’image n’a aucune arête : elle est vide ou d’une seule couleur.");
   }
 
   let min: number;
@@ -208,14 +208,14 @@ export function detecterGrille(
   };
 }
 
-/** Les pixels d'image qui forment l'intérieur de chaque case d'un axe : [début, fin). */
+/** Les pixels d’image qui forment l’intérieur de chaque case d’un axe : [début, fin). */
 export function interieursDesCases(axe: AxeDeGrille, taille: number): Array<[number, number]> {
   const marge = Math.max(1, 0.2 * axe.pas);
   const plages: Array<[number, number]> = [];
   for (let c = 0; c < axe.cases; c++) {
     const debut = axe.origine + c * axe.pas;
     const fin = debut + axe.pas;
-    // on garde les pixels dont le centre est à plus d'une marge des bords de la case
+    // on garde les pixels dont le centre est à plus d’une marge des bords de la case
     let a = Math.ceil(debut + marge - 0.5);
     let b = Math.floor(fin - marge - 0.5) + 1;
     if (b <= a) {

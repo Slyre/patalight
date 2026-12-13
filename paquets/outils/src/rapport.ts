@@ -1,4 +1,4 @@
-/** Mise en forme des mesures d'un nettoyage, pour la ligne de commande. */
+/** Mise en forme des mesures d’un nettoyage, pour la ligne de commande. */
 import type { Mesures } from './nettoyer';
 
 const nombre = (v: number, decimales = 0): string =>
@@ -27,7 +27,7 @@ export function rapport(nom: string, m: Mesures): string {
     '',
     `arêtes à ${nombre((x.ecartMoyen + y.ecartMoyen) / 2, 2)} px de la trame en moyenne, 95 % sous ${nombre(Math.max(x.ecart95, y.ecart95), 1)} px`,
   );
-  ligne('Netteté', `${pourcent(m.cases.nettete)} des ${nombre(m.cases.contenu)} cases dessinées sont d'une seule couleur`);
+  ligne('Netteté', `${pourcent(m.cases.nettete)} des ${nombre(m.cases.contenu)} cases dessinées sont d’une seule couleur`);
   ligne('', `aux frontières de couleur : ${pourcent(m.cases.netteteDesFrontieres)} des ${nombre(m.cases.frontieres)} cases`);
   ligne(
     'Alpha',

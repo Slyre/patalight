@@ -26,7 +26,7 @@ export interface Rampe {
 
 export interface Palette {
   nom: string;
-  /** Couleur du contour d'un pixel des créatures. */
+  /** Couleur du contour d’un pixel des créatures. */
   contour: string;
   rampes: Rampe[];
 }
@@ -50,10 +50,10 @@ export interface Equilibrage {
   };
 }
 
-/** La palette maîtresse : toutes les images du jeu n'utilisent que ces 48 couleurs. */
+/** La palette maîtresse : toutes les images du jeu n’utilisent que ces 48 couleurs. */
 export const veille48: Palette = veille48Json;
 
-/** Les constantes d'équilibrage du plan, sections 4.1 et 4.7. */
+/** Les constantes d’équilibrage du plan, sections 4.1 et 4.7. */
 export const equilibrage: Equilibrage = equilibrageJson;
 
 /**
@@ -91,7 +91,7 @@ export const lot4: CreatureDeDonnees[] = lot4Json as unknown as CreatureDeDonnee
 export const creatures: CreatureDeDonnees[] = [...lot1, ...lot2, ...lot3, ...lot4];
 
 
-/** Une forme évoluée : son nom et sa spéciale (l'Apogée au stade 3) ; le reste vient de sa lignée. */
+/** Une forme évoluée : son nom et sa spéciale (l’Apogée au stade 3) ; le reste vient de sa lignée. */
 export interface FormeDeDonnees {
   id: string;
   lignee: string;
@@ -103,7 +103,7 @@ export interface FormeDeDonnees {
 /** Les 32 formes des stades 2 et 3 (Bestiaire), validées le 11 décembre. */
 export const formes: FormeDeDonnees[] = formesJson as unknown as FormeDeDonnees[];
 
-/** Un préréglage d'animation par calques (section 9.5), appliqué à un ou plusieurs calques. */
+/** Un préréglage d’animation par calques (section 9.5), appliqué à un ou plusieurs calques. */
 export interface PieceDeSquelette {
   calque: number[];
   preset: 'respiration' | 'balancement' | 'cisaillement' | 'pulsation' | 'flottement' | 'orbite' | 'tremblement';
@@ -131,7 +131,7 @@ export interface EtapeDeRoute {
   flamme: number;
   /** Lueur gagnée à chaque victoire. */
   lueur: number;
-  /** Le Gardien de l'étape : quel adversaire (compté de 0), et sa mécanique. */
+  /** Le Gardien de l’étape : quel adversaire (compté de 0), et sa mécanique. */
   gardien?: { case: number; mecanique: 'veille_des_pierres' | 'maree_montante' | 'sporee' };
   adversaires: CaseDeFormation[];
 }
@@ -147,15 +147,15 @@ export interface Chapitre {
 /** La Route du jalon 4 : trois chapitres de dix étapes, chacun fermé par un Gardien (réglés au simulateur, voir /outils). */
 export const chapitres: Chapitre[] = [chapitre1Json, chapitre2Json, chapitre3Json] as Chapitre[];
 export const chapitre1: Chapitre = chapitres[0]!;
-/** L'équipe de départ, celle du premier chapitre. */
+/** L’équipe de départ, celle du premier chapitre. */
 export const equipeDeDepart: CaseDeFormation[] = chapitre1.equipe_joueur!;
 
-/** Les couleurs d'une palette, à plat, dans l'ordre des rampes. */
+/** Les couleurs d’une palette, à plat, dans l’ordre des rampes. */
 export function couleursDe(palette: Palette): string[] {
   return palette.rampes.flatMap((rampe) => rampe.couleurs);
 }
 
-/** Une rampe par son identifiant ; lève une erreur si elle n'existe pas. */
+/** Une rampe par son identifiant ; lève une erreur si elle n’existe pas. */
 export function rampe(palette: Palette, id: string): Rampe {
   const trouvee = palette.rampes.find((r) => r.id === id);
   if (!trouvee) throw new Error(`Rampe inconnue dans ${palette.nom} : ${id}`);

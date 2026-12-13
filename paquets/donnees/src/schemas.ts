@@ -65,7 +65,7 @@ export const Effet: z.ZodType<EffetDeDonnees> = z.lazy(() =>
     z.object({ type: z.literal('statut'), statut: z.enum(STATUTS), tours }).strict(),
     z.object({ type: z.literal('bouclier'), pct: positif.max(100) }).strict(),
     z.object({ type: z.literal('bonus'), stat: z.enum(['atq', 'def', 'vit']), pct: pourcent, tours }).strict(),
-    // négative : l'énergie retirée à l'ennemi (Grand circuit, Crochets d'acier)
+    // négative : l’énergie retirée à l’ennemi (Grand circuit, Crochets d’acier)
     z.object({ type: z.literal('energie'), montant: z.number().int().min(-100).max(100).refine((n) => n !== 0, 'montant nul') }).strict(),
     z.object({ type: z.literal('rejouer') }).strict(),
     z.object({ type: z.literal('autour'), zone: z.enum(['voisins', 'derriere', 'en_face']), effets: z.array(Effet).min(1) }).strict(),
@@ -78,7 +78,7 @@ const Action = z
     texte: z.string().min(1),
     cible: z.enum(CIBLES),
     effets: z.array(Effet).min(1),
-    /** Les autres volets d'une capacité, joués une fois chacun, chacun avec sa cible. */
+    /** Les autres volets d’une capacité, joués une fois chacun, chacun avec sa cible. */
     suite: z.array(z.object({ cible: z.enum(CIBLES), effets: z.array(Effet).min(1) }).strict()).min(1).optional(),
   })
   .strict();
@@ -120,7 +120,7 @@ export const Creature = z
 
 /**
  * Une forme évoluée (stades 2 et 3, Bestiaire) : elle garde tout de sa lignée (élément, famille, rôle, attaque de
- * base, passif) et n'apporte que son nom et sa capacité spéciale ; au stade 3, c'est l'Apogée.
+ * base, passif) et n’apporte que son nom et sa capacité spéciale ; au stade 3, c’est l’Apogée.
  */
 export const Forme = z
   .object({
@@ -139,11 +139,11 @@ const Element = z.enum(['braise', 'onde', 'seve', 'foudre']);
 export const Chapitre = z
   .object({
     nom: z.string().min(1),
-    /** L'élément le plus présent chez les adversaires du chapitre (section 4.2). */
+    /** L’élément le plus présent chez les adversaires du chapitre (section 4.2). */
     element_dominant: Element,
     /** Le décor du combat : lande, marais, champignons. */
     decor: z.string().min(1),
-    /** L'équipe de départ : seulement dans le premier chapitre. */
+    /** L’équipe de départ : seulement dans le premier chapitre. */
     equipe_joueur: z.array(CaseDeFormation).min(1).max(5).optional(),
     etapes: z
       .array(
@@ -152,7 +152,7 @@ export const Chapitre = z
             nom: z.string().min(1),
             flamme: z.number().int().min(1),
             lueur: z.number().int().min(1),
-            /** Le Gardien : l'adversaire n° case (compté de 0) porte la mécanique. */
+            /** Le Gardien : l’adversaire n° case (compté de 0) porte la mécanique. */
             gardien: z.object({ case: z.number().int().min(0).max(4), mecanique: z.enum(['veille_des_pierres', 'maree_montante', 'sporee']) }).strict().optional(),
             adversaires: z.array(CaseDeFormation).min(1).max(5),
           })
@@ -210,7 +210,7 @@ export function verifierDonnees(entree: { creatures: unknown[]; chapitres: unkno
     });
     const dominants = r.data.etapes.flatMap((e) => e.adversaires).filter(([id]) => elements.get(id) === r.data.element_dominant).length;
     const total = r.data.etapes.flatMap((e) => e.adversaires).length;
-    if (dominants * 3 < total) erreurs.push(`${r.data.nom} : l'élément dominant (${r.data.element_dominant}) n'est porté que par ${dominants} adversaires sur ${total}`);
+    if (dominants * 3 < total) erreurs.push(`${r.data.nom} : l’élément dominant (${r.data.element_dominant}) n’est porté que par ${dominants} adversaires sur ${total}`);
   });
   // les formes évoluées : chacune appartient à une lignée connue, et chaque lignée connue a ses stades 2 et 3
   if (entree.formes) {
@@ -221,7 +221,7 @@ export function verifierDonnees(entree: { creatures: unknown[]; chapitres: unkno
       if (!r.success) for (const e of r.error.issues) erreurs.push(`${nom} · ${e.path.join('.')} : ${e.message}`);
       else {
         if (!ids.has(r.data.lignee)) erreurs.push(`${nom} : lignée inconnue « ${r.data.lignee} »`);
-        if (r.data.id !== `${r.data.lignee}-s${r.data.stade}`) erreurs.push(`${nom} : l'identifiant doit être ${r.data.lignee}-s${r.data.stade}`);
+        if (r.data.id !== `${r.data.lignee}-s${r.data.stade}`) erreurs.push(`${nom} : l’identifiant doit être ${r.data.lignee}-s${r.data.stade}`);
         if (vues.has(r.data.id)) erreurs.push(`${nom} : identifiant en double`);
         vues.add(r.data.id);
       }

@@ -20,7 +20,7 @@ describe('décisions du 11 décembre', () => {
     const tisonnet: FicheDeCombat = { ...ficheDeCombat(donnees('braise'), 10), speciale: { ...ficheDeCombat(donnees('braise'), 10).speciale, cout: 0 } };
     const mannequin = (id: string, pv: number): FicheDeCombat => ({ ...ficheDeCombat(donnees('rempart'), 1), id, stats: { pv, atq: 1, def: 30, vit: 1 }, passif: undefined });
     const joueur: Placement[] = [{ fiche: tisonnet, colonne: 'arriere', rangee: 1 }];
-    // Tisonnet est sournois : il vise l'arrière le plus faible, ici celui du milieu
+    // Tisonnet est sournois : il vise l’arrière le plus faible, ici celui du milieu
     const adversaire: Placement[] = [
       { fiche: mannequin('haut', 5000), colonne: 'arriere', rangee: 0 },
       { fiche: mannequin('milieu', 4000), colonne: 'arriere', rangee: 1 },

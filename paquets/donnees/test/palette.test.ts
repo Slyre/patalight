@@ -9,7 +9,7 @@ describe('palette Veille 48', () => {
     expect(new Set(couleurs).size).toBe(48);
   });
 
-  it("n'utilise que des codes hexadécimaux en minuscules", () => {
+  it("n’utilise que des codes hexadécimaux en minuscules", () => {
     for (const couleur of couleurs) expect(couleur).toMatch(/^#[0-9a-f]{6}$/);
   });
 

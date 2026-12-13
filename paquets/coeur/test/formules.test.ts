@@ -99,7 +99,7 @@ describe('économie', () => {
   });
 
   it('retrouve le coût de la Flamme devant chaque Gardien', () => {
-    // Devant le Gardien de l'étape k, la Flamme visée est k + 2.
+    // Devant le Gardien de l’étape k, la Flamme visée est k + 2.
     expect(Math.round(coutDeLaFlamme(12, economie))).toBe(185);
     expect(Math.round(coutDeLaFlamme(22, economie))).toBe(970);
     expect(coutDeLaFlamme(32, economie)).toBeGreaterThan(5000);

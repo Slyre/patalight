@@ -4,14 +4,14 @@ import Phaser from 'phaser';
  * Les coups ordinaires mis en scène : départ, vol, impact.
  *
  * Tout est de la lumière additive faite de pixels du monde (un pixel du monde
- * vaut k pixels d'écran) : étincelles carrées, halo doux, onde de choc. Chaque
+ * vaut k pixels d’écran) : étincelles carrées, halo doux, onde de choc. Chaque
  * élément a sa couleur et sa matière : braises qui montent, gouttes qui
  * retombent, spores qui dérivent, éclair qui zèbre.
  *
  * Les planches animées de Gemini (étape 18) donnent la matière : impact de
  * chaque élément, projectile en vol et son éclat de départ, entaille, coup
  * lourd. Le code leur ajoute la trajectoire en courbe, la traînée
- * d'étincelles, l'éclair blanc et l'onde.
+ * d’étincelles, l’éclair blanc et l’onde.
  */
 
 export type ElementDeCoup = 'braise' | 'onde' | 'seve' | 'foudre' | 'neutre';
@@ -37,13 +37,13 @@ const MATIERES: Record<ElementDeCoup, Matiere> = {
 const PROFONDEUR = 855;
 
 const ELEMENTS = ['braise', 'onde', 'seve', 'foudre'] as const;
-/** Les planches de l'étape 18, 8 images de 160×180 sur fond noir. */
+/** Les planches de l’étape 18, 8 images de 160×180 sur fond noir. */
 export const PLANCHES_DE_COUPS = [...ELEMENTS.map((e) => `impact-${e}`), ...ELEMENTS.map((e) => `projectile-${e}`), 'entaille', 'coup-lourd'];
 
-/** Où se trouve, dans l'image de 160×180, la tête de chaque projectile. */
+/** Où se trouve, dans l’image de 160×180, la tête de chaque projectile. */
 const TETE: Record<string, [number, number]> = { braise: [0.72, 0.5], onde: [0.74, 0.55], seve: [0.5, 0.53], foudre: [0.78, 0.51], neutre: [0.72, 0.5] };
 
-/** Les planches de l'étape 19 : statuts et soins. */
+/** Les planches de l’étape 19 : statuts et soins. */
 export const PLANCHES_DE_STATUTS = ['brulure', 'ralentissement', 'etourdissement', 'marque', 'provocation', 'regeneration', 'soin', 'bouclier', 'hausse-et-baisse', 'energie-pleine', 'renvoi', 'riposte', 'sursis', 'reduction'];
 
 export function chargerLesCoups(scene: Phaser.Scene): void {
@@ -53,7 +53,7 @@ export function chargerLesCoups(scene: Phaser.Scene): void {
 
 /**
  * Les animations de statut : la clé, la planche, les images, la cadence, et
- * l'ancrage dans l'image (sol : le point d'ancrage se pose sous les pieds ;
+ * l’ancrage dans l’image (sol : le point d’ancrage se pose sous les pieds ;
  * corps : au milieu de la créature ; tete : au-dessus).
  */
 export const ANIMS_DE_STATUT: Record<string, { planche: string; debut: number; fin: number; ips: number; boucle?: boolean; origine: [number, number]; lieu: 'sol' | 'corps' | 'tete'; taille?: number }> = {
@@ -94,7 +94,7 @@ function creerAnimationsDeCoups(scene: Phaser.Scene): void {
   for (const k of PLANCHES_DE_STATUTS) scene.textures.get(`st-${k}`).setFilter(Phaser.Textures.FilterMode.LINEAR);
 }
 
-/** Joue une animation de coup une fois, en lumière, puis l'efface. */
+/** Joue une animation de coup une fois, en lumière, puis l’efface. */
 function jouerCoup(scene: Phaser.Scene, cle: string, tex: string, x: number, y: number, origine: [number, number], echelle: number, retourne = false, teinte?: number): Phaser.GameObjects.Sprite {
   const s = scene.add.sprite(Math.round(x), Math.round(y), tex, 0).setOrigin(...origine).setScale(echelle).setDepth(PROFONDEUR).setBlendMode(Phaser.BlendModes.ADD).setFlipX(retourne);
   if (teinte !== undefined) s.setTint(teinte);
@@ -142,7 +142,7 @@ export function creerTexturesDeCoups(scene: Phaser.Scene): void {
 
 const echelleDuTemps = (scene: Phaser.Scene) => scene.tweens.timeScale;
 
-/** Une gerbe d'étincelles qui s'éteint seule. */
+/** Une gerbe d’étincelles qui s’éteint seule. */
 function gerbe(scene: Phaser.Scene, x: number, y: number, el: ElementDeCoup, n: number, opts: { angle?: [number, number]; force?: number; texture?: string } = {}): void {
   const m = MATIERES[el];
   const f = opts.force ?? 1;
@@ -163,13 +163,13 @@ function gerbe(scene: Phaser.Scene, x: number, y: number, el: ElementDeCoup, n: 
   scene.time.delayedCall(m.vie[1] + 60, () => e.destroy());
 }
 
-/** Un halo qui gonfle puis s'efface. */
+/** Un halo qui gonfle puis s’efface. */
 function eclat(scene: Phaser.Scene, x: number, y: number, teinte: number, taille: number, duree = 180): void {
   const h = scene.add.image(x, y, 'px-halo').setBlendMode(Phaser.BlendModes.ADD).setTint(teinte).setDepth(PROFONDEUR).setScale(taille * 0.9);
   scene.tweens.add({ targets: h, scale: taille * 2.6, alpha: { from: 1, to: 0 }, duration: duree, ease: 'Cubic.easeOut', onComplete: () => h.destroy() });
 }
 
-/** Une onde de choc : un anneau de pixels qui s'élargit en s'aplatissant. */
+/** Une onde de choc : un anneau de pixels qui s’élargit en s’aplatissant. */
 function onde(scene: Phaser.Scene, x: number, y: number, teinte: number, rayon: number, duree = 220): void {
   const g = scene.add.graphics().setDepth(PROFONDEUR).setBlendMode(Phaser.BlendModes.ADD);
   const etat = { t: 0 };
@@ -188,7 +188,7 @@ function onde(scene: Phaser.Scene, x: number, y: number, teinte: number, rayon: 
   });
 }
 
-/** L'éclat de départ : la créature lâche son coup. */
+/** L’éclat de départ : la créature lâche son coup. */
 export function departDeCoup(scene: Phaser.Scene, x: number, y: number, el: ElementDeCoup, sens: number): void {
   const m = MATIERES[el];
   const e = elementDePlanche(el);
@@ -198,8 +198,8 @@ export function departDeCoup(scene: Phaser.Scene, x: number, y: number, el: Elem
 }
 
 /**
- * Le vol d'un projectile, d'un point à un autre, sur une courbe. La promesse se
- * résout à l'arrivée. La foudre ne vole pas : elle zèbre l'écran d'un coup.
+ * Le vol d’un projectile, d’un point à un autre, sur une courbe. La promesse se
+ * résout à l’arrivée. La foudre ne vole pas : elle zèbre l’écran d’un coup.
  */
 export function volDeCoup(scene: Phaser.Scene, de: { x: number; y: number }, vers: { x: number; y: number }, el: ElementDeCoup, duree: number, delai = 0): Promise<void> {
   const m = MATIERES[el];
@@ -229,7 +229,7 @@ export function volDeCoup(scene: Phaser.Scene, de: { x: number; y: number }, ver
       const ctrl = { x: (de.x + vers.x) / 2, y: haut };
       const etat = { t: 0 };
       let avant = { x: de.x, y: de.y };
-      // à gauche, la planche (tournée vers la droite) se retourne au lieu de pivoter d'un demi-tour
+      // à gauche, la planche (tournée vers la droite) se retourne au lieu de pivoter d’un demi-tour
       const versLaGauche = vers.x < de.x;
       projectile.setFlipX(versLaGauche).setOrigin(versLaGauche ? 1 - TETE[el]![0] : TETE[el]![0], TETE[el]![1]);
       scene.tweens.add({
@@ -264,7 +264,7 @@ export function volDeCoup(scene: Phaser.Scene, de: { x: number; y: number }, ver
   });
 }
 
-/** L'éclair : un trait brisé tiré d'un bloc, qui clignote deux fois. */
+/** L’éclair : un trait brisé tiré d’un bloc, qui clignote deux fois. */
 function eclair(scene: Phaser.Scene, de: { x: number; y: number }, vers: { x: number; y: number }, delai: number): Promise<void> {
   const m = MATIERES.foudre;
   return new Promise((fini) => {
@@ -298,7 +298,7 @@ function eclair(scene: Phaser.Scene, de: { x: number; y: number }, vers: { x: nu
   });
 }
 
-/** L'impact d'un coup : la planche de l'élément, un éclair blanc, quelques étincelles. */
+/** L’impact d’un coup : la planche de l’élément, un éclair blanc, quelques étincelles. */
 export function impactDeCoup(scene: Phaser.Scene, x: number, y: number, el: ElementDeCoup, fort = false): void {
   const m = MATIERES[el];
   const e = elementDePlanche(el);
@@ -317,7 +317,7 @@ export function impactDeCoup(scene: Phaser.Scene, x: number, y: number, el: Elem
 
 /**
  * Le coup au contact : un arc de lame qui balaie la cible, ou un coup lourd
- * qui l'écrase (Remparts et Entraveurs).
+ * qui l’écrase (Remparts et Entraveurs).
  */
 export function coupAuContact(scene: Phaser.Scene, x: number, y: number, sol: number, el: ElementDeCoup, sens: number, genre: 'lame' | 'lourd', fort = false): void {
   const m = MATIERES[el];
@@ -328,7 +328,7 @@ export function coupAuContact(scene: Phaser.Scene, x: number, y: number, sol: nu
     gerbe(scene, x, sol, el, fort ? 12 : 7, { angle: [200, 340], force: 1.1 });
     return;
   }
-  // la lame : la planche, teintée de la couleur claire de l'élément, retournée quand on frappe vers la gauche
+  // la lame : la planche, teintée de la couleur claire de l’élément, retournée quand on frappe vers la gauche
   jouerCoup(scene, 'entaille', 'coup-entaille', x, y, [sens > 0 ? 0.45 : 0.55, 0.58], 0.42 * k, sens < 0, m.teintes[0]);
   scene.time.delayedCall(60, () => {
     eclat(scene, x, y, m.teintes[0]!, 0.5 * k, 140);
@@ -338,7 +338,7 @@ export function coupAuContact(scene: Phaser.Scene, x: number, y: number, sol: nu
 
 /**
  * Un effet de statut sur une créature : x au milieu, pieds en y, hauteur
- * visible h. Rend le sprite (une boucle reste en place jusqu'à ce qu'on la détruise).
+ * visible h. Rend le sprite (une boucle reste en place jusqu’à ce qu’on la détruise).
  */
 export function effetDeStatut(scene: Phaser.Scene, cle: string, x: number, pieds: number, h: number, retourne = false, teinte?: number): Phaser.GameObjects.Sprite {
   const a = ANIMS_DE_STATUT[cle]!;

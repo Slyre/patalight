@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { habiller, texteFixe } from './apparence';
 import type { Apparence } from '../variantes';
-import { partsArrondies } from '../textes';
+import { groupe, partsArrondies } from '../textes';
 import { APPEL, BONUS_PAR_PALIER, RARETES, tauxAvecGaranties, garantiesActives, lancerLAppel, peutAppeler, prochainesGaranties, remplirLaReserve, type Rarete, type Revelation } from '@patalight/coeur';
 import { creatures, equilibrage } from '@patalight/donnees';
 import { poolDeLAppel } from '../creatures';
@@ -9,18 +9,18 @@ import { etat } from '../etat';
 import { pharesOuverts } from '../deblocages';
 import { sauver } from '../persistance';
 import { jouer } from '../sons';
-import { affichage } from '../echelle';
+import { affichage, net } from '../echelle';
 import { Bouton, C, creerAnimations, fenetreOuverte, MOUVEMENT_REDUIT, portrait, cadrer, chargerLesImages, direAuLecteur, entrerParVolet, faireArriver, hex, panneau, plaque, poserDecor, poserOnglets, quitterVers, texte, type Texte } from './commun';
 
 /**
- * L'Appel (sections 4.8 et 7.3). Aucun code de casino : ni roue, ni rouleaux,
- * ni cartes qu'on retourne. On allume le Fanal du ponton, une lueur approche
- * sur l'eau, sa couleur dit la rareté, puis la créature se dessine : sa lueur
- * d'abord, son corps ensuite. Les taux et les garanties restent affichés.
+ * L’Appel (sections 4.8 et 7.3). Aucun code de casino : ni roue, ni rouleaux,
+ * ni cartes qu’on retourne. On allume le Fanal du ponton, une lueur approche
+ * sur l’eau, sa couleur dit la rareté, puis la créature se dessine : sa lueur
+ * d’abord, son corps ensuite. Les taux et les garanties restent affichés.
  *
  * Le Fanal est la lanterne du décor du marais, redessinée en huit images qui
- * s'allument (étape 31) ; les lueurs et la colonne d'apparition viennent aussi
- * de l'étape 31. Les lueurs sont lissées : une exception au pixel net, comme
+ * s’allument (étape 31) ; les lueurs et la colonne d’apparition viennent aussi
+ * de l’étape 31. Les lueurs sont lissées : une exception au pixel net, comme
  * les autres lumières posées en mode additif.
  */
 
@@ -28,18 +28,18 @@ import { Bouton, C, creerAnimations, fenetreOuverte, MOUVEMENT_REDUIT, portrait,
 export const COULEUR_DE_RARETE: Record<Rarete, string> = { commune: '#d8dce2', rare: '#46c7df', epique: '#a98cf0', legendaire: '#f8b83a' };
 export const NOM_DE_RARETE: Record<Rarete, string> = { commune: 'Commune', rare: 'Rare', epique: 'Épique', legendaire: 'Légendaire' };
 const RANG: Record<Rarete, number> = { commune: 0, rare: 1, epique: 2, legendaire: 3 };
-const ABREGE: Record<Rarete, string> = { commune: 'Comm.', rare: 'Rare', epique: 'Épiq.', legendaire: 'Lég.' };
+const ABREGE: Record<Rarete, string> = { commune: 'Commune', rare: 'Rare', epique: 'Épique', legendaire: 'Légendaire' };
 
 /** Le Fanal : la lanterne pendue au poteau du ponton, dans le décor du marais (son verre, puis le coin de son image). */
 const FANAL = { x: 572, y: 158 };
 const FANAL_IMG = { x: 554, y: 126 };
-/** D'où vient la lueur (le fond du marais) et où se pose la créature (le ponton). */
+/** D’où vient la lueur (le fond du marais) et où se pose la créature (le ponton). */
 const LOIN = { x: 300, y: 204 };
 const PONTON = { x: 320, y: 292 };
 const BAS = { y: 298, h: 54 };
 const ELEMENTS = ['braise', 'onde', 'seve', 'foudre'] as const;
 type Element = (typeof ELEMENTS)[number];
-/** Tous les éléments, puis chacun des quatre Phares, dans l'ordre de la touche P. */
+/** Tous les éléments, puis chacun des quatre Phares, dans l’ordre de la touche P. */
 const PHARES: (Element | null)[] = [null, ...ELEMENTS];
 const NOM_DE_L_ELEMENT: Record<Element, string> = { braise: 'la Braise', onde: 'l’Onde', seve: 'la Sève', foudre: 'la Foudre' };
 const LES_RARETES: Record<Rarete, string> = { commune: 'les Communes', rare: 'les Rares', epique: 'les Épiques', legendaire: 'les Légendaires' };
@@ -53,7 +53,7 @@ export class Appel extends Phaser.Scene {
   private aideTexte!: Texte;
   private b1!: Bouton;
   private b10!: Bouton;
-  /** Le Phare d'élément visé (étape U) : il dure le temps de la partie ouverte, comme un réglage de l'écran. */
+  /** Le Phare d’élément visé (étape U) : il dure le temps de la partie ouverte, comme un réglage de l’écran. */
   private static phare: Element | null = null;
   private phares: Phaser.GameObjects.GameObject[] = [];
   private halo!: Phaser.GameObjects.Graphics;
@@ -64,7 +64,7 @@ export class Appel extends Phaser.Scene {
   /** « Tout révéler » : chaque venue qui reste passe aussitôt. */
   private toutReveler = false;
   private boutonTout?: Bouton;
-  /** Ce que montrent les compteurs pendant la révélation : la partie d'avant, prix payé. */
+  /** Ce que montrent les compteurs pendant la révélation : la partie d’avant, prix payé. */
   private affichee?: typeof etat.partie;
   private scene10: Phaser.GameObjects.GameObject[] = [];
   private fenetre: Phaser.GameObjects.GameObject[] = [];
@@ -89,7 +89,7 @@ export class Appel extends Phaser.Scene {
   preload(): void {
     chargerLesImages(this);
     for (const r of ['commune', 'rare', 'epique', 'legendaire']) this.load.image(`kit-cadre-${r}`, `combat/kit/cadre-${r}.png`);
-    // étape 31 : la lanterne du ponton qui s'allume, et les lueurs sur l'eau (une rangée par rareté)
+    // étape 31 : la lanterne du ponton qui s’allume, et les lueurs sur l’eau (une rangée par rareté)
     this.load.spritesheet('fx-fanal', 'combat/lanterne/fanal.png', { frameWidth: 34, frameHeight: 58 });
     this.load.spritesheet('fx-lueurs', 'combat/effets-animes/lueurs.png', { frameWidth: 80, frameHeight: 90 });
   }
@@ -100,7 +100,7 @@ export class Appel extends Phaser.Scene {
     const decor = poserDecor(this, 11, 'marais');
     this.animerDecor = decor.animer;
     this.add.rectangle(0, 0, 640, 360, hex(C.nuit[0]!), 0.3).setOrigin(0, 0).setDepth(500);
-    // le Fanal : la lanterne du décor, redessinée par-dessus pour s'allumer (étape 31), et sa lueur
+    // le Fanal : la lanterne du décor, redessinée par-dessus pour s’allumer (étape 31), et sa lueur
     this.halo = this.add.graphics().setDepth(902).setBlendMode(Phaser.BlendModes.ADD);
     creerAnimations(this);
     if (!this.anims.exists('fanal-allume')) {
@@ -120,9 +120,9 @@ export class Appel extends Phaser.Scene {
     // la Cire : le nombre, puis sa bougie (comme la Lueur et sa goutte sur la Route)
     texte(this, 18, 19, 'Cire', { couleur: C.parchemin[1]!, police: 'nom' }, [0, 0.5]).setDepth(1002);
     this.cireTexte = texte(this, 114, 19, '', { couleur: C.parchemin[2]!, police: 'gros' }, [1, 0.5]).setDepth(1002);
-    this.add.image(123, 19, 'monnaie-cire').setScale(0.7).setDepth(1002);
+    this.add.image(123, 19, 'monnaie-cire').setScale(net(0.7)).setDepth(1002);
     new Bouton(this, 142, 8, 54, 22, 'Taux', () => this.ouvrirLesTaux(), 'sombre', 'nom');
-    // les Phares d'élément (section 4.8), après le dernier Gardien : quatre lanternes, la visée allumée
+    // les Phares d’élément (section 4.8), après le dernier Gardien : quatre lanternes, la visée allumée
     if (pharesOuverts(etat.partie.franchies)) this.poserLesPhares();
     else Appel.phare = null;
 
@@ -133,10 +133,10 @@ export class Appel extends Phaser.Scene {
     this.b1 = new Bouton(this, 368, BAS.y + 11, 124, 32, '', () => this.appeler(1));
     this.b10 = new Bouton(this, 498, BAS.y + 11, 124, 32, '', () => this.appeler(10));
     this.majCompteurs();
-    // les taux du jour se calculent une fois ici (mis en cache) : la fenêtre des taux s'ouvre sans attendre
+    // les taux du jour se calculent une fois ici (mis en cache) : la fenêtre des taux s’ouvre sans attendre
     tauxAvecGaranties(poolDeLAppel());
 
-    // un appui n'importe où pendant une révélation la presse
+    // un appui n’importe où pendant une révélation la presse
     this.input.on('pointerdown', () => {
       if (this.enCours) this.presse = true;
     });
@@ -147,7 +147,7 @@ export class Appel extends Phaser.Scene {
       if (fenetreOuverte(this) && this.fenetre.length === 0) return;
       if (this.enCours && (e.key === ' ' || e.key === 'Enter')) this.presse = true;
       else if (e.key === 'Escape') this.enCours ? this.revelerTout() : this.fermerLaFenetre();
-      // une touche maintenue ne relance pas d'Appel, et rien ne part derrière les Réglages
+      // une touche maintenue ne relance pas d’Appel, et rien ne part derrière les Réglages
       else if (e.repeat || (fenetreOuverte(this) && this.fenetre.length === 0)) return;
       else if (k === 'a' && !this.enCours && this.fenetre.length === 0) this.b1.declencher();
       else if (k === 'd' && !this.enCours && this.fenetre.length === 0) this.b10.declencher();
@@ -177,12 +177,12 @@ export class Appel extends Phaser.Scene {
   }
 
   /**
-   * Les compteurs. Pendant une révélation, ils montrent la partie d'avant l'Appel, prix payé (`this.affichee`) :
-   * la Cire gagnée et les garanties remises à zéro ne se voient qu'une fois tout révélé (sinon, elles éventent le résultat).
+   * Les compteurs. Pendant une révélation, ils montrent la partie d’avant l’Appel, prix payé (`this.affichee`) :
+   * la Cire gagnée et les garanties remises à zéro ne se voient qu’une fois tout révélé (sinon, elles éventent le résultat).
    */
   private majCompteurs(): void {
     const p = this.affichee ?? etat.partie;
-    this.cireTexte.setText(Math.floor(p.cire).toLocaleString('fr-FR'));
+    this.cireTexte.setText(groupe(p.cire));
     const pool = poolDeLAppel();
     const actives = garantiesActives(pool);
     const g = prochainesGaranties(p.appels);
@@ -197,7 +197,7 @@ export class Appel extends Phaser.Scene {
     this.varianteTexte.setText(`Variante garantie dans ${g.variante} Appel${g.variante > 1 ? 's' : ''} · ${p.appels.total} Appel${p.appels.total > 1 ? 's' : ''} au total`);
     const pret = !this.enCours;
     this.b1.activer(pret && peutAppeler(p, 1), `Appeler ×1|${APPEL.prix} Cire`);
-    this.b10.activer(pret && peutAppeler(p, 10), `Appeler ×10|${APPEL.prixDix.toLocaleString('fr-FR')} Cire`);
+    this.b10.activer(pret && peutAppeler(p, 10), `Appeler ×10|${groupe(APPEL.prixDix)} Cire`);
   }
 
   private aller(cle: string): void {
@@ -207,9 +207,9 @@ export class Appel extends Phaser.Scene {
     quitterVers(this, cle);
   }
 
-  // ————————————————————————— l'Appel
+  // ————————————————————————— l’Appel
 
-  /** Les quatre Phares, en haut : une lanterne par élément (étape 47), allumée si c'est elle qu'on vise. */
+  /** Les quatre Phares, en haut : une lanterne par élément (étape 47), allumée si c’est elle qu’on vise. */
   private poserLesPhares(): void {
     this.phares.forEach((o) => o.destroy());
     this.phares = [];
@@ -220,7 +220,7 @@ export class Appel extends Phaser.Scene {
     this.phares.push(texte(this, x0 + 8, 33, nom, { couleur: Appel.phare ? C.braise[4]! : C.parchemin[2]!, police: 'etiquette' }, [0, 0.5]).setDepth(1002));
     ELEMENTS.forEach((el, k) => {
       const allume = Appel.phare === el;
-      const img = this.add.sprite(x0 + 88 + k * 18, 27, 'lk-phares', k + (allume ? 4 : 0)).setScale(0.5).setDepth(1002).setInteractive({ useHandCursor: true });
+      const img = this.add.sprite(x0 + 88 + k * 18, 27, 'lk-phares', k + (allume ? 4 : 0)).setScale(net(0.5)).setDepth(1002).setInteractive({ useHandCursor: true });
       img.on('pointerdown', () => this.choisirLePhare(allume ? null : el));
       this.phares.push(img);
     });
@@ -240,17 +240,17 @@ export class Appel extends Phaser.Scene {
     if (this.enCours || !peutAppeler(etat.partie, nombre)) return;
     this.fermerLaFenetre();
     this.viderLeResume();
-    // un Phare d'élément : mêmes taux, la créature vient de son élément quand sa rareté y en a une
+    // un Phare d’élément : mêmes taux, la créature vient de son élément quand sa rareté y en a une
     const prefere = Appel.phare ? new Set(creatures.filter((c) => c.element === Appel.phare).map((c) => c.id)) : undefined;
     const avant = etat.partie;
     const r = lancerLAppel(etat.partie, poolDeLAppel(), nombre, prefere);
     etat.partie = r.etat;
-    // l'Appel est écrit tout de suite : fermer l'onglet pendant la révélation ne perd rien
+    // l’Appel est écrit tout de suite : fermer l’onglet pendant la révélation ne perd rien
     sauver();
     this.enCours = true;
     this.toutReveler = false;
     this.affichee = { ...avant, cire: avant.cire - (nombre === 10 ? APPEL.prixDix : APPEL.prix) };
-    // un ×10 se passe d'un geste : « Tout révéler » (ou Échap), et le rang des dix arrive aussitôt
+    // un ×10 se passe d’un geste : « Tout révéler » (ou Échap), et le rang des dix arrive aussitôt
     if (nombre === 10) this.boutonTout = new Bouton(this, 560, 48, 70, 18, 'Tout révéler', () => this.revelerTout(), 'petit', 'etiquette');
     this.majCompteurs();
     void this.reveler(r.revelations, r.cireGagnee).then(() => {
@@ -262,7 +262,7 @@ export class Appel extends Phaser.Scene {
     });
   }
 
-  /** Tout révéler : les venues qui restent passent d'un coup, le rang des dix paraît. */
+  /** Tout révéler : les venues qui restent passent d’un coup, le rang des dix paraît. */
   private revelerTout(): void {
     if (!this.enCours) return;
     this.toutReveler = true;
@@ -272,7 +272,7 @@ export class Appel extends Phaser.Scene {
 
   private async reveler(revelations: Revelation[], cireGagnee: number): Promise<void> {
     jouer('fanal');
-    // on allume le Fanal : la mèche prend, le verre se remplit d'or
+    // on allume le Fanal : la mèche prend, le verre se remplit d’or
     if (MOUVEMENT_REDUIT) this.fanal.setFrame(7);
     else this.fanal.play('fanal-allume');
     await this.animer(MOUVEMENT_REDUIT ? 120 : 560, (k) => this.dessinerHalo(0.45 + k * 0.9, C.braise[4]!));
@@ -281,9 +281,9 @@ export class Appel extends Phaser.Scene {
       await this.uneRevelation(revelations[i]!, i, revelations.length);
     }
     if (revelations.length > 1) {
-      // la dixième reste à l'écran le temps d'être vue (c'est souvent elle que la garantie amène), puis le rang des dix
+      // la dixième reste à l’écran le temps d’être vue (c’est souvent elle que la garantie amène), puis le rang des dix
       this.presse = this.toutReveler;
-      await this.attendre(1400, true);
+      await this.attendre(900, true);
       this.montrerLeResume(revelations, cireGagnee);
     }
     direAuLecteur(this.bilan(revelations, cireGagnee));
@@ -292,7 +292,7 @@ export class Appel extends Phaser.Scene {
     else this.fanal.play('fanal-eteint');
   }
 
-  /** Le bilan dit au lecteur d'écran : une phrase par Appel, et pour ×10 un seul résumé. */
+  /** Le bilan dit au lecteur d’écran : une phrase par Appel, et pour ×10 un seul résumé. */
   private bilan(revelations: Revelation[], cireGagnee: number): string {
     const nom = (r: Revelation) => creatures.find((c) => c.id === r.id)!.nom;
     const solde = `Il te reste ${Math.floor(etat.partie.cire)} Cire.`;
@@ -326,29 +326,29 @@ export class Appel extends Phaser.Scene {
     const vite = () => this.presse || MOUVEMENT_REDUIT;
     const objets: Phaser.GameObjects.GameObject[] = [];
 
-    // 1. la lueur approche sur l'eau : petite et lointaine, puis grande ; sa couleur dit déjà la rareté (étape 31)
+    // 1. la lueur approche sur l’eau : petite et lointaine, puis grande ; sa couleur dit déjà la rareté (étape 31)
     const lueur = this.add.sprite(LOIN.x, LOIN.y, 'fx-lueurs', RANG[r.rarete] * 8).setDepth(700).setBlendMode(Phaser.BlendModes.ADD).setOrigin(0.5, 0.42);
     if (!MOUVEMENT_REDUIT) lueur.play(`lueur-${r.rarete}`);
     jouer('approche', rang * 3);
     const echelle = 0.55 + rang * 0.08;
     const duree = vite() ? 120 : n > 1 ? 420 : 1100;
     await this.animer(duree, (k) => {
-      // mouvement réduit : la lueur ne traverse pas l'écran, elle s'allume sur place
+      // mouvement réduit : la lueur ne traverse pas l’écran, elle s’allume sur place
       const e = MOUVEMENT_REDUIT ? 1 : 1 - (1 - k) ** 2;
       lueur.setPosition(Math.round(LOIN.x + (PONTON.x - LOIN.x) * e), Math.round(LOIN.y + (PONTON.y - 34 - LOIN.y) * e));
       lueur.setScale(0.18 + (echelle - 0.18) * e).setAlpha(MOUVEMENT_REDUIT ? k : 0.7 + 0.3 * e);
       this.dessinerHalo(MOUVEMENT_REDUIT ? 1.1 : 1.1 + 0.2 * Math.sin(k * 12), couleur);
     });
 
-    // 2. la créature se dessine : sa lueur d'abord (silhouette pleine de couleur), son corps ensuite,
+    // 2. la créature se dessine : sa lueur d’abord (silhouette pleine de couleur), son corps ensuite,
     // dans une colonne de lumière teintée de la rareté
     const colonne = this.add.sprite(PONTON.x, PONTON.y + 4, 'fx-apparition').setOrigin(0.5, 0.92).setDepth(712).setBlendMode(Phaser.BlendModes.ADD).setScale(0.75 + rang * 0.1).setTint(hex(couleur));
     if (MOUVEMENT_REDUIT) colonne.setFrame(4).setAlpha(0.6);
     else colonne.play('fx-apparition');
-    // à l'échelle 2, en pixels entiers : la venue se voit bien, posée sur les planches du ponton
+    // à l’échelle 2, en pixels entiers : la venue se voit bien, posée sur les planches du ponton
     const silhouette = this.add.image(PONTON.x, PONTON.y, `creature-${r.id}`).setOrigin(0.5, 111 / 128).setDepth(710).setScale(2);
     silhouette.setTint(hex(couleur)).setTintMode(Phaser.TintModes.FILL).setAlpha(0);
-    // une variante se montre telle qu'elle est trouvée : l'Autre-lueur repeinte, le Prisme qui chatoie
+    // une variante se montre telle qu’elle est trouvée : l’Autre-lueur repeinte, le Prisme qui chatoie
     const apparence: Apparence = r.variante ?? 'ordinaire';
     const corps = this.add.sprite(PONTON.x, PONTON.y, texteFixe(this, r.id, apparence)).setOrigin(0.5, 111 / 128).setDepth(711).setScale(2).setAlpha(0);
     if (apparence === 'prisme') habiller(corps, r.id, 'prisme', false);
@@ -369,7 +369,7 @@ export class Appel extends Phaser.Scene {
     if (MOUVEMENT_REDUIT) colonne.destroy();
     else colonne.once('animationcomplete', () => colonne.destroy());
 
-    // 3. le cartel : le nom, la rareté, ce que l'exemplaire rapporte
+    // 3. le cartel : le nom, la rareté, ce que l’exemplaire rapporte
     const gain = this.gainEnMots(r);
     const variante = r.variante === 'prisme' ? '  ·  variante Prisme !' : r.variante === 'autre-lueur' ? '  ·  variante Autre-lueur !' : '';
     const nom = texte(this, PONTON.x, 64, d.nom, { couleur: C.parchemin[2]!, police: 'titre', contour: true }, [0.5, 0.5]).setDepth(720);
@@ -379,14 +379,15 @@ export class Appel extends Phaser.Scene {
     objets.push(nom, sous, ligne);
     if (r.palier > 0) objets.push(texte(this, PONTON.x, 114, `Palier du Registre : +${r.palier} Cire`, { couleur: C.foudre[4]!, police: 'etiquette', contour: true }, [0.5, 0.5]).setDepth(720));
     if (n > 1) objets.push(texte(this, 18, 48, `${i + 1} / ${n}`, { couleur: C.parchemin[1]!, police: 'chiffre', contour: true }, [0, 0.5]).setDepth(720));
-    // le lecteur d'écran suit chaque venue d'un ×10 (sa zone est un journal : les phrases s'enchaînent), puis le bilan ;
+    // le lecteur d’écran suit chaque venue d’un ×10 (sa zone est un journal : les phrases s’enchaînent), puis le bilan ;
     // « Tout révéler » saute droit au bilan
     if (n > 1 && !this.toutReveler) direAuLecteur(`${i + 1} sur ${n} : ${d.nom}, ${NOM_DE_RARETE[r.rarete]}${r.gain.type === 'nouvelle' ? ', nouvelle' : ''}${r.variante ? ', variante' : ''}.`);
 
-    // la dernière (ou la seule) reste à l'écran jusqu'au prochain geste ; les autres passent d'elles-mêmes
+    // la dernière (ou la seule) reste à l’écran jusqu’au prochain geste ; les autres passent d’elles-mêmes
     if (i < n - 1) {
       this.presse = this.toutReveler;
-      await this.attendre(r.gain.type === 'nouvelle' || RANG[r.rarete] >= 2 || r.variante ? 900 : 450, true);
+      // un ×10 garde son rythme : une commune déjà vue passe vite, une nouvelle ou une rare s'attarde (audit D40)
+      await this.attendre(r.gain.type === 'nouvelle' || RANG[r.rarete] >= 2 || r.variante ? 700 : 280, true);
       await this.animer(this.presse ? 60 : 200, (k) => objets.forEach((o) => (o as unknown as Phaser.GameObjects.Components.Alpha).setAlpha?.(1 - k)));
       objets.forEach((o) => o.destroy());
     } else {
@@ -408,12 +409,12 @@ export class Appel extends Phaser.Scene {
       const s = this.add.image(x + l / 2, y + l / 2, portrait(this, r.id, 28, false, texteFixe(this, r.id, r.variante ?? 'ordinaire'))).setDepth(721).setScale(1 / affichage.facteur);
       // sous le cadre : la rareté en toutes lettres abrégées (pas seulement sa couleur), puis ce que la venue a donné
       const rarete = texte(this, x + l / 2, y + l + 6, ABREGE[r.rarete], { couleur: COULEUR_DE_RARETE[r.rarete], police: 'etiquette', contour: true }, [0.5, 0.5]).setDepth(722);
-      // une nouvelle venue porte le ruban d'or (étape 32) ; sinon, ce qu'elle a donné
+      // une nouvelle venue porte le ruban d’or (étape 32) ; sinon, ce qu’elle a donné
       const gain = r.gain.type === 'eclat' ? '+1 Éclat' : r.gain.type === 'cire' ? `+${r.gain.cire} Cire` : '';
       const marque = r.gain.type === 'nouvelle'
         ? this.add.image(x + l / 2, y + l + 16, 'kit-ruban').setDepth(722)
         : texte(this, x + l / 2, y + l + 16, gain, { couleur: C.parchemin[1]!, police: 'etiquette', contour: true }, [0.5, 0.5]).setDepth(722);
-      // une variante : une pastille d'or au coin du cadre, avec sa lettre
+      // une variante : une pastille d’or au coin du cadre, avec sa lettre
       const pastille = r.variante ? this.add.rectangle(x + l - 3, y + 3, 11, 11, hex('#1e1620')).setStrokeStyle(1, hex(C.foudre[4]!)).setDepth(723) : undefined;
       const variante = r.variante ? texte(this, x + l - 3, y + 3, r.variante === 'prisme' ? 'P' : 'V', { couleur: C.foudre[4]!, police: 'etiquette' }, [0.5, 0.5]).setDepth(724) : undefined;
       const objets = [cadre, s, rarete, marque, ...(pastille ? [pastille] : []), ...(variante ? [variante] : [])];
@@ -449,8 +450,8 @@ export class Appel extends Phaser.Scene {
     if (this.fenetre.length > 0 || this.enCours) return;
     const P = 5001;
     const pool = poolDeLAppel();
-    // aujourd'hui : avec les créatures en jeu, garanties comprises (la chaîne des compteurs, calculée)
-    // chaque colonne arrondie au dixième sans que son total s'écarte de 100 %
+    // aujourd’hui : avec les créatures en jeu, garanties comprises (la chaîne des compteurs, calculée)
+    // chaque colonne arrondie au dixième sans que son total s’écarte de 100 %
     const taux = partsArrondies(tauxAvecGaranties(pool));
     const prevus = partsArrondies(APPEL.taux);
     const reels = partsArrondies(APPEL.tauxReels);
@@ -495,7 +496,7 @@ export class Appel extends Phaser.Scene {
       `Un doublon donne 1 Éclat. Une fois les 5 étoiles payées, il donne de la Cire : ${RARETES.map((r) => APPEL.cireDuSurplus[r]).join(', ')} selon la rareté.`,
       `Une créature nouvelle : ${APPEL.cireDeDecouverte} Cire. Paliers du Registre (créatures : Cire) : ${paliers}, et +${Math.round(BONUS_PAR_PALIER * 100)} % de Lueur chacun.`,
     ];
-    // une ligne de plus avec un Phare : on serre l'interligne
+    // une ligne de plus avec un Phare : on serre l’interligne
     const pas = lignes.length > 8 ? 15 : 17;
     lignes.forEach((l, i) => ecrire(110, 160 + i * pas, l, i === 1 && Appel.phare ? C.braise[4]! : C.parchemin[2]!, [0, 0.5], 'etiquette'));
     const b = new Bouton(this, 270, 304, 100, 22, 'Fermer', () => this.fermerLaFenetre(), 'sombre', 'nom');
@@ -507,8 +508,8 @@ export class Appel extends Phaser.Scene {
   }
 
   /**
-   * La règle à l'intérieur d'une rareté : la même chance pour chaque créature, ou, avec un Phare visé, la chance
-   * de chaque créature de l'élément (et de tout le Registre pour les raretés que l'élément n'a pas).
+   * La règle à l’intérieur d’une rareté : la même chance pour chaque créature, ou, avec un Phare visé, la chance
+   * de chaque créature de l’élément (et de tout le Registre pour les raretés que l’élément n’a pas).
    */
   private lignesDuPhare(pool: readonly { id: string; rarete: Rarete }[], taux: Record<Rarete, number>, pc: (v: number) => string): string[] {
     const el = Appel.phare;

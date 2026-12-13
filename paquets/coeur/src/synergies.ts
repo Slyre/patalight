@@ -1,6 +1,6 @@
 /**
- * Les sept synergies (section 4.5), lues sans combattre : pour l'écran
- * d'Équipe, le panneau de la Route et le conseil de défaite. Le moteur
+ * Les sept synergies (section 4.5), lues sans combattre : pour l’écran
+ * d’Équipe, le panneau de la Route et le conseil de défaite. Le moteur
  * applique les mêmes paliers dans preparerSynergies.
  */
 
@@ -34,7 +34,7 @@ export interface MembreDeSynergie {
 }
 
 export interface SynergieLue extends DefinitionDeSynergie {
-  /** Les créatures différentes qui comptent, dans l'ordre de l'équipe. */
+  /** Les créatures différentes qui comptent, dans l’ordre de l’équipe. */
   membres: string[];
   /** 0, 1 (palier 2) ou 2 (palier 4). */
   palier: 0 | 1 | 2;
@@ -44,7 +44,7 @@ export interface SynergieLue extends DefinitionDeSynergie {
 
 export const palierDe = (n: number): 0 | 1 | 2 => (n >= 4 ? 2 : n >= 2 ? 1 : 0);
 
-/** Les sept synergies d'une équipe : membres, palier atteint, et ce qui manque pour le suivant. */
+/** Les sept synergies d’une équipe : membres, palier atteint, et ce qui manque pour le suivant. */
 export function lireSynergies(equipe: readonly MembreDeSynergie[]): SynergieLue[] {
   return SYNERGIES.map((d) => {
     const membres = [...new Set(equipe.filter((m) => (d.axe === 'element' ? m.element : m.famille) === d.cle).map((m) => m.id))];
@@ -59,11 +59,11 @@ export interface MembreAvecStats extends MembreDeSynergie {
 }
 
 /**
- * La puissance d'une équipe, synergies comprises : une estimation pour
- * l'écran d'Équipe, pas une prédiction de combat. Chaque palier est ramené à
+ * La puissance d’une équipe, synergies comprises : une estimation pour
+ * l’écran d’Équipe, pas une prédiction de combat. Chaque palier est ramené à
  * un gain de stats moyen sur un combat (la Croissance de la Sève vaut environ
- * +20 % au palier 2, l'énergie de départ et le critique quelques pour cent
- * d'ATQ). Même formule que puissance() : (PV/4 + ATQ + DEF/2) × VIT/100.
+ * +20 % au palier 2, l’énergie de départ et le critique quelques pour cent
+ * d’ATQ). Même formule que puissance() : (PV/4 + ATQ + DEF/2) × VIT/100.
  */
 export function puissanceDEquipe(equipe: readonly MembreAvecStats[]): number {
   const p = Object.fromEntries(lireSynergies(equipe).map((s) => [s.cle, s.palier])) as Record<CleDeSynergie, 0 | 1 | 2>;

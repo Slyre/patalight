@@ -43,13 +43,13 @@
           ]
         }
       ],
-      "texte": "+50 d'énergie aux autres alliés, et +15 % de VIT à toute l'équipe pendant 2 tours"
+      "texte": "+50 d’énergie aux autres alliés, et +15 % de VIT à toute l’équipe pendant 2 tours"
     },
     "passif": {
       "nom": "Haute tension",
       "type": "energie_adjacents_debut",
       "montant": 30,
-      "texte": "au début du combat, les alliés adjacents gagnent 30 d'énergie"
+      "texte": "au début du combat, les alliés adjacents gagnent 30 d’énergie"
     }
   },
   {
@@ -96,7 +96,7 @@
       "vit": 0,
       "atqParKo": 15,
       "max": 3,
-      "texte": "après chaque K.O. qu'il inflige, +15 % d'ATQ jusqu'à la fin du combat, 3 fois au plus"
+      "texte": "après chaque K.O. qu’il inflige, +15 % d’ATQ jusqu’à la fin du combat, 3 fois au plus"
     }
   }
 ]

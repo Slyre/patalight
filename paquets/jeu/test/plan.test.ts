@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 
 /**
  * Le cœur et les données, branchés ensemble comme le fait le jeu :
- * les constantes du fichier d'équilibrage redonnent les chiffres du plan.
+ * les constantes du fichier d’équilibrage redonnent les chiffres du plan.
  */
 describe('cœur et données ensemble', () => {
   it('redonne la fiche du n° 3 avec les constantes du fichier', () => {

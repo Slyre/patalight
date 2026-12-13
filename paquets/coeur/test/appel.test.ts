@@ -26,7 +26,7 @@ const COMPLET: CreatureAppelable[] = [
   ...Array.from({ length: 2 }, (_, i) => ({ id: `l${i}`, rarete: 'legendaire' as const })),
 ];
 
-describe("l'Appel", () => {
+describe("l’Appel", () => {
   it('un million de tirages : les taux réels, garanties comprises, sont ceux de la section 4.8', () => {
     let a: EtatDesAppels = appelsVierges();
     // une collection déjà complète : on ne mesure que les raretés
@@ -48,7 +48,7 @@ describe("l'Appel", () => {
       plusLongSansEpique = Math.max(plusLongSansEpique, a.sansEpique);
       plusLongSansLegendaire = Math.max(plusLongSansLegendaire, a.sansLegendaire);
     }
-    // à un million de tirages, l'écart type est sous 0,05 point : on exige 0,15 point
+    // à un million de tirages, l’écart type est sous 0,05 point : on exige 0,15 point
     for (const r of ['commune', 'rare', 'epique', 'legendaire'] as const) expect(Math.abs(compte[r] / N - APPEL.tauxReels[r])).toBeLessThan(0.0015);
     expect(Math.abs(prismes / N - APPEL.variantes.prisme)).toBeLessThan(0.0002);
     expect(plusLongSansVariante).toBeLessThanOrEqual(99);
@@ -116,7 +116,7 @@ describe("l'Appel", () => {
   });
 });
 
-describe("l'Appel dans la partie", () => {
+describe("l’Appel dans la partie", () => {
   it('le cadeau de départ paie dix Appels ; l’Appel ×10 coûte 1 000 Cire et rend dix révélations', () => {
     const p = nouvellePartie(['c0'], 99);
     expect(p.cire).toBe(1000);
@@ -124,7 +124,7 @@ describe("l'Appel dans la partie", () => {
     expect(r.revelations).toHaveLength(10);
     expect(r.etat.cire).toBe(r.cireGagnee);
     expect(r.etat.appels.total).toBe(10);
-    // dix Appels d'affilée depuis zéro : la garantie Épique a forcément joué
+    // dix Appels d’affilée depuis zéro : la garantie Épique a forcément joué
     expect(r.revelations.some((v) => v.rarete === 'epique' || v.rarete === 'legendaire')).toBe(true);
     expect(() => lancerLAppel({ ...p, cire: 99 }, COMPLET, 1)).toThrow(/100 Cire/);
   });
@@ -146,7 +146,7 @@ describe("l'Appel dans la partie", () => {
     expect(vues).toBeGreaterThan(0);
   });
 
-  it("l'Éveil coûte 1, 2, 3, 4 puis 5 Éclats", () => {
+  it("l’Éveil coûte 1, 2, 3, 4 puis 5 Éclats", () => {
     let p: EtatDePartie = { ...nouvellePartie(['c0']), collection: { c0: { eveil: 0, eclats: 3, variantes: [] } } };
     p = eveillerDansLaPartie(p, 'c0');
     p = eveillerDansLaPartie(p, 'c0');
@@ -279,7 +279,7 @@ describe('les Phares d’élément (étape U)', () => {
       appels = avec.appels;
       collection = avec.collection;
     }
-    // les Communes viennent toutes de l'élément (c2) ; les Rares, qu'il n'a pas, de tout le Registre
+    // les Communes viennent toutes de l’élément (c2) ; les Rares, qu’il n’a pas, de tout le Registre
     expect(vus.filter((id) => id.startsWith('c')).every((id) => id === 'c2')).toBe(true);
     expect(vus).toContain('r1');
     expect(rarSans).toContain('c1');

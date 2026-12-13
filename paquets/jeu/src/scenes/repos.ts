@@ -4,8 +4,8 @@ import Phaser from 'phaser';
 /**
  * La boucle de repos par calques (section 9.5) : chaque créature est faite de
  * cinq calques au plus. Au chargement, on compose une fois ses 12 images en
- * déplaçant des calques entiers, par pas d'un pixel, dans la toile de 128×128 ;
- * en jeu, une créature n'est plus qu'un sprite animé.
+ * déplaçant des calques entiers, par pas d’un pixel, dans la toile de 128×128 ;
+ * en jeu, une créature n’est plus qu’un sprite animé.
  */
 
 export const IMAGES_DE_REPOS = 12;
@@ -24,7 +24,7 @@ const REGARDS = ['ferme', 'touche'] as const;
 export type Regard = 'ouvert' | (typeof REGARDS)[number];
 const RANG_DU_REGARD: Record<Regard, number> = { ouvert: 0, ferme: 1, touche: 2 };
 
-/** Une suite fixe de petits sauts, pour le tremblement : régulière d'une boucle à l'autre. */
+/** Une suite fixe de petits sauts, pour le tremblement : régulière d’une boucle à l’autre. */
 const TREMBLE: [number, number][] = [[0, 0], [1, 0], [0, -1], [-1, 0], [0, 0], [1, -1], [0, 0], [-1, 0], [0, 1], [1, 0], [0, 0], [-1, -1]];
 
 interface Decalage {
@@ -36,7 +36,7 @@ interface Decalage {
   lueur: number;
 }
 
-/** Ce que les préréglages font subir à un calque, à l'image f. */
+/** Ce que les préréglages font subir à un calque, à l’image f. */
 export function decalage(pieces: readonly PieceDeSquelette[], calque: number, f: number): Decalage {
   const d: Decalage = { dx: 0, dy: 0, haut: 0, lueur: 0 };
   for (const p of pieces) {
@@ -73,7 +73,7 @@ export function decalage(pieces: readonly PieceDeSquelette[], calque: number, f:
   return d;
 }
 
-/** La hauteur du milieu d'un calque, pour le cisaillement : au-dessus, les rangées glissent. */
+/** La hauteur du milieu d’un calque, pour le cisaillement : au-dessus, les rangées glissent. */
 function milieu(img: HTMLImageElement | HTMLCanvasElement): number {
   const c = document.createElement('canvas');
   c.width = T;
@@ -87,7 +87,7 @@ function milieu(img: HTMLImageElement | HTMLCanvasElement): number {
   return y1 >= y0 ? Math.round((y0 + y1) / 2) : T / 2;
 }
 
-/** Compose les 12 images de repos de chaque créature qui a un squelette, et l'animation qui les joue. */
+/** Compose les 12 images de repos de chaque créature qui a un squelette, et l’animation qui les joue. */
 export function composerRepos(scene: Phaser.Scene): void {
   for (const [id, sq] of Object.entries(squelettes)) {
     if (!scene.textures.exists(`repos-${id}`)) composerAvec(scene, id, sq, `repos-${id}`);
@@ -95,8 +95,8 @@ export function composerRepos(scene: Phaser.Scene): void {
 }
 
 /**
- * Compose la boucle d'une créature avec un squelette donné, sous la clé voulue
- * (l'Atelier recompose à chaque réglage sous sa propre clé ; une variante lit
+ * Compose la boucle d’une créature avec un squelette donné, sous la clé voulue
+ * (l’Atelier recompose à chaque réglage sous sa propre clé ; une variante lit
  * ses calques repeints, au suffixe donné). Rend faux si un
  * calque manque.
  */
@@ -158,12 +158,12 @@ export const aSonRepos = (scene: Phaser.Scene, id: string): boolean => scene.ani
 export const aDesYeux = (scene: Phaser.Scene, id: string): boolean => scene.textures.exists(`repos-${id}`) && scene.textures.get(`repos-${id}`).has(String(IMAGES_DE_REPOS * 2));
 
 /**
- * Change le regard d'un Mécha le temps donné, sans casser sa boucle de repos :
- * l'animation se met en pause sur la même image, prise dans la rangée du
- * regard, puis repart d'où elle était.
+ * Change le regard d’un Mécha le temps donné, sans casser sa boucle de repos :
+ * l’animation se met en pause sur la même image, prise dans la rangée du
+ * regard, puis repart d’où elle était.
  */
 export function regarder(sprite: Phaser.GameObjects.Sprite, id: string, regard: Regard, duree: number): void {
-  // la boucle composée du jeu, ou celle de l'Atelier : il suffit qu'elle ait ses rangées de regards
+  // la boucle composée du jeu, ou celle de l’Atelier : il suffit qu’elle ait ses rangées de regards
   const cle = sprite.texture.key;
   if (!sprite.active || !YEUX[id] || !sprite.texture.has(String(IMAGES_DE_REPOS * 2)) || !sprite.anims.currentFrame) return;
   const f = (sprite.anims.currentFrame.index - 1) % IMAGES_DE_REPOS;

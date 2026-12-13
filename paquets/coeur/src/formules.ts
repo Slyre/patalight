@@ -1,7 +1,7 @@
 /**
  * Les formules du plan, sections 4.1 et 4.7.
  * Les constantes ne vivent pas ici : elles arrivent en paramètre, depuis le
- * fichier d'équilibrage, pour que le cœur ne dépende d'aucune donnée.
+ * fichier d’équilibrage, pour que le cœur ne dépende d’aucune donnée.
  */
 
 export type Rarete = 'commune' | 'rare' | 'epique' | 'legendaire';
@@ -10,14 +10,14 @@ export interface Stats {
   pv: number;
   atq: number;
   def: number;
-  /** La vitesse ne monte ni avec le niveau ni avec l'éveil. */
+  /** La vitesse ne monte ni avec le niveau ni avec l’éveil. */
   vit: number;
 }
 
 export interface ReglesDeStats {
   /** Multiplicateur par niveau de Flamme : 1,05 dans le plan. */
   croissance_par_niveau: number;
-  /** Bonus par étoile d'éveil : 0,06 dans le plan. */
+  /** Bonus par étoile d’éveil : 0,06 dans le plan. */
   bonus_par_etoile: number;
   rarete: Record<Rarete, number>;
 }
@@ -30,8 +30,8 @@ export interface ReglesEconomie {
 }
 
 /**
- * Stats d'une créature : base × rareté × croissance^(Flamme − 1) × (1 + bonus × éveil).
- * Les valeurs ne sont pas arrondies ; l'affichage arrondit à l'entier.
+ * Stats d’une créature : base × rareté × croissance^(Flamme − 1) × (1 + bonus × éveil).
+ * Les valeurs ne sont pas arrondies ; l’affichage arrondit à l’entier.
  */
 export function statsAuNiveau(
   base: Stats,
@@ -41,10 +41,10 @@ export function statsAuNiveau(
   regles: ReglesDeStats,
 ): Stats {
   if (!Number.isInteger(flamme) || flamme < 1) {
-    throw new RangeError(`La Flamme est un entier d'au moins 1, reçu ${flamme}`);
+    throw new RangeError(`La Flamme est un entier d’au moins 1, reçu ${flamme}`);
   }
   if (!Number.isInteger(eveil) || eveil < 0 || eveil > 5) {
-    throw new RangeError(`L'éveil va de 0 à 5 étoiles, reçu ${eveil}`);
+    throw new RangeError(`L’éveil va de 0 à 5 étoiles, reçu ${eveil}`);
   }
   const facteur =
     regles.rarete[rarete] *
@@ -58,7 +58,7 @@ export function statsAuNiveau(
   };
 }
 
-/** Puissance indicative d'une équipe : somme de (PV/4 + ATQ + DEF/2) × VIT/100. */
+/** Puissance indicative d’une équipe : somme de (PV/4 + ATQ + DEF/2) × VIT/100. */
 export function puissance(equipe: readonly Stats[]): number {
   let total = 0;
   for (const s of equipe) total += (s.pv / 4 + s.atq + s.def / 2) * (s.vit / 100);

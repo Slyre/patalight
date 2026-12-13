@@ -23,7 +23,7 @@ function ouvrir(): AudioContext | undefined {
   return contexte;
 }
 
-// le navigateur n'autorise le son qu'après un geste : le premier clic ouvre le contexte
+// le navigateur n’autorise le son qu’après un geste : le premier clic ouvre le contexte
 window.addEventListener('pointerdown', () => ouvrir(), { once: true });
 window.addEventListener('keydown', () => ouvrir(), { once: true });
 
@@ -58,13 +58,13 @@ function souffle(c: AudioContext, filtre: BiquadFilterType, frequence: number, d
   s.stop(debut + duree + 0.02);
 }
 
-/** hauteur : en demi-tons au-dessus de la note de base (les gains qui s'enchaînent montent la gamme). */
+/** hauteur : en demi-tons au-dessus de la note de base (les gains qui s’enchaînent montent la gamme). */
 export function jouer(son: Son, hauteur = 0): void {
   if (!etat.son) return;
   const c = contexte && contexte.state === 'running' ? contexte : undefined;
   if (!c) return;
   const t = c.currentTime;
-  // plusieurs cibles touchées d'un coup : un seul son
+  // plusieurs cibles touchées d’un coup : un seul son
   if (son !== 'lueur' && (dernier[son] ?? -1) > t - 0.045) return;
   dernier[son] = t;
   switch (son) {
@@ -110,11 +110,11 @@ export function jouer(son: Son, hauteur = 0): void {
       souffle(c, 'highpass', 2000, t + 0.1, 0.25, 0.08);
       break;
     case 'palier':
-      // l'accord d'un palier de synergie : deux notes au palier 2, trois au palier 4 (hauteur = palier)
+      // l’accord d’un palier de synergie : deux notes au palier 2, trois au palier 4 (hauteur = palier)
       (hauteur >= 2 ? [523, 659, 784] : [523, 784]).forEach((f, i) => ton(c, 'triangle', f, f, t + i * 0.05, 0.5, 0.11));
       break;
     case 'perte':
-      // un palier qui s'éteint : deux notes qui descendent
+      // un palier qui s’éteint : deux notes qui descendent
       [494, 392].forEach((f, i) => ton(c, 'triangle', f, f * 0.98, t + i * 0.07, 0.22, 0.08));
       break;
     case 'pose':
@@ -145,7 +145,7 @@ export function jouer(son: Son, hauteur = 0): void {
       [1500, 900].forEach((f, i) => ton(c, 'triangle', f, f * 0.7, t + i * 0.04, 0.12, 0.06));
       break;
     case 'fanfare':
-      // une étape franchie pour la première fois, ou une porte qui s'ouvre : arpège montant puis accord tenu (section 8.7)
+      // une étape franchie pour la première fois, ou une porte qui s’ouvre : arpège montant puis accord tenu (section 8.7)
       [392, 523, 659, 784].forEach((f, i) => ton(c, 'square', f, f, t + i * 0.09, 0.1, 0.05));
       [523, 659, 784, 1047].forEach((f) => ton(c, 'triangle', f, f, t + 0.38, 0.7, 0.09));
       break;
@@ -155,17 +155,17 @@ export function jouer(son: Son, hauteur = 0): void {
       souffle(c, 'bandpass', 1800, t + 0.02, 0.12, 0.1);
       break;
     case 'fanal':
-      // on allume le Fanal : une mèche qui prend, puis une note claire qui s'ouvre sur l'eau
+      // on allume le Fanal : une mèche qui prend, puis une note claire qui s’ouvre sur l’eau
       souffle(c, 'highpass', 3000, t, 0.18, 0.08);
       ton(c, 'sine', 330, 660, t + 0.08, 0.5, 0.12);
       break;
     case 'approche':
-      // la lueur glisse sur l'eau : un souffle grave qui monte, d'autant plus haut que la rareté l'est (hauteur)
+      // la lueur glisse sur l’eau : un souffle grave qui monte, d’autant plus haut que la rareté l’est (hauteur)
       souffle(c, 'lowpass', 500 + hauteur * 120, t, 0.9, 0.06);
       ton(c, 'sine', 220 * 2 ** (hauteur / 12), 440 * 2 ** (hauteur / 12), t, 0.9, 0.05);
       break;
     case 'revelation': {
-      // la créature se dessine : un accord qui s'élargit avec la rareté (hauteur = 0, 1, 2 ou 3)
+      // la créature se dessine : un accord qui s’élargit avec la rareté (hauteur = 0, 1, 2 ou 3)
       const notes = [523, 659, 784, 1047, 1319].slice(0, 2 + hauteur);
       notes.forEach((f, i) => ton(c, 'triangle', f, f, t + i * 0.06, 0.5 + hauteur * 0.15, 0.08));
       if (hauteur >= 2) souffle(c, 'bandpass', 5000, t + 0.1, 0.6, 0.05);

@@ -6,7 +6,7 @@
     "nom": "Givrelame",
     "speciale": {
       "nom": "Éclats de verglas",
-      "texte": "1,3 × ATQ à la cible et à l'ennemi de la même rangée dans l'autre colonne, et Ralentissement 2 tours aux deux.",
+      "texte": "1,3 × ATQ à la cible et à l’ennemi de la même rangée dans l’autre colonne, et Ralentissement 2 tours aux deux.",
       "cout": 100,
       "cible": "temperament",
       "effets": [
@@ -113,7 +113,7 @@
     "nom": "Hantelame",
     "speciale": {
       "nom": "Ronde des quatre épées",
-      "texte": "Marque 2 tours sur la cible et ses voisins, puis quatre frappes de 0,6 × ATQ, chacune sur l'ennemi Marqué qui a le moins de PV (à défaut, l'ennemi qui a le moins de PV).",
+      "texte": "Marque 2 tours sur la cible et ses voisins, puis quatre frappes de 0,6 × ATQ, chacune sur l’ennemi Marqué qui a le moins de PV (à défaut, l’ennemi qui a le moins de PV).",
       "cout": 100,
       "cible": "temperament",
       "effets": [
@@ -149,7 +149,7 @@
     "nom": "Bobineur",
     "speciale": {
       "nom": "Bobine relais",
-      "texte": "+50 d'énergie aux autres alliés et +15 % de VIT à toute l'équipe pendant 2 tours ; un arc frappe tous les ennemis de la colonne avant à 0,7 × ATQ.",
+      "texte": "+50 d’énergie aux autres alliés et +15 % de VIT à toute l’équipe pendant 2 tours ; un arc frappe tous les ennemis de la colonne avant à 0,7 × ATQ.",
       "cout": 100,
       "cible": "autres_allies",
       "effets": [
@@ -189,7 +189,7 @@
     "nom": "Fulgurex",
     "speciale": {
       "nom": "Grand circuit",
-      "texte": "+30 d'énergie aux autres alliés et +20 % de VIT à toute l'équipe pendant 3 tours ; chaque ennemi perd 30 d'énergie.",
+      "texte": "+30 d’énergie aux autres alliés et +20 % de VIT à toute l’équipe pendant 3 tours ; chaque ennemi perd 30 d’énergie.",
       "cout": 100,
       "cible": "autres_allies",
       "effets": [
@@ -355,7 +355,7 @@
     "nom": "Prismalance",
     "speciale": {
       "nom": "Lance réfractée",
-      "texte": "1,6 × ATQ à la cible ; la lance la traverse et frappe l'ennemi derrière elle à 1,0 × ATQ.",
+      "texte": "1,6 × ATQ à la cible ; la lance la traverse et frappe l’ennemi derrière elle à 1,0 × ATQ.",
       "cout": 100,
       "cible": "temperament",
       "effets": [
@@ -440,8 +440,8 @@
     "stade": 3,
     "nom": "Paladore",
     "speciale": {
-      "nom": "Égide d'or",
-      "texte": "Provocation 2 tours et −20 % de dégâts subis pendant 2 tours ; toute l'équipe reçoit un Bouclier de 15 % de leurs PV max.",
+      "nom": "Égide d’or",
+      "texte": "Provocation 2 tours et −20 % de dégâts subis pendant 2 tours ; toute l’équipe reçoit un Bouclier de 15 % de leurs PV max.",
       "cout": 100,
       "cible": "soi",
       "effets": [
@@ -476,7 +476,7 @@
     "nom": "Galoupe",
     "speciale": {
       "nom": "Traque",
-      "texte": "2,0 × ATQ sur l'ennemi qui a le moins de PV, Garde ignorée.",
+      "texte": "2,0 × ATQ sur l’ennemi qui a le moins de PV, Garde ignorée.",
       "cout": 100,
       "cible": "ennemi_moins_de_pv",
       "effets": [
@@ -494,7 +494,7 @@
     "nom": "Lycastre",
     "speciale": {
       "nom": "Hallali",
-      "texte": "2,0 × ATQ sur l'ennemi qui a le moins de PV, Garde ignorée ; tant qu'il met K.O., il bondit sur le suivant à 1,2 × ATQ, 3 bonds au plus.",
+      "texte": "2,0 × ATQ sur l’ennemi qui a le moins de PV, Garde ignorée ; tant qu’il met K.O., il bondit sur le suivant à 1,2 × ATQ, 3 bonds au plus.",
       "cout": 100,
       "cible": "ennemi_moins_de_pv",
       "effets": [
@@ -516,8 +516,8 @@
     "stade": 2,
     "nom": "Aigrelame",
     "speciale": {
-      "nom": "Vol d'escorte",
-      "texte": "les deux alliés qui ont la plus haute ATQ gagnent 30 d'énergie ; celui qui a la plus haute ATQ rejoue aussitôt.",
+      "nom": "Vol d’escorte",
+      "texte": "les deux alliés qui ont la plus haute ATQ gagnent 30 d’énergie ; celui qui a la plus haute ATQ rejoue aussitôt.",
       "cout": 50,
       "cible": "deux_allies_plus_forte_atq",
       "effets": [
@@ -545,7 +545,7 @@
     "nom": "Aquilor",
     "speciale": {
       "nom": "Ciel ouvert",
-      "texte": "+15 d'énergie aux autres alliés ; l'allié qui a la plus haute ATQ rejoue aussitôt avec +25 % d'ATQ pendant 2 tours, et l'ennemi qui a la plus haute ATQ subit 1,0 × ATQ.",
+      "texte": "+15 d’énergie aux autres alliés ; l’allié qui a la plus haute ATQ rejoue aussitôt avec +25 % d’ATQ pendant 2 tours, et l’ennemi qui a la plus haute ATQ subit 1,0 × ATQ.",
       "cout": 80,
       "cible": "autres_allies",
       "effets": [
@@ -587,8 +587,8 @@
     "stade": 2,
     "nom": "Cobrelame",
     "speciale": {
-      "nom": "Capuchon d'alerte",
-      "texte": "−20 % d'ATQ et −20 % de DEF pendant 2 tours à tous les ennemis de la colonne avant.",
+      "nom": "Capuchon d’alerte",
+      "texte": "−20 % d’ATQ et −20 % de DEF pendant 2 tours à tous les ennemis de la colonne avant.",
       "cout": 100,
       "cible": "colonne_avant_ennemie",
       "effets": [
@@ -613,8 +613,8 @@
     "stade": 3,
     "nom": "Nagacier",
     "speciale": {
-      "nom": "Crochets d'acier",
-      "texte": "la cible perd tout ce qui l'aide : ses bonus à durée limitée, ses statuts favorables (Régénération, Provocation, Riposte, Renvoi, Sursis), son Bouclier et 30 d'énergie, puis subit 1,6 × ATQ, −20 % d'ATQ pendant 2 tours et Ralentissement 1 tour.",
+      "nom": "Crochets d’acier",
+      "texte": "la cible perd tout ce qui l’aide : ses bonus à durée limitée, ses statuts favorables (Régénération, Provocation, Riposte, Renvoi, Sursis), son Bouclier et 30 d’énergie, puis subit 1,6 × ATQ, −20 % d’ATQ pendant 2 tours et Ralentissement 1 tour.",
       "cout": 100,
       "cible": "temperament",
       "effets": [
@@ -777,7 +777,7 @@
     "nom": "Draconcarmin",
     "speciale": {
       "nom": "Cœur de rubis",
-      "texte": "1,4 × ATQ et Étourdissement 1 tour à chacun : la cible et l'ennemi derrière elle ; Ralentissement 2 tours, sans dégâts, à leurs voisins.",
+      "texte": "1,4 × ATQ et Étourdissement 1 tour à chacun : la cible et l’ennemi derrière elle ; Ralentissement 2 tours, sans dégâts, à leurs voisins.",
       "cout": 100,
       "cible": "temperament",
       "effets": [
@@ -837,7 +837,7 @@
     "nom": "Quadrelame",
     "speciale": {
       "nom": "Tourbillon",
-      "texte": "0,9 × ATQ en croix, à la cible, à ses voisins et à l'ennemi derrière elle.",
+      "texte": "0,9 × ATQ en croix, à la cible, à ses voisins et à l’ennemi derrière elle.",
       "cout": 100,
       "cible": "temperament",
       "effets": [
@@ -924,7 +924,7 @@
     "nom": "Azurion",
     "speciale": {
       "nom": "Veille éternelle",
-      "texte": "soigne l'allié le plus blessé de 3,0 × ATQ et lui donne Sursis 3 tours : s'il devait tomber K.O., il reste à 1 PV et récupère 30 % de ses PV max, une fois.",
+      "texte": "soigne l’allié le plus blessé de 3,0 × ATQ et lui donne Sursis 3 tours : s’il devait tomber K.O., il reste à 1 PV et récupère 30 % de ses PV max, une fois.",
       "cout": 50,
       "cible": "allie_plus_blesse",
       "effets": [
@@ -947,7 +947,7 @@
     "nom": "Fauchemante",
     "speciale": {
       "nom": "Double faux",
-      "texte": "1,1 × ATQ à chacun des deux ennemis qui ont la plus haute ATQ, Garde et Provocation ignorées ; Étourdissement 1 tour à celui qui a la plus haute ATQ, Ralentissement 2 tours à l'autre.",
+      "texte": "1,1 × ATQ à chacun des deux ennemis qui ont la plus haute ATQ, Garde et Provocation ignorées ; Étourdissement 1 tour à celui qui a la plus haute ATQ, Ralentissement 2 tours à l’autre.",
       "cout": 100,
       "cible": "ennemi_plus_forte_atq",
       "effets": [
@@ -985,7 +985,7 @@
     "nom": "Mantarque",
     "speciale": {
       "nom": "Embuscade",
-      "texte": "Garde et Provocation ignorées pour ses deux frappes. Elle frappe l'ennemi qui a la plus haute ATQ : 1,6 × ATQ, Étourdissement 1 tour et Marque 2 tours ; puis l'ennemi de la colonne arrière qui a la plus haute ATQ, cible principale exclue (à défaut, l'autre ennemi qui a la plus haute ATQ), subit 0,8 × ATQ et Ralentissement 2 tours.",
+      "texte": "Garde et Provocation ignorées pour ses deux frappes. Elle frappe l’ennemi qui a la plus haute ATQ : 1,6 × ATQ, Étourdissement 1 tour et Marque 2 tours ; puis l’ennemi de la colonne arrière qui a la plus haute ATQ, cible principale exclue (à défaut, l’autre ennemi qui a la plus haute ATQ), subit 0,8 × ATQ et Ralentissement 2 tours.",
       "cout": 100,
       "cible": "ennemi_plus_forte_atq",
       "effets": [
@@ -1027,7 +1027,7 @@
     "stade": 2,
     "nom": "Dorsépine",
     "speciale": {
-      "nom": "Dos d'épines",
+      "nom": "Dos d’épines",
       "texte": "+30 % de DEF pendant 3 tours, Provocation 2 tours, et Renvoi 3 tours : il renvoie 20 % des dégâts de contact subis.",
       "cout": 100,
       "cible": "soi",
@@ -1058,7 +1058,7 @@
     "nom": "Bastiosaure",
     "speciale": {
       "nom": "Bastion vivant",
-      "texte": "Provocation 2 tours ; lui et l'allié derrière lui gagnent +40 % de DEF pendant 3 tours et Régénération 3 tours ; lui seul prend aussi Renvoi 3 tours (20 %).",
+      "texte": "Provocation 2 tours ; lui et l’allié derrière lui gagnent +40 % de DEF pendant 3 tours et Régénération 3 tours ; lui seul prend aussi Renvoi 3 tours (20 %).",
       "cout": 100,
       "cible": "soi",
       "effets": [

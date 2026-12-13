@@ -1,5 +1,5 @@
 /**
- * Découpe d'une planche en cases égales, puis nettoyage de chaque case.
+ * Découpe d’une planche en cases égales, puis nettoyage de chaque case.
  * La planche de casting du bestiaire fait 6 colonnes sur 4 rangées : une rangée par lot.
  */
 import { creerImage, type Image } from './image';
@@ -14,7 +14,7 @@ export function rogner(image: Image, x0: number, y0: number, largeur: number, ha
   return sortie;
 }
 
-/** Les cases d'une planche, dans l'ordre de lecture. */
+/** Les cases d’une planche, dans l’ordre de lecture. */
 export function couperPlanche(image: Image, colonnes: number, rangees: number): Image[] {
   const cases: Image[] = [];
   for (let r = 0; r < rangees; r++) {
@@ -47,7 +47,7 @@ export function nettoyerPlanche(
     let opaques = 0;
     const d = cellule.rgba;
     for (let k = 0; k < d.length; k += 4) {
-      // les traits magenta d'une grille oubliée ne comptent pas comme un dessin
+      // les traits magenta d’une grille oubliée ne comptent pas comme un dessin
       const magenta = d[k]! >= 200 && d[k + 2]! >= 200 && d[k + 1]! <= 90;
       if (d[k + 3]! >= 16 && !magenta) opaques += 1;
     }

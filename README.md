@@ -28,7 +28,7 @@ Le plan du jeu fait référence : <https://claude.ai/artifact/LRS98TsnQCakmEjjUo
 | Combat | Échap : passer à l'issue · Espace : vitesse (×2 dès l'étape 1-3) |
 | Équipe | flèches et Entrée : placer · C : choisir dans le Registre |
 | Appel | A : un Appel · D : dix Appels · Échap : tout révéler · T : taux · P : Phare d'élément |
-| Registre | flèches, Entrée : fiche · E : éveiller · O : évoluer · B : breloque · V : apparence · Tab : filtres |
+| Registre | flèches, Entrée : fiche · E : éveiller · G : évoluer (grandir) · B : breloque · V : apparence · Tab : filtres |
 
 Les sons sont fabriqués par le navigateur (aucun fichier audio) ; il n'y a pas de musique.
 

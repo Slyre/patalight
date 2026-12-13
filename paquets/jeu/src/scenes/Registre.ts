@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { APPEL, BONUS_PAR_PALIER, BRELOQUES, breloquesLibres, porterBreloque, TOUTES_LES_BRELOQUES, type Breloque, choisirLApparence, EVOLUTION, evoluer, manquePourEvoluer, eclatsJusquACinq, eveillerDansLaPartie, peutEveiller, remplirLaReserve, type Rarete } from '@patalight/coeur';
 import { creatures, equilibrage, type CreatureDeDonnees } from '@patalight/donnees';
 import { apparenceDe, coutDeLaSpeciale, eveilDe, texteDeLaSpeciale, texteDuPassif, statsDansLaPartie, cleVisuelle, formeDe, nomDansLaPartie, nomDeLaSpeciale, stadeDeLaPartie } from '../creatures';
-import { affichage } from '../echelle';
+import { affichage, net, netDans } from '../echelle';
 import { etat } from '../etat';
 import { breloquesOuvertes } from '../deblocages';
 import { sauver } from '../persistance';
@@ -17,9 +17,9 @@ import { eteindre } from '../silhouette';
 
 /**
  * Le Registre (sections 4.10, 7.1 et 7.3) : la collection. Une créature
- * inconnue apparaît en silhouette noire, lueur allumée : on sait ce qu'il
+ * inconnue apparaît en silhouette noire, lueur allumée : on sait ce qu’il
  * reste à trouver sans le voir. Un appui sur une créature connue fait glisser
- * sa fiche par-dessus l'écran : stats à la Flamme et à l'Éveil, talents, Éveil.
+ * sa fiche par-dessus l’écran : stats à la Flamme et à l’Éveil, talents, Éveil.
  */
 
 const NOM: Record<string, string> = { braise: 'Braise', onde: 'Onde', seve: 'Sève', foudre: 'Foudre', follets: 'Follets', mechas: 'Méchas', ombres: 'Ombres' };
@@ -40,7 +40,7 @@ const phrase = (t: string) => {
 };
 
 /**
- * La silhouette d'une créature inconnue : tout est noir de nuit, sauf sa lueur
+ * La silhouette d’une créature inconnue : tout est noir de nuit, sauf sa lueur
  * (les pixels clairs et colorés : flamme, noyau, cristaux), qui reste allumée.
  */
 export function silhouette(scene: Phaser.Scene, id: string, element: string): string {
@@ -81,13 +81,13 @@ export class Registre extends Phaser.Scene {
     super('registre');
   }
 
-  /** Une créature à montrer en arrivant (la flèche d'Éveil de l'Équipe). */
+  /** Une créature à montrer en arrivant (la flèche d’Éveil de l’Équipe). */
   private ouvrirSur?: string;
-  /** Le sprite de la vitrine de la fiche ouverte (l'évolution le fait grandir). */
+  /** Le sprite de la vitrine de la fiche ouverte (l’évolution le fait grandir). */
   private vitrine?: Phaser.GameObjects.Sprite;
-  /** Vrai pendant le fondu d'une évolution. */
+  /** Vrai pendant le fondu d’une évolution. */
   private evolutionEnCours = false;
-  /** Ouvert depuis l'Équipe pour choisir (section 7.1) : seules les créatures possédées, et un choix renvoie à l'Équipe. */
+  /** Ouvert depuis l’Équipe pour choisir (section 7.1) : seules les créatures possédées, et un choix renvoie à l’Équipe. */
   private choisir = false;
 
   init(donnees?: { fiche?: string; choisir?: boolean }): void {
@@ -126,7 +126,7 @@ export class Registre extends Phaser.Scene {
     // les paliers : en pied de la grille (le bandeau du haut appartient aux onglets)
     this.palierTexte = texte(this, GRILLE.x + 14, GRILLE.y + GRILLE.h - 12, '', { couleur: C.parchemin[1]!, police: 'etiquette' }, [0, 0.5]).setDepth(1002);
     this.palierTexte.setStyle({ wordWrap: { width: GRILLE.l - 28 }, maxLines: 2 });
-    texte(this, GRILLE.x + 14, GRILLE.y + GRILLE.h - 26, this.choisir ? 'Choisis une créature pour l’Équipe : appui ou Entrée · Échap : retour sans choisir' : `Clavier : flèches, Entrée, E Éveil, O évoluer, ${breloquesOuvertes(etat.partie.franchies) ? 'B breloque, ' : ''}V apparence, Tab filtres, Page · ` + AIDE_ONGLETS, { couleur: this.choisir ? C.foudre[4]! : C.parchemin[1]!, police: 'etiquette' }, [0, 0.5]).setDepth(1002);
+    texte(this, GRILLE.x + 14, GRILLE.y + GRILLE.h - 26, this.choisir ? 'Choisis une créature pour l’Équipe : appui ou Entrée · Échap : retour sans choisir' : `Clavier : flèches, Entrée, E Éveil, G évoluer, ${breloquesOuvertes(etat.partie.franchies) ? 'B breloque, ' : ''}V apparence, Tab filtres, Page · ` + AIDE_ONGLETS, { couleur: this.choisir ? C.foudre[4]! : C.parchemin[1]!, police: 'etiquette' }, [0, 0.5]).setDepth(1002);
 
     panneau(this, GRILLE.x, GRILLE.y - 24, GRILLE.l, GRILLE.h + 24, 'panneau-grand');
     FILTRES.forEach((f, i) => {
@@ -151,6 +151,16 @@ export class Registre extends Phaser.Scene {
       this.ouvrirLaFiche(this.ouvrirSur);
       return;
     }
+    // sans créature demandée : la première connue s'ouvre et prend le focus (audit D43 : la moitié droite restait vide)
+    if (!this.choisir) {
+      const i = this.visibles.findIndex((c) => etat.partie.collection[c.id]);
+      if (i >= 0) {
+        this.focus = i;
+        this.page = Math.floor(i / PAR_PAGE);
+        this.dessinerGrille();
+        this.ouvrirLaFiche(this.visibles[i]!.id, false);
+      }
+    }
     direAuLecteur(this.choisir ? `Registre, pour choisir : ${this.visibles.length} créatures à toi. Flèches puis Entrée pour la montrer dans l’Équipe, Échap pour revenir.` : `Registre. ${this.compteur.text} créatures. ${this.palierTexte.text}`);
   }
 
@@ -166,7 +176,7 @@ export class Registre extends Phaser.Scene {
     quitterVers(this, cle, donnees);
   }
 
-  /** En mode « choisir » : la créature retenue est montrée dans l'Équipe, sa tuile en vue et prête à placer. */
+  /** En mode « choisir » : la créature retenue est montrée dans l’Équipe, sa tuile en vue et prête à placer. */
   private retenir(id: string): void {
     direAuLecteur(`${creatures.find((c) => c.id === id)!.nom} : retour à l’Équipe.`);
     this.aller('equipe', { montrer: id });
@@ -263,9 +273,9 @@ export class Registre extends Phaser.Scene {
     // B : la breloque suivante
     if (e.key.toLowerCase() === 'b' && !e.repeat && !breloquesOuvertes(etat.partie.franchies)) return murmurer(this, 'Les breloques s’ouvrent après l’étape 2-10, le deuxième Gardien.');
     if (e.key.toLowerCase() === 'b' && !e.repeat && this.ficheOuverte) return this.changerDeBreloque(this.ficheOuverte);
-    // O : l'évolution, si la Flamme et les Cœurs la permettent
-    if (e.key.toLowerCase() === 'o' && !e.repeat && this.ficheOuverte) return this.evoluer(this.ficheOuverte);
-    // V : l'apparence suivante parmi l'ordinaire et les variantes trouvées
+    // O : l’évolution, si la Flamme et les Cœurs la permettent
+    if (e.key.toLowerCase() === 'g' && !e.repeat && this.ficheOuverte) return this.evoluer(this.ficheOuverte);
+    // V : l’apparence suivante parmi l’ordinaire et les variantes trouvées
     if (e.key.toLowerCase() === 'v' && !e.repeat && this.ficheOuverte) return this.apparenceSuivante(this.ficheOuverte);
     // Tab : filtre suivant, Maj+Tab : précédent (F reste la Flamme ailleurs) ; Page↑ / Page↓ : pages
     if (e.key === 'Tab' && !e.repeat && !e.altKey) {
@@ -340,7 +350,7 @@ export class Registre extends Phaser.Scene {
     });
   }
 
-  /** La fiche glisse depuis la droite par-dessus l'écran (section 7.2). */
+  /** La fiche glisse depuis la droite par-dessus l’écran (section 7.2). */
   private ouvrirLaFiche(id: string, glisser = true): void {
     const deja = !!this.ficheOuverte;
     this.fiche.forEach((o) => o.destroy());
@@ -364,26 +374,26 @@ export class Registre extends Phaser.Scene {
     fermer.monterAu(P + 4);
     this.boutonsFiche.push(fermer);
 
-    // la vitrine : le sprite à l'échelle 2, qui joue sa boucle de repos
+    // la vitrine : le sprite à l’échelle 2, qui joue sa boucle de repos
     const pieds = FICHE.y + 112;
-    // sa forme du moment (étape T) : une forme plus grande se réduit pour tenir entre les apparences et l'évolution
+    // sa forme du moment (étape T) : une forme plus grande se réduit pour tenir entre les apparences et l’évolution
     const stade = stadeDeLaPartie(etat.partie, id);
     const cle = cleVisuelle(etat.partie, id);
-    const ech = Math.min(2, 100 / HAUTEUR[cle]!, 92 / LARGEUR[cle]!);
+    const ech = netDans(Math.min(2, 100 / HAUTEUR[cle]!, 92 / LARGEUR[cle]!));
     ajouter(this.add.image(cx, pieds, ombre(this, Math.max(20, Math.min(46, Math.round(LARGEUR[cle]! * ech * 0.7))))).setAlpha(0.8).setDepth(P + 1));
     const s = ajouter(this.add.sprite(cx, pieds, `creature-${cle}`).setOrigin(0.5, 112 / 128).setScale(ech).setDepth(P + 2));
-    // dans l'apparence choisie : ordinaire, Autre-lueur ou Prisme (section 4.9)
+    // dans l’apparence choisie : ordinaire, Autre-lueur ou Prisme (section 4.9)
     if (habiller(s, cle, apparenceDe(etat.partie, id), aSonRepos(this, cle), 0)) faireCligner(s, cle, 0);
     this.vitrine = s;
     ajouter(texte(this, cx, FICHE.y + 124, nomDansLaPartie(etat.partie, d), { couleur: C.parchemin[2]!, police: 'titre' }, [0.5, 0.5]).setDepth(P + 2));
-    // l'évolution, en colonne à droite de la vitrine : le stade, ce qu'il faut pour le suivant, le bouton
+    // l’évolution, en colonne à droite de la vitrine : le stade, ce qu’il faut pour le suivant, le bouton
     const xE = x0 + l;
     ajouter(texte(this, xE, FICHE.y + 36, `Stade ${stade} / 3`, { couleur: C.foudre[4]!, police: 'etiquette' }, [1, 0.5]).setDepth(P + 2));
     const nbCoeurs = ajouter(texte(this, xE, FICHE.y + 48, `${etat.partie.coeurs ?? 0} Cœur${(etat.partie.coeurs ?? 0) > 1 ? 's' : ''}`, { couleur: C.parchemin[2]!, police: 'etiquette' }, [1, 0.5]).setDepth(P + 2));
-    ajouter(this.add.image(Math.round(xE - nbCoeurs.width - 7), FICHE.y + 48, 'coeur-de-lueur').setScale(0.5).setDepth(P + 2));
+    ajouter(this.add.image(Math.round(xE - nbCoeurs.width - 7), FICHE.y + 48, 'coeur-de-lueur').setScale(net(0.5)).setDepth(P + 2));
     const manque = manquePourEvoluer(etat.partie, id, (k) => !!formeDe(id, k));
     if (manque === null) {
-      const b = new Bouton(this, xE - 62, FICHE.y + 58, 62, 16, 'Évoluer (O)', () => this.evoluer(id), 'petit', 'etiquette');
+      const b = new Bouton(this, xE - 62, FICHE.y + 58, 62, 16, 'Évoluer (G)', () => this.evoluer(id), 'petit', 'etiquette');
       b.monterAu(P + 3);
       this.boutonsFiche.push(b);
     } else if (manque !== 'fini' && manque !== 'inconnue') {
@@ -394,12 +404,12 @@ export class Registre extends Phaser.Scene {
     }
     ajouter(texte(this, cx, FICHE.y + 140, `${NOM_DE_RARETE[d.rarete as Rarete]} · ${NOM[d.element]} · ${NOM[d.famille]} · ${NOM_ROLE[d.role]}, ${d.portee === 'contact' ? 'au contact' : 'à distance'}`, { couleur: COULEUR_DE_RARETE[d.rarete as Rarete], police: 'etiquette' }, [0.5, 0.5]).setDepth(P + 2));
 
-    // l'Éveil : cinq étoiles, les Éclats, le bouton
+    // l’Éveil : cinq étoiles, les Éclats, le bouton
     const eveil = possede.eveil;
     ajouter(texte(this, x0, FICHE.y + 156, 'Éveil', { couleur: eveil > 0 ? C.foudre[4]! : C.parchemin[1]!, police: 'nom' }, [0, 0.5]).setDepth(P + 2));
-    // les cinq étoiles d'Éveil, en 9 × 9 sur la grille du jeu
+    // les cinq étoiles d’Éveil, en 9 × 9 sur la grille du jeu
     ajouter(etoiles(this, x0 + 34, FICHE.y + 152, eveil, 5, P + 2, true));
-    const reste = eveil >= APPEL.coutEveil.length ? 'complet' : `${possede.eclats} / ${APPEL.coutEveil[eveil]} Éclats pour l’étoile ${eveil + 1}`;
+    const reste = eveil >= APPEL.coutEveil.length ? 'complet' : `${possede.eclats} Éclats (${APPEL.coutEveil[eveil]} pour l’étoile ${eveil + 1})`;
     ajouter(texte(this, x0 + l, FICHE.y + 156, reste, { couleur: C.parchemin[1]!, police: 'etiquette' }, [1, 0.5]).setDepth(P + 2));
     if (peutEveiller(possede)) {
       const b = new Bouton(this, x0 + l - 72, FICHE.y + 163, 72, 16, 'Éveiller (E)', () => this.eveiller(id), 'petit', 'etiquette');
@@ -413,13 +423,13 @@ export class Registre extends Phaser.Scene {
       ajouter(texte(this, x0, FICHE.y + 171, 'Éveil complet : les doublons donnent de la Cire', { couleur: C.parchemin[1]!, police: 'etiquette' }, [0, 0.5]).setDepth(P + 2));
     }
 
-    // les stats, à la Flamme et à l'Éveil
+    // les stats, à la Flamme et à l’Éveil
     ajouter(filet(this, x0, FICHE.y + 182, l).setDepth(P + 1));
     const st = statsDansLaPartie(etat.partie, d);
     ajouter(texte(this, cx, FICHE.y + 191, `Stats à la Flamme ${etat.partie.flamme}${eveil > 0 ? `, Éveil ${eveil}` : ''}${possede.breloque === 'verre' || possede.breloque === 'ressort' ? ', breloque' : ''}`, { couleur: C.parchemin[1]!, police: 'etiquette' }, [0.5, 0.5]).setDepth(P + 2));
     ([['stat-pv', st.pv], ['stat-atq', st.atq], ['stat-def', st.def], ['stat-vit', st.vit]] as const).forEach(([icone, v], k) => {
       const sx = x0 + 8 + k * Math.round(l / 4);
-      ajouter(this.add.image(sx + 4, FICHE.y + 204, icone).setScale(0.55).setDepth(P + 2));
+      ajouter(this.add.image(sx + 4, FICHE.y + 204, icone).setScale(net(0.55)).setDepth(P + 2));
       ajouter(texte(this, sx + 12, FICHE.y + 204, compact(Math.round(v)), { couleur: C.parchemin[2]!, police: 'petitchiffre' }, [0, 0.5]).setDepth(P + 2));
     });
 
@@ -437,11 +447,11 @@ export class Registre extends Phaser.Scene {
       // les talents se serrent de 2 px quand la breloque doit tenir dessous
       y += (breloquesOuvertes(etat.partie.franchies) ? 11 : 13) + corps.height;
     }
-    // la breloque (étape U), une fois le deuxième Gardien vaincu : celle qu'elle porte, et B pour en changer
+    // la breloque (étape U), une fois le deuxième Gardien vaincu : celle qu’elle porte, et B pour en changer
     if (breloquesOuvertes(etat.partie.franchies)) {
       const b = possede.breloque;
       ajouter(filet(this, x0, y + 1, l).setDepth(P + 1));
-      if (b) ajouter(this.add.image(x0 + 6, y + 12, `breloque-${b}`).setScale(0.5).setDepth(P + 2));
+      if (b) ajouter(this.add.image(x0 + 6, y + 12, `breloque-${b}`).setScale(net(0.5)).setDepth(P + 2));
       const xb = b ? x0 + 15 : x0;
       ajouter(texte(this, xb, y + 5, `Breloque · ${b ? BRELOQUES[b].nom : 'aucune'}`, { couleur: C.braise[4]!, police: 'etiquette' }).setDepth(P + 2));
       ajouter(texte(this, xb, y + 14, b ? BRELOQUES[b].texte : this.breloquesAChoisir(id).length > 1 ? 'Choisis-en une parmi les tiennes.' : 'Les Gardiens et le défi de la semaine en donnent.', { couleur: C.parchemin[2]!, police: 'etiquette' }).setDepth(P + 2));
@@ -451,8 +461,8 @@ export class Registre extends Phaser.Scene {
         this.boutonsFiche.push(bb);
       }
     }
-    // l'apparence : l'ordinaire et chaque variante trouvée, au choix (section 4.9) ; en colonne à gauche de la vitrine,
-    // le bouton de l'apparence portée reste enfoncé
+    // l’apparence : l’ordinaire et chaque variante trouvée, au choix (section 4.9) ; en colonne à gauche de la vitrine,
+    // le bouton de l’apparence portée reste enfoncé
     const choix = this.apparences(id);
     if (choix.length > 1) {
       const actuelle = apparenceDe(etat.partie, id);
@@ -462,7 +472,7 @@ export class Registre extends Phaser.Scene {
         const b = new Bouton(this, x0 + 6, yB, 62, 16, NOM_D_APPARENCE[a], () => this.choisirApparence(id, a), a === actuelle ? 'sombre' : 'petit', 'etiquette');
         b.monterAu(P + 3);
         this.boutonsFiche.push(b);
-        // l'apparence portée : une gemme d'or devant son bouton, en plus du bouton enfoncé
+        // l’apparence portée : une gemme d’or devant son bouton, en plus du bouton enfoncé
         if (a === actuelle) ajouter(this.add.rectangle(x0 + 1, yB + 8, 3, 3, hex(C.foudre[3]!)).setDepth(P + 3));
       });
     }
@@ -476,13 +486,13 @@ export class Registre extends Phaser.Scene {
     }
   }
 
-  /** Les choix de breloque d'une créature : aucune, celle qu'elle porte, et chaque sorte dont un exemplaire est libre. */
+  /** Les choix de breloque d’une créature : aucune, celle qu’elle porte, et chaque sorte dont un exemplaire est libre. */
   private breloquesAChoisir(id: string): (Breloque | null)[] {
     const portee = etat.partie.collection[id]?.breloque;
     return [null, ...TOUTES_LES_BRELOQUES.filter((b) => b === portee || breloquesLibres(etat.partie, b) > 0)];
   }
 
-  /** B : la breloque suivante parmi les choix, puis aucune ; l'exemplaire quitte son ancienne place. */
+  /** B : la breloque suivante parmi les choix, puis aucune ; l’exemplaire quitte son ancienne place. */
   private changerDeBreloque(id: string): void {
     if (!breloquesOuvertes(etat.partie.franchies)) return;
     const choix = this.breloquesAChoisir(id);
@@ -497,19 +507,19 @@ export class Registre extends Phaser.Scene {
     direAuLecteur(suivante ? `${nomDansLaPartie(etat.partie, d)} porte ${BRELOQUES[suivante].nom} : ${BRELOQUES[suivante].texte}` : `${nomDansLaPartie(etat.partie, d)} ne porte plus de breloque.`);
   }
 
-  /** Ce que dit le lecteur d'écran de l'évolution, à la fin de la fiche. */
+  /** Ce que dit le lecteur d’écran de l’évolution, à la fin de la fiche. */
   private phraseDEvolution(id: string): string {
     const m = manquePourEvoluer(etat.partie, id, (k) => !!formeDe(id, k));
     const coeurs = etat.partie.coeurs ?? 0;
-    if (m === null) return ` Évolution possible : touche O. ${coeurs} Cœurs de lueur.`;
+    if (m === null) return ` Évolution possible : touche G. ${coeurs} Cœurs de lueur.`;
     if (m === 'fini' || m === 'inconnue') return '';
     const suivant = (stadeDeLaPartie(etat.partie, id) + 1) as 2 | 3;
     return ` Stade ${suivant} : Flamme ${EVOLUTION[suivant].flamme} et ${EVOLUTION[suivant].coeurs} Cœurs de lueur ; tu as la Flamme ${etat.partie.flamme} et ${coeurs} Cœur${coeurs > 1 ? 's' : ''}.${m.coeurs ? ' Les Cœurs viennent de la Réserve, un toutes les deux heures, et des premières victoires.' : ''}`;
   }
 
-  /** L'évolution (Bestiaire) : la lueur passe au blanc, la créature grandit et prend sa nouvelle forme. */
+  /** L’évolution (Bestiaire) : la lueur passe au blanc, la créature grandit et prend sa nouvelle forme. */
   private evoluer(id: string): void {
-    // une seule évolution à la fois : pendant le fondu, ni la touche O ni l'ancien bouton ne relancent
+    // une seule évolution à la fois : pendant le fondu, ni la touche G ni l’ancien bouton ne relancent
     if (this.evolutionEnCours) return;
     const d = creatures.find((c) => c.id === id)!;
     const existe = (k: 2 | 3) => !!formeDe(id, k);
@@ -531,13 +541,13 @@ export class Registre extends Phaser.Scene {
       const nouvelle = stade === 3 ? `Son Apogée, ${nomDeLaSpeciale(d, stade)}, remplace sa spéciale.` : `${nomDeLaSpeciale(d, stade)} remplace sa spéciale.`;
       direAuLecteur(`${avant} évolue : voici ${apres}, stade ${stade}. ${nouvelle}`);
     };
-    // la nouvelle forme paraît (la fiche a pu être fermée pendant l'animation : on ne la rouvre pas)
+    // la nouvelle forme paraît (la fiche a pu être fermée pendant l’animation : on ne la rouvre pas)
     const paraitre = (): Phaser.GameObjects.Sprite | undefined => {
       if (this.ficheOuverte === id) this.ouvrirLaFiche(id, false);
       this.dessinerGrille();
       return this.ficheOuverte === id ? this.vitrine : undefined;
     };
-    // l'animation de l'évolution se crée à la première fois (le Registre ne passe pas par le combat)
+    // l’animation de l’évolution se crée à la première fois (le Registre ne passe pas par le combat)
     if (!this.anims.exists('fx-evolution') && this.textures.exists('fx-evolution')) {
       this.anims.create({ key: 'fx-evolution', frames: this.anims.generateFrameNumbers('fx-evolution', { start: 0, end: 11 }), frameRate: 12 });
       this.textures.get('fx-evolution').setFilter(Phaser.Textures.FilterMode.LINEAR);
@@ -548,8 +558,8 @@ export class Registre extends Phaser.Scene {
       dire();
       return;
     }
-    // l'évolution (étape 46) : la lumière tourne et blanchit autour de la créature, qui blanchit et grandit ;
-    // au plus fort de l'éclair (image 7), la nouvelle forme paraît, encore blanche, puis prend ses couleurs
+    // l’évolution (étape 46) : la lumière tourne et blanchit autour de la créature, qui blanchit et grandit ;
+    // au plus fort de l’éclair (image 7), la nouvelle forme paraît, encore blanche, puis prend ses couleurs
     const pieds = ancienne.y;
     const fx = this.add.sprite(ancienne.x, pieds + 4, 'fx-evolution', 0).setOrigin(0.5, 0.86).setScale(1.15).setDepth(1150).setBlendMode(Phaser.BlendModes.ADD);
     fx.once('animationcomplete', () => fx.destroy());
@@ -558,7 +568,9 @@ export class Registre extends Phaser.Scene {
     ancienne.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
     this.tweens.add({ targets: ancienne, scale: ancienne.scale * 1.15, duration: pic, ease: 'Quad.easeIn' });
     this.time.delayedCall(pic, () => {
-      this.cameras.main.flash(180, 255, 250, 230);
+      // l’éclair reste sur la créature (audit D15 : l’écran entier blanchissait)
+      const eclat = this.add.circle(ancienne.x, pieds - 46, 70, 0xfffae6, 0.85).setDepth(1149).setBlendMode(Phaser.BlendModes.ADD);
+      this.tweens.add({ targets: eclat, alpha: 0, scale: 1.3, duration: 260, ease: 'Quad.easeOut', onComplete: () => eclat.destroy() });
       const nouvelle = paraitre();
       if (nouvelle) {
         nouvelle.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
@@ -566,11 +578,11 @@ export class Registre extends Phaser.Scene {
       }
       dire();
     });
-    // une seule évolution à la fois, jusqu'à la fin de la lumière
+    // une seule évolution à la fois, jusqu’à la fin de la lumière
     this.time.delayedCall(1000, () => (this.evolutionEnCours = false));
   }
 
-  /** L'ordinaire, puis les variantes trouvées, dans l'ordre du plan. */
+  /** L’ordinaire, puis les variantes trouvées, dans l’ordre du plan. */
   private apparences(id: string): Apparence[] {
     const v = etat.partie.collection[id]?.variantes ?? [];
     return ['ordinaire', ...(['autre-lueur', 'prisme'] as const).filter((a) => v.includes(a))];

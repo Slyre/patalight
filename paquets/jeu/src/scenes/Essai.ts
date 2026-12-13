@@ -3,13 +3,13 @@ import Phaser from 'phaser';
 import { cadrer } from './commun';
 
 /**
- * Scène d'essai du jalon 0. Elle ne fait pas partie du jeu : elle vérifie le
- * socle d'affichage avant qu'on pose quoi que ce soit dessus.
+ * Scène d’essai du jalon 0. Elle ne fait pas partie du jeu : elle vérifie le
+ * socle d’affichage avant qu’on pose quoi que ce soit dessus.
  *
  *  - la palette Veille 48 ;
- *  - une mire de netteté : damier, traits et escalier d'un pixel ;
+ *  - une mire de netteté : damier, traits et escalier d’un pixel ;
  *  - trois sprites du bestiaire sur leur toile de 128 et sa zone de 96 : en combat
- *    à l'échelle 1 des deux côtés (l'adversaire retourné), et en vedette à l'échelle 2 ;
+ *    à l’échelle 1 des deux côtés (l’adversaire retourné), et en vedette à l’échelle 2 ;
  *  - une boucle de repos par calques, 12 images à 110 ms, sans rien redessiner.
  */
 
@@ -27,7 +27,7 @@ export class Essai extends Phaser.Scene {
   }
 
   preload(): void {
-    // trois sprites du bestiaire, pixelisés par l'outil depuis la planche propre de Gemini
+    // trois sprites du bestiaire, pixelisés par l’outil depuis la planche propre de Gemini
     for (const n of ['n02', 'n16', 'n04']) this.load.image(n, `essai/${n}.png`);
   }
 
@@ -37,7 +37,7 @@ export class Essai extends Phaser.Scene {
     this.dessinerMire(104, 16);
     this.animerLaVeilleuse(128, 92);
 
-    // le sol du combat : la ligne de sol des sprites (y = 112 sur leur toile de 128) s'y pose
+    // le sol du combat : la ligne de sol des sprites (y = 112 sur leur toile de 128) s’y pose
     const SOL = 268;
     const sol = this.add.graphics();
     sol.fillStyle(nombre(rampe(veille48, 'nuit').couleurs[2]!), 1);
@@ -45,11 +45,11 @@ export class Essai extends Phaser.Scene {
     sol.fillStyle(nombre(rampe(veille48, 'nuit').couleurs[3]!), 1);
     sol.fillRect(0, SOL, 640, 1);
 
-    // en combat, à l'échelle 1 : l'adversaire à gauche, ton équipe à droite ; en vedette, à l'échelle 2
+    // en combat, à l’échelle 1 : l’adversaire à gauche, ton équipe à droite ; en vedette, à l’échelle 2
     this.dessinerToile(8, SOL - 112, 1);
     this.dessinerToile(152, SOL - 112, 1);
     this.dessinerToile(352, SOL - 224, 2);
-    // l'adversaire, à gauche, regarde vers la droite : il est retourné ; ton équipe regarde vers la gauche
+    // l’adversaire, à gauche, regarde vers la droite : il est retourné ; ton équipe regarde vers la gauche
     this.add.image(8, SOL - 112, 'n02').setOrigin(0, 0).setFlipX(true);
     this.add.image(152, SOL - 112, 'n16').setOrigin(0, 0);
     this.add.image(352, SOL - 224, 'n04').setOrigin(0, 0).setScale(2);
@@ -82,7 +82,7 @@ export class Essai extends Phaser.Scene {
     this.creerCalque('mire', 216, 48, (poser) => {
       for (let j = 0; j < 48; j++) {
         for (let i = 0; i < 48; i++) {
-          if ((i + j) % 2 === 0) poser(i, j, clair); // damier d'un pixel
+          if ((i + j) % 2 === 0) poser(i, j, clair); // damier d’un pixel
           if (i % 2 === 0) poser(56 + i, j, clair); // traits verticaux
           if (j % 2 === 0) poser(112 + i, j, clair); // traits horizontaux
           if (i === j || i === j + 1) poser(168 + i, j, clair); // escalier
@@ -93,9 +93,9 @@ export class Essai extends Phaser.Scene {
   }
 
   /**
-   * Une petite créature d'essai en cinq calques, animée comme le seront les
-   * vraies : respiration d'un pixel, balancement de la lanterne, pulsation de
-   * la lueur sur trois niveaux. C'est un être vivant : pas d'yeux, son visage
+   * Une petite créature d’essai en cinq calques, animée comme le seront les
+   * vraies : respiration d’un pixel, balancement de la lanterne, pulsation de
+   * la lueur sur trois niveaux. C’est un être vivant : pas d’yeux, son visage
    * est une lueur sous une capuche, qui pulse avec celle de la lanterne.
    */
   private animerLaVeilleuse(x: number, y: number): void {
@@ -130,7 +130,7 @@ export class Essai extends Phaser.Scene {
         if (niveau === 2) for (let j = 2; j < 6; j++) for (let i = 2; i < 4; i++) poser(i, j, '#ffffff');
       }, false);
     });
-    // la capuche couvre le haut du corps ; dessous, le visage n'est qu'une lueur, sans aucun trait
+    // la capuche couvre le haut du corps ; dessous, le visage n’est qu’une lueur, sans aucun trait
     this.creerCalque('veilleuse-capuche', 40, 22, (poser) => {
       ellipse(poser, 19.5, 17, 16.4, 16, (i, j) => (j > 15 ? undefined : pierre[i + j < 18 ? 2 : 1]!));
     });

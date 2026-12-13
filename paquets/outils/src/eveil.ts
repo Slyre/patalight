@@ -4,9 +4,9 @@ import { renforcerLaSpeciale, renforcerLePassif } from '../../jeu/src/creatures'
 import { former } from './simuler';
 
 /**
- * Ce que vaut un renfort d'Éveil (section 4.10), créature par créature : les
+ * Ce que vaut un renfort d’Éveil (section 4.10), créature par créature : les
  * mêmes combats tirés au hasard sont joués deux fois, la créature avec et sans
- * son renfort (passif à ★1, ou spéciale à ★3), stats inchangées. L'écart de
+ * son renfort (passif à ★1, ou spéciale à ★3), stats inchangées. L’écart de
  * taux de victoire mesure le renfort seul.
  */
 export interface LigneDEveil {
@@ -15,17 +15,17 @@ export interface LigneDEveil {
   sans: number;
   avec: number;
   ecart: number;
-  /** Combats dont l'issue change (gagnés seulement avec, perdus seulement avec). */
+  /** Combats dont l’issue change (gagnés seulement avec, perdus seulement avec). */
   gagnes: number;
   perdus: number;
-  /** Demi-largeur de l'intervalle à 95 % sur l'écart (combats appariés, à la McNemar). */
+  /** Demi-largeur de l’intervalle à 95 % sur l’écart (combats appariés, à la McNemar). */
   marge: number;
 }
 
 /**
  * Pose la créature à sa place naturelle : devant au milieu pour un Rempart ou
  * une créature de contact, derrière un allié sinon (Épines, Four vivant, Vent
- * arrière et Veille bleue ne jouent qu'à leur place). On échange avec qui y était.
+ * arrière et Veille bleue ne jouent qu’à leur place). On échange avec qui y était.
  */
 function aSaPlace(equipe: Placement[], id: string): Placement[] {
   const moi = equipe.find((p) => p.fiche.id === id)!;
@@ -87,7 +87,7 @@ export function mesurerLesRenforts(quoi: 'passif' | 'speciale', combats: number,
 export function rapportDesRenforts(lignes: LigneDEveil[], quoi: string): string {
   const pc = (v: number) => `${(v * 100).toFixed(1)} %`;
   return [
-    `Renfort ${quoi} : taux de victoire de l'équipe sans et avec, mêmes combats (± : intervalle à 95 %)`,
+    `Renfort ${quoi} : taux de victoire de l’équipe sans et avec, mêmes combats (± : intervalle à 95 %)`,
     ...[...lignes]
       .sort((a, b) => b.ecart - a.ecart)
       .map((l) => `   ${l.nom.padEnd(12)} ${pc(l.sans).padStart(7)} → ${pc(l.avec).padStart(7)}   ${((l.ecart >= 0 ? '+' : '') + (l.ecart * 100).toFixed(2)).padStart(6)} ± ${(l.marge * 100).toFixed(2)} pt   (issues changées : +${l.gagnes} / −${l.perdus})`),

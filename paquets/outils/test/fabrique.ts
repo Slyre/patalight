@@ -1,6 +1,6 @@
 /**
  * Images de synthèse pour les tests : un sprite logique dessiné à la main par
- * le code, puis agrandi comme le ferait un modèle d'images, avec ses défauts.
+ * le code, puis agrandi comme le ferait un modèle d’images, avec ses défauts.
  */
 import { creerAleatoire } from '@patalight/coeur';
 import { veille48 } from '@patalight/donnees';
@@ -25,7 +25,7 @@ function opaque(image: Image, x: number, y: number): boolean {
 
 /**
  * Un sprite logique : un corps, une tête, une carapace à bandes, une lueur,
- * deux yeux, et un contour sombre d'un pixel. Une douzaine de couleurs de la
+ * deux yeux, et un contour sombre d’un pixel. Une douzaine de couleurs de la
  * palette, ou davantage avec `teintes`.
  */
 export function spriteDeSynthese(taille = 96, graine = 1, teintes = 0): Image {
@@ -49,7 +49,7 @@ export function spriteDeSynthese(taille = 96, graine = 1, teintes = 0): Image {
   ellipse(58 * u, 48 * u, 20 * u, 16 * u, (x) => braise[Math.floor(x / (6 * u)) % 2 === 0 ? 1 : 0]!);
   // lueur des fentes
   ellipse(60 * u, 46 * u, 7 * u, 6 * u, (x, y) => braise[(x - 60 * u) ** 2 + (y - 46 * u) ** 2 < (3 * u) ** 2 ? 4 : 3]!);
-  // texture : quelques pixels d'un ton voisin
+  // texture : quelques pixels d’un ton voisin
   for (let n = 0; n < 60 * u * u; n++) {
     const x = alea.entier(taille);
     const y = alea.entier(taille);
@@ -80,15 +80,15 @@ export function spriteDeSynthese(taille = 96, graine = 1, teintes = 0): Image {
 }
 
 export interface Defauts {
-  /** Décalage de la trame, en pixels d'image. */
+  /** Décalage de la trame, en pixels d’image. */
   decalage?: number;
   /** Bruit de couleur, en niveaux par canal. */
   bruit?: number;
-  /** Bruit d'alpha sur les pixels vides, comme le fait Nano Banana 3 (1 à 5). */
+  /** Bruit d’alpha sur les pixels vides, comme le fait Nano Banana 3 (1 à 5). */
   bruitAlpha?: number;
   /** Part des pixels vides touchés par ce bruit, en pourcentage (30 par défaut). */
   densiteDuBruitAlpha?: number;
-  /** Flou d'un pixel sur les arêtes. */
+  /** Flou d’un pixel sur les arêtes. */
   flou?: boolean;
   /** Cases de largeur irrégulière : 0 = trame parfaite, 0,4 = faux pixel art. */
   irregularite?: number;
@@ -134,7 +134,7 @@ export function agrandirVers(logique: Image, largeur: number, hauteur: number, d
   }
 
   if (defauts.flou) {
-    // flou en croix sur les couleurs prémultipliées : les arêtes bavent d'un pixel
+    // flou en croix sur les couleurs prémultipliées : les arêtes bavent d’un pixel
     const flou = creerImage(largeur, hauteur);
     const lire = (x: number, y: number, k: number): number => {
       if (x < 0 || y < 0 || x >= largeur || y >= hauteur) return 0;

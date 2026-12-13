@@ -9,7 +9,7 @@ import { EFFETS_ANIMES_DE_SPECIALES } from './assets-attendus';
 const PUBLIC = new URL('../../jeu/public/combat/', import.meta.url);
 const png = (chemin: string) => PNG.sync.read(readFileSync(new URL(chemin, PUBLIC)));
 
-/** La boîte des pixels visibles d'une toile 128 × 128. */
+/** La boîte des pixels visibles d’une toile 128 × 128. */
 function boite(chemin: string) {
   const { data, width, height } = png(chemin);
   let x0 = width, x1 = -1, y0 = height, y1 = -1;
@@ -32,22 +32,22 @@ describe('chaque créature en jeu a tout ce qu’il lui faut', () => {
       expect(LARGEUR[d.id], 'LARGEUR').toBe(b.x1 - b.x0 + 1);
       // centrée dans sa toile : le jeu la pose par le milieu (origine 0,5), ombre et barre de vie comprises
       expect(Math.abs((b.x0 + b.x1) / 2 - 63.5), 'centre horizontal').toBeLessThanOrEqual(1);
-      // sa pose de combat ne s'écarte pas non plus de la case
+      // sa pose de combat ne s’écarte pas non plus de la case
       const p = boite(`poses/${d.id}.png`);
       expect(Math.abs((p.x0 + p.x1) / 2 - 63.5), 'centre de la pose').toBeLessThanOrEqual(4);
       // ses calques, autant que son squelette en annonce
       const s = squelettes[d.id]!;
       for (let k = 1; k <= s.calques; k++) expect(existsSync(new URL(`calques/${d.id}-${k}.png`, PUBLIC)), `calque ${k}`).toBe(true);
       expect(existsSync(new URL(`calques/${d.id}-${s.calques + 1}.png`, PUBLIC)), 'calque en trop').toBe(false);
-      // les yeux d'un Mécha : un calque fermé, un calque touché ; les vivants n'en ont pas
+      // les yeux d’un Mécha : un calque fermé, un calque touché ; les vivants n’en ont pas
       if (YEUX[d.id]) for (const r of ['ferme', 'touche']) expect(existsSync(new URL(`calques/${d.id}-${YEUX[d.id]}-${r}.png`, PUBLIC)), r).toBe(true);
       if (d.famille !== 'mechas') expect(YEUX[d.id]).toBeUndefined();
-      // l'effet de sa spéciale, et sa planche
+      // l’effet de sa spéciale, et sa planche
       const fx = SPECIALES[d.id];
       expect(fx, 'SPECIALES').toBeDefined();
       expect(EFFETS_ANIMES_DE_SPECIALES).toContain(fx!.fx);
       expect(existsSync(new URL(`effets-animes/${fx!.fx}.png`, PUBLIC))).toBe(true);
-      // ses variantes se voient (section 4.9) : l'Autre-lueur et l'image fixe du Prisme (sa première teinte)
+      // ses variantes se voient (section 4.9) : l’Autre-lueur et l’image fixe du Prisme (sa première teinte)
       // repeignent chacune au moins 8 % des pixels visibles du sprite
       expect(LUEUR[d.id], 'LUEUR').toBeDefined();
       const donneesSprite = png(`creatures/${d.id}.png`).data;

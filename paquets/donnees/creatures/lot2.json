@@ -42,7 +42,7 @@
       "nom": "Eau vive",
       "type": "soins_donnent_energie",
       "montant": 15,
-      "texte": "ses soins donnent aussi 15 d'énergie à la cible"
+      "texte": "ses soins donnent aussi 15 d’énergie à la cible"
     }
   },
   {
@@ -87,7 +87,7 @@
       "type": "critique",
       "points": 10,
       "energieParCritique": 10,
-      "texte": "+10 points de critique ; chacun de ses critiques lui donne 10 d'énergie"
+      "texte": "+10 points de critique ; chacun de ses critiques lui donne 10 d’énergie"
     }
   },
   {
@@ -139,13 +139,13 @@
           ]
         }
       ],
-      "texte": "1,0 × ATQ ; −20 % d'ATQ pendant 2 tours pour la cible et ses voisins"
+      "texte": "1,0 × ATQ ; −20 % d’ATQ pendant 2 tours pour la cible et ses voisins"
     },
     "passif": {
       "nom": "Détection thermique",
       "type": "marque_debut",
       "tours": 2,
-      "texte": "au début du combat, Marque pendant 2 tours l'ennemi qui a la plus haute ATQ"
+      "texte": "au début du combat, Marque pendant 2 tours l’ennemi qui a la plus haute ATQ"
     }
   },
   {
@@ -184,13 +184,13 @@
           "tours": 1
         }
       ],
-      "texte": "1,2 × ATQ et Étourdissement 1 tour sur l'ennemi qui a la plus haute ATQ, Garde et Provocation ignorées"
+      "texte": "1,2 × ATQ et Étourdissement 1 tour sur l’ennemi qui a la plus haute ATQ, Garde et Provocation ignorées"
     },
     "passif": {
       "nom": "Affût",
       "type": "energie_initiale",
       "montant": 40,
-      "texte": "commence le combat avec 40 d'énergie"
+      "texte": "commence le combat avec 40 d’énergie"
     }
   },
   {
@@ -240,7 +240,7 @@
           ]
         }
       ],
-      "texte": "1,4 × ATQ et Étourdissement 1 tour ; l'ennemi derrière la cible est ralenti 2 tours"
+      "texte": "1,4 × ATQ et Étourdissement 1 tour ; l’ennemi derrière la cible est ralenti 2 tours"
     },
     "passif": {
       "nom": "Épines de cristal",

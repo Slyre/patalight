@@ -136,7 +136,7 @@ describe('nettoyage', () => {
     expect(mesures.palette!.conformes).toBeLessThan(0.9);
     expect(mesures.palette!.ecarts.length).toBeGreaterThan(0);
     expect(mesures.palette!.ecartMoyen).toBeGreaterThan(1);
-    expect(mesures.verdict.accepte).toBe(true); // la palette se corrige : elle ne fait pas refuser l'image
+    expect(mesures.verdict.accepte).toBe(true); // la palette se corrige : elle ne fait pas refuser l’image
   });
 
   it('garde les couleurs d’origine sans palette', () => {
@@ -197,7 +197,7 @@ describe('nettoyage', () => {
     expect(hauteur).toBeLessThanOrEqual(96);
     expect(mesures.cadrage.zone).toEqual({ cote: 96, respectee: true });
     expect(mesures.verdict.accepte).toBe(true);
-    // la créature posée est exactement le dessin d'origine, déplacé
+    // la créature posée est exactement le dessin d’origine, déplacé
     const [g0, h0] = boiteDe(petit);
     for (let y = 0; y < hauteur; y++) {
       for (let x = 0; x < largeur; x++) {
@@ -209,7 +209,7 @@ describe('nettoyage', () => {
   });
 
   it('refuse une créature trop grande pour la zone de 96, même nette', () => {
-    const grand = spriteDeSynthese(160, 5); // une créature d'environ 100 pixels de large
+    const grand = spriteDeSynthese(160, 5); // une créature d’environ 100 pixels de large
     const { mesures } = nettoyer(agrandirVers(grand, 1280, 1280), { palette, toile: 128, zone: 96 });
     expect(mesures.cases.nettete).toBe(1);
     expect(mesures.cadrage.taille![0]).toBeGreaterThan(96);
@@ -240,7 +240,7 @@ describe('nettoyage', () => {
     expect(identiques(avec.image, grand)).toBe(true);
     expect(avec.mesures.gabarit).toBe(4 * 4 * (98 * 4 - 4));
     expect(avec.mesures.verdict.accepte).toBe(true);
-    // sans effacement, le cadre reste dans l'image et sort de la zone
+    // sans effacement, le cadre reste dans l’image et sort de la zone
     const sans = nettoyer(source, { colonnes: 128, rangees: 128, palette, zone: 96 });
     expect(sans.mesures.verdict.accepte).toBe(false);
   });

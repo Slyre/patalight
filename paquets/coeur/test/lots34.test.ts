@@ -34,7 +34,7 @@ describe('les mécaniques des lots 3 et 4', () => {
     const i = r.journal.findIndex((e) => e.type === 'passif' && e.nom === 'Haute tension');
     expect(i).toBeGreaterThan(0);
     const gagnes = r.journal.slice(i + 1, i + 3).map((e) => (e as { cible: string }).cible).sort();
-    // a (voisin) et b (en face) ; c n'est ni l'un ni l'autre
+    // a (voisin) et b (en face) ; c n’est ni l’un ni l’autre
     expect(gagnes).toEqual(['joueur-arriere-0', 'joueur-avant-1']);
   });
 

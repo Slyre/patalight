@@ -1,7 +1,7 @@
 /**
- * Nettoyage d'un sprite sorti de Nano Banana 3.
+ * Nettoyage d’un sprite sorti de Nano Banana 3.
  *
- * L'image arrive en 1 024 ou 2 048 pixels, avec du bruit d'alpha et de
+ * L’image arrive en 1 024 ou 2 048 pixels, avec du bruit d’alpha et de
  * couleur. Elle repart à sa taille logique (96×96 par défaut) : une case, un
  * pixel, la couleur majoritaire de la case, un alpha binaire, les couleurs
  * ramenées à la palette et limitées en nombre. Chaque étape est mesurée : ce
@@ -29,26 +29,26 @@ export interface OptionsDeNettoyage {
   /**
    * Côté de la toile de sortie, en pixels. Le dessin y est posé centré, le bas
    * sur la dernière ligne de la zone : tous les sprites partagent ainsi la même
-   * ligne de sol. Absente, l'image sort à la taille de la grille.
+   * ligne de sol. Absente, l’image sort à la taille de la grille.
    */
   toile?: number;
   /** Palette imposée ; null laisse les couleurs telles quelles. */
   palette: PaletteIndexee | null;
-  /** Couleurs de la palette auxquelles on se limite, par exemple les rampes d'une créature. */
+  /** Couleurs de la palette auxquelles on se limite, par exemple les rampes d’une créature. */
   couleursPermises?: readonly CouleurDePalette[];
   /** Côté de la zone centrale où le dessin doit tenir : 96 dans une toile de 128. */
   zone?: number;
-  /** Efface le magenta du gabarit que le modèle aurait laissé dans l'image. */
+  /** Efface le magenta du gabarit que le modèle aurait laissé dans l’image. */
   effacerLeGabarit?: boolean;
-  /** Nombre de couleurs au plus dans l'image finale ; 0 = pas de limite. */
+  /** Nombre de couleurs au plus dans l’image finale ; 0 = pas de limite. */
   couleursMax?: number;
   /** En dessous de cette valeur, un pixel est transparent. */
   seuilAlpha?: number;
   /** Écart par canal sous lequel deux pixels ont « la même couleur ». */
   toleranceCouleur?: number;
-  /** Part des pixels d'une case qui doivent s'accorder pour qu'elle soit nette. */
+  /** Part des pixels d’une case qui doivent s’accorder pour qu’elle soit nette. */
   seuilPurete?: number;
-  /** Netteté de grille exigée pour accepter l'image. */
+  /** Netteté de grille exigée pour accepter l’image. */
   seuilNettete?: number;
 }
 
@@ -67,17 +67,17 @@ export interface Mesures {
   cases: {
     /** Cases où quelque chose est dessiné. */
     contenu: number;
-    /** Cases de contenu d'une seule couleur. */
+    /** Cases de contenu d’une seule couleur. */
     nettes: number;
     /** nettes / contenu, de 0 à 1 : la netteté de grille. */
     nettete: number;
     /** Cases de contenu qui touchent une autre couleur : là où une trame mal posée se voit. */
     frontieres: number;
-    /** Part des cases de frontière d'une seule couleur, de 0 à 1. */
+    /** Part des cases de frontière d’une seule couleur, de 0 à 1. */
     netteteDesFrontieres: number;
   };
   alpha: {
-    /** Pixels presque transparents (bruit d'alpha), remis à zéro. */
+    /** Pixels presque transparents (bruit d’alpha), remis à zéro. */
     bruit: number;
     /** Part des pixels visibles qui sont semi-transparents. */
     partSemiTransparente: number;
@@ -86,9 +86,9 @@ export interface Mesures {
     nom: string;
     /** Part des cases de contenu déjà dans la palette, à la tolérance près. */
     conformes: number;
-    /** Écart OKLab moyen entre la couleur d'origine et celle de la palette (× 100). */
+    /** Écart OKLab moyen entre la couleur d’origine et celle de la palette (× 100). */
     ecartMoyen: number;
-    /** Les couleurs d'origine les plus éloignées de la palette. */
+    /** Les couleurs d’origine les plus éloignées de la palette. */
     ecarts: Array<{ couleur: string; cases: number; vers: string; ecart: number }>;
   } | null;
   couleurs: {
@@ -105,13 +105,13 @@ export interface Mesures {
   /** Pixels opaques sans aucun voisin opaque. */
   orphelins: number;
   cadrage: {
-    /** Boîte du dessin dans l'image finale : gauche, haut, droite, bas (inclus). */
+    /** Boîte du dessin dans l’image finale : gauche, haut, droite, bas (inclus). */
     boite: [number, number, number, number] | null;
     /** Taille du dessin, en pixels logiques : la taille de la créature dans le jeu. */
     taille: [number, number] | null;
-    /** Côté de la toile de sortie, s'il y en a une. */
+    /** Côté de la toile de sortie, s’il y en a une. */
     toile: number | null;
-    /** Vrai si la grille détectée n'a pas la taille attendue et qu'il a fallu replacer le dessin. */
+    /** Vrai si la grille détectée n’a pas la taille attendue et qu’il a fallu replacer le dessin. */
     replace: boolean;
     /** Vrai si le dessin ne tient pas dans la taille attendue. */
     rogne: boolean;
@@ -124,10 +124,10 @@ export interface Mesures {
 }
 
 export interface Nettoyage {
-  /** L'image à sa taille logique, prête pour le jeu. */
+  /** L’image à sa taille logique, prête pour le jeu. */
   image: Image;
   mesures: Mesures;
-  /** L'image d'origine avec la trame détectée et les cases impures surlignées. */
+  /** L’image d’origine avec la trame détectée et les cases impures surlignées. */
   diagnostic: Image;
 }
 
@@ -266,7 +266,7 @@ function dessinerDiagnostic(source: Image, grille: Grille, cases: CaseLue[], seu
   return image;
 }
 
-/** Le magenta des gabarits et des grilles d'alignement : il n'est dans aucune rampe du jeu. */
+/** Le magenta des gabarits et des grilles d’alignement : il n’est dans aucune rampe du jeu. */
 function estMagenta(r: number, g: number, b: number): boolean {
   return r >= 200 && b >= 200 && g <= 90 && Math.abs(r - b) <= 60;
 }
@@ -302,7 +302,7 @@ export function nettoyer(origine: Image, options: OptionsDeNettoyage): Nettoyage
     y: options.rangees ? detecterAxe(profilY, { casesAttendues: options.rangees }) : libreY,
   };
 
-  // --- 2. l'alpha de la source ---
+  // --- 2. l’alpha de la source ---
   let bruit = 0;
   let visibles = 0;
   let semi = 0;
@@ -475,7 +475,7 @@ export function nettoyer(origine: Image, options: OptionsDeNettoyage): Nettoyage
     dx = Math.round((options.colonnes - lues) / 2);
     dy = Math.round((options.rangees - hautes) / 2);
     if (!vide && replace) {
-      // on garde le dessin entier dans le cadre si c'est possible
+      // on garde le dessin entier dans le cadre si c’est possible
       if (largeurDessin > options.colonnes || hauteurDessin > options.rangees) rogne = true;
       dx = Math.max(-gauche, Math.min(options.colonnes - 1 - droite, dx));
       dy = Math.max(-haut, Math.min(options.rangees - 1 - bas, dy));
@@ -497,7 +497,7 @@ export function nettoyer(origine: Image, options: OptionsDeNettoyage): Nettoyage
     }
   }
 
-  // --- 7. le contour et les pixels isolés, sur l'image finale ---
+  // --- 7. le contour et les pixels isolés, sur l’image finale ---
   const opaque = (x: number, y: number): boolean =>
     x >= 0 && y >= 0 && x < image.largeur && y < image.hauteur && image.rgba[(y * image.largeur + x) * 4 + 3] === 255;
   let bord = 0;
@@ -521,7 +521,7 @@ export function nettoyer(origine: Image, options: OptionsDeNettoyage): Nettoyage
   }
 
   // --- 8. le verdict ---
-  if (vide) raisons.push("l'image est vide après nettoyage");
+  if (vide) raisons.push("l’image est vide après nettoyage");
   if (nettete < seuilNettete) {
     raisons.push(`netteté de grille de ${fr(100 * nettete)} %, sous le seuil de ${fr(100 * seuilNettete, 0)} %`);
   }

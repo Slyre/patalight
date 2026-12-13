@@ -5,7 +5,7 @@ import { nouvellePartie } from '@patalight/coeur';
 
 /**
  * La Route de 30 étapes jouée de bout en bout par un joueur simulé (outils,
- * commande parcours) : c'est le garde-fou du réglage des étapes. Les repères
+ * commande parcours) : c’est le garde-fou du réglage des étapes. Les repères
  * sont ceux de la section 4.7, en temps de jeu actif à vitesse ×2.
  */
 describe('la Route', () => {

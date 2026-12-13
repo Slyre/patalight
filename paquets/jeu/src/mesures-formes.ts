@@ -1,7 +1,7 @@
 /**
  * Les mesures des formes évoluées et du lot 4 (étape T) : écrit par « npm run outil -- formes »
- * (paquets/outils/src/formes.ts), d'après leurs sprites. Ne pas modifier à la main.
- * provisoire : la planche de la forme n'est pas encore arrivée, celle du stade 1 la remplace.
+ * (paquets/outils/src/formes.ts), d’après leurs sprites. Ne pas modifier à la main.
+ * provisoire : la planche de la forme n’est pas encore arrivée, celle du stade 1 la remplace.
  */
 import type { SPECIALES } from './mesures';
 

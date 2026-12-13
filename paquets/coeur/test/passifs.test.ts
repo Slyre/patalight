@@ -65,13 +65,13 @@ describe('passifs', () => {
 
     const aile = simulerCombat([seul(devant), seul(avec({ nom: 'Vent arrière', type: 'allie_devant_vit', points: 15 }, { portee: 'distance' }), 'arriere', 1)], [seul(fiche('frappeur'))], 2);
     const premier = (j: Evenement[]) => de(j, 'tour')[0]!.acteur;
-    // à VIT égale l'adversaire joue d'abord ou le départage décide ; avec +15 de VIT, l'allié de devant passe en premier
+    // à VIT égale l’adversaire joue d’abord ou le départage décide ; avec +15 de VIT, l’allié de devant passe en premier
     expect(premier(aile.journal)).toBe('joueur-avant-1');
     expect(sansAile.vainqueur).toBeDefined();
   });
 
   it('Souffle sur les braises et Verglas font plus mal aux cibles qui portent le statut', () => {
-    // la cible brûle déjà grâce à une Brûlure posée par l'attaque de base
+    // la cible brûle déjà grâce à une Brûlure posée par l’attaque de base
     const brulant: Partial<FicheDeCombat> = { base: { nom: 'Tison', cible: 'temperament', effets: [{ type: 'statut', statut: 'brulure', tours: 9 }, { type: 'degats', coef: 1 }] } };
     const cible = () => [seul(fiche('cible', { stats: { pv: 5000, atq: 1, def: 30, vit: 50 } }))];
     const premierCoup = (r: ReturnType<typeof simulerCombat>) => de(r.journal, 'degats').find((e) => e.source === 'joueur-avant-1')!.montant;

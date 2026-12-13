@@ -4,14 +4,14 @@ import { former } from './simuler';
 
 /**
  * Le tournoi (critère de sortie W, « aucune équipe ne domine toutes les autres ») : des équipes tirées au hasard,
- * plus les équipes qu'un joueur bâtit pour ses synergies (un élément, une famille), s'affrontent toutes, deux fois
- * par paire en changeant de côté, à Flamme et stade égaux. Puis l'élite (les 16 premières) rejoue entre elle,
- * cinquante fois par paire et par côté, les nuls écartés : c'est là qu'une équipe dominerait vraiment, un joueur ne
- * gardant que les meilleures. Le critère du plan tient si, dans l'élite, la meilleure équipe a au moins un contre
+ * plus les équipes qu’un joueur bâtit pour ses synergies (un élément, une famille), s’affrontent toutes, deux fois
+ * par paire en changeant de côté, à Flamme et stade égaux. Puis l’élite (les 16 premières) rejoue entre elle,
+ * cinquante fois par paire et par côté, les nuls écartés : c’est là qu’une équipe dominerait vraiment, un joueur ne
+ * gardant que les meilleures. Le critère du plan tient si, dans l’élite, la meilleure équipe a au moins un contre
  * significatif : une équipe qui la bat avec une borne basse de Wilson (95 %) au-dessus de la moitié. Le verdict se
- * prend sur plusieurs graines (trois par défaut) : il tombe si l'une d'elles le fait tomber.
- * Limites assumées : chaque équipe a un seul placement (celui de `former`, sans hasard) et aucun Éveil ; c'est une
- * pré-alerte pour l'étape W, pas l'avis d'un joueur qui essaierait d'autres placements.
+ * prend sur plusieurs graines (trois par défaut) : il tombe si l’une d’elles le fait tomber.
+ * Limites assumées : chaque équipe a un seul placement (celui de `former`, sans hasard) et aucun Éveil ; c’est une
+ * pré-alerte pour l’étape W, pas l’avis d’un joueur qui essaierait d’autres placements.
  */
 
 export interface EquipeDuTournoi {
@@ -19,7 +19,7 @@ export interface EquipeDuTournoi {
   origine: 'hasard' | 'element' | 'famille';
   victoires: number;
   combats: number;
-  /** Les équipes qui l'ont battue au moins une fois. */
+  /** Les équipes qui l’ont battue au moins une fois. */
   battuePar: Set<number>;
 }
 
@@ -27,21 +27,21 @@ export interface ResultatDuTournoi {
   equipes: EquipeDuTournoi[];
   combats: number;
   nuls: number;
-  /** La part des combats gagnés par la tête du classement général (le verdict, lui, porte sur l'élite). */
+  /** La part des combats gagnés par la tête du classement général (le verdict, lui, porte sur l’élite). */
   meilleure: number;
-  /** L'élite rejouée : ses équipes, de la meilleure à la moins bonne, avec leur part de victoires et leurs contres. */
+  /** L’élite rejouée : ses équipes, de la meilleure à la moins bonne, avec leur part de victoires et leurs contres. */
   elite: { equipe: EquipeDuTournoi; taux: number; contres: { equipe: EquipeDuTournoi; taux: number; borne: number }[] }[];
-  /** Les combats nuls de l'élite (écartés). */
+  /** Les combats nuls de l’élite (écartés). */
   nulsElite: number;
   /** Les créatures, par présence dans le dixième de tête rapportée à leur présence moyenne. */
   surrepresentees: { id: string; rapport: number }[];
   tient: boolean;
 }
 
-/** Les rencontres de l'élite, par paire et par côté. */
+/** Les rencontres de l’élite, par paire et par côté. */
 export const PAR_COTE = 50;
 
-/** La borne basse de Wilson à 95 % d'une proportion de k succès sur n. */
+/** La borne basse de Wilson à 95 % d’une proportion de k succès sur n. */
 export function borneBasse(k: number, n: number): number {
   if (n === 0) return 0;
   const z = 1.96;
@@ -72,7 +72,7 @@ export function tournoiDeSortie(nombre = 120, flamme = 30, stade = 1, graine = 7
   for (const el of ['braise', 'onde', 'seve', 'foudre'] as const) {
     const membres = creatures.filter((c) => c.element === el);
     for (let k = 0; k < 3; k++) {
-      // jusqu'à cinq créatures de l'élément, tirées au hasard, puis complétées
+      // jusqu’à cinq créatures de l’élément, tirées au hasard, puis complétées
       const pool = [...membres];
       const base: CreatureDeDonnees[] = [];
       while (base.length < Math.min(5, membres.length)) base.push(pool.splice(tirer(pool.length), 1)[0]!);
@@ -114,19 +114,19 @@ export function tournoiDeSortie(nombre = 120, flamme = 30, stade = 1, graine = 7
         equipes[perdant]!.battuePar.add(gagnant);
       }
   equipes.sort((x, y) => y.victoires / y.combats - x.victoires / x.combats);
-  // les indices de battuePar visent l'ordre d'avant le tri : on ne s'en sert que pour compter
+  // les indices de battuePar visent l’ordre d’avant le tri : on ne s’en sert que pour compter
   const meilleure = equipes[0]!.victoires / equipes[0]!.combats;
   const tete = equipes.slice(0, Math.max(1, Math.round(equipes.length / 10)));
   const part = (liste: EquipeDuTournoi[], id: string) => liste.filter((e) => e.ids.includes(id)).length / liste.length;
   const surrepresentees = creatures
     .map((c) => ({ id: nomDe(c.id, stade), rapport: part(equipes, c.id) > 0 ? part(tete, c.id) / part(equipes, c.id) : 0 }))
     .sort((x, y) => y.rapport - x.rapport);
-  // l'élite : les 16 premières, cinquante rencontres par paire et par côté, les nuls écartés
+  // l’élite : les 16 premières, cinquante rencontres par paire et par côté, les nuls écartés
   const E = equipes.slice(0, Math.min(16, equipes.length));
   const pE = E.map((e) => former(e.ids.map((id) => creatures.find((c) => c.id === id)!), flamme, fixe, stade));
   const v = E.map(() => 0);
   const m = E.map(() => 0);
-  // contre[i] : le nombre d'équipes de l'élite qui battent i plus d'une fois sur deux
+  // contre[i] : le nombre d’équipes de l’élite qui battent i plus d’une fois sur deux
   const duel = E.map(() => E.map(() => 0));
   let nulsElite = 0;
   for (let a = 0; a < E.length; a++)
@@ -173,12 +173,12 @@ export function rapportDeSortie(r: ResultatDuTournoi, flamme: number, stade: num
     `L’élite (les 16 premières, ${PAR_COTE} rencontres par paire et par côté, ${r.nulsElite} nuls écartés) :`,
     ...r.elite.slice(0, 5).map((e, i) => `  ${String(i + 1).padStart(2)}. ${pc(e.taux).padStart(7)}  ${nom(e.equipe)}  (${e.contres.length} contre${e.contres.length > 1 ? 's' : ''} significatif${e.contres.length > 1 ? 's' : ''})`),
     ...r.elite[0]!.contres.map((c) => `      contre : ${pc(c.taux)} (borne basse ${pc(c.borne)})  ${nom(c.equipe)}  (${c.equipe.ids.filter((id) => r.elite[0]!.equipe.ids.includes(id)).length} créatures en commun)`),
-    // un contre « d'un autre style » ne partage pas plus de deux créatures avec la meilleure équipe
-    r.elite[0]!.contres.length ? `      contre d'un autre style (2 créatures communes au plus) : ${r.elite[0]!.contres.some((c) => c.equipe.ids.filter((id) => r.elite[0]!.equipe.ids.includes(id)).length <= 2) ? 'oui' : 'non, à surveiller'}` : '',
+    // un contre « d’un autre style » ne partage pas plus de deux créatures avec la meilleure équipe
+    r.elite[0]!.contres.length ? `      contre d’un autre style (2 créatures communes au plus) : ${r.elite[0]!.contres.some((c) => c.equipe.ids.filter((id) => r.elite[0]!.equipe.ids.includes(id)).length <= 2) ? 'oui' : 'non, à surveiller'}` : '',
     '',
     r.tient
-      ? `Tenu : la meilleure équipe de l'élite (${pc(r.elite[0]!.taux)}) a ${r.elite[0]!.contres.length} contre${r.elite[0]!.contres.length > 1 ? 's' : ''} significatif${r.elite[0]!.contres.length > 1 ? 's' : ''}${r.elite[0]!.taux > 0.85 ? ' ; écart à surveiller' : ''}.`
-      : `NON tenu : la meilleure équipe de l'élite (${pc(r.elite[0]!.taux)}) n'a aucun contre significatif.`,
+      ? `Tenu : la meilleure équipe de l’élite (${pc(r.elite[0]!.taux)}) a ${r.elite[0]!.contres.length} contre${r.elite[0]!.contres.length > 1 ? 's' : ''} significatif${r.elite[0]!.contres.length > 1 ? 's' : ''}${r.elite[0]!.taux > 0.85 ? ' ; écart à surveiller' : ''}.`
+      : `NON tenu : la meilleure équipe de l’élite (${pc(r.elite[0]!.taux)}) n’a aucun contre significatif.`,
   ];
   return lignes.join('\n');
 }

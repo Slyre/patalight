@@ -5,18 +5,18 @@ export const MAX_EQUIPE = 5;
 
 export type Colonne = 'avant' | 'arriere';
 
-/** Où l'on a saisi la créature : dans la réserve, ou sur une case de la formation. */
+/** Où l’on a saisi la créature : dans la réserve, ou sur une case de la formation. */
 export type Origine = { de: 'reserve'; id: string } | { de: 'case'; id: string; colonne: Colonne; rangee: number };
 
 /** Où on la pose : une case, ou la réserve (pour la retirer). */
 export type Cible = 'reserve' | { colonne: Colonne; rangee: 0 | 1 | 2 };
 
 /**
- * La règle du geste de l'écran d'Équipe, sans affichage. Depuis la réserve, une
- * créature remplace l'occupant de la case, ou y entre si l'équipe a de la
- * place. Depuis une case, elle s'échange avec l'occupant ou va sur la case
- * libre. Reposée dans la réserve, elle quitte l'équipe, qui garde toujours au
- * moins une créature. Rend undefined quand le geste ne change rien ou n'est
+ * La règle du geste de l’écran d’Équipe, sans affichage. Depuis la réserve, une
+ * créature remplace l’occupant de la case, ou y entre si l’équipe a de la
+ * place. Depuis une case, elle s’échange avec l’occupant ou va sur la case
+ * libre. Reposée dans la réserve, elle quitte l’équipe, qui garde toujours au
+ * moins une créature. Rend undefined quand le geste ne change rien ou n’est
  * pas permis.
  */
 export function equipeApresGeste(equipe: readonly CaseDeFormation[], origine: Origine, cible: Cible, places = MAX_EQUIPE): CaseDeFormation[] | undefined {
@@ -41,7 +41,7 @@ export function equipeApresGeste(equipe: readonly CaseDeFormation[], origine: Or
   return e;
 }
 
-/** Les créatures de l'arrière sans personne devant elles : elles n'ont pas d'Abri. */
+/** Les créatures de l’arrière sans personne devant elles : elles n’ont pas d’Abri. */
 export function exposees(equipe: readonly CaseDeFormation[]): string[] {
   return equipe.filter(([, col, r]) => col === 'arriere' && !equipe.some(([, c2, r2]) => c2 === 'avant' && r2 === r)).map(([id]) => id);
 }

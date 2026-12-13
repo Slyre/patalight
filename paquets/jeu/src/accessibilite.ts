@@ -1,7 +1,7 @@
 /**
  * Le système demande-t-il moins de mouvement ? Dans un module sans dépendance,
  * pour que tous les écrans et les aides de dessin le lisent sans import circulaire.
- * Les Réglages peuvent forcer le choix (« oui » ou « non ») ; il s'applique tout de suite (liaison vivante).
+ * Les Réglages peuvent forcer le choix (« oui » ou « non ») ; il s’applique tout de suite (liaison vivante).
  */
 export const CLE_DU_MOUVEMENT = 'patalight.mouvement';
 export type ChoixDuMouvement = 'systeme' | 'oui' | 'non';
@@ -20,13 +20,13 @@ const effectif = (c: ChoixDuMouvement) => (c === 'systeme' ? systeme() : c === '
 /** Lu au moment de chaque animation : un changement dans les Réglages vaut pour la suite, sans recharger. */
 export let MOUVEMENT_REDUIT = effectif(choixDuMouvement());
 
-/** Retient le choix et l'applique tout de suite. */
+/** Retient le choix et l’applique tout de suite. */
 export function choisirLeMouvement(c: ChoixDuMouvement): void {
   try {
     if (c === 'systeme') localStorage.removeItem(CLE_DU_MOUVEMENT);
     else localStorage.setItem(CLE_DU_MOUVEMENT, c);
   } catch {
-    /* stockage refusé : le choix ne tiendra que jusqu'au rechargement */
+    /* stockage refusé : le choix ne tiendra que jusqu’au rechargement */
   }
   MOUVEMENT_REDUIT = effectif(c);
 }

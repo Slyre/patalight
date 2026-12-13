@@ -1,6 +1,6 @@
 /**
- * L'état d'une partie : Lueur, Flamme, progression sur la Route, Réserve,
- * collection et Appels. La sauvegarde (paquet jeu) l'écrit et le relit.
+ * L’état d’une partie : Lueur, Flamme, progression sur la Route, Réserve,
+ * collection et Appels. La sauvegarde (paquet jeu) l’écrit et le relit.
  */
 import { APPEL, appeler, appelsVierges, eveiller, paliersAtteints, possessionNeuve, type CreatureAppelable, type EtatDesAppels, type Possession, type Revelation, type Variante } from './appel';
 import { coutDeLaFlamme, lueurParMinute, type ReglesEconomie } from './formules';
@@ -9,20 +9,20 @@ import type { Breloque } from './combat';
 export interface EtatDePartie {
   lueur: number;
   flamme: number;
-  /** Nombre d'étapes franchies : l'étape suivante est la seule nouvelle débloquée. */
+  /** Nombre d’étapes franchies : l’étape suivante est la seule nouvelle débloquée. */
   franchies: number;
   combats: number;
-  /** La Cire, qui paie les Appels : primes d'étape, Réserve, découvertes. */
+  /** La Cire, qui paie les Appels : primes d’étape, Réserve, découvertes. */
   cire: number;
-  /** La Réserve (section 4.7) : ce qui s'est amassé depuis la dernière relève. */
+  /** La Réserve (section 4.7) : ce qui s’est amassé depuis la dernière relève. */
   reserve: Reserve;
   /** Les créatures possédées (section 4.8) : Éveil, Éclats, variantes. */
   collection: Record<string, Possession>;
-  /** Les compteurs de l'Appel : total, garanties, paliers du Registre payés. */
+  /** Les compteurs de l’Appel : total, garanties, paliers du Registre payés. */
   appels: EtatDesAppels;
-  /** La graine de la partie, d'où chaque Appel tire la sienne. */
+  /** La graine de la partie, d’où chaque Appel tire la sienne. */
   graine: number;
-  /** Les Cœurs de lueur (Bestiaire, étape T) : gagnés à la première victoire d'une étape, ils paient l'évolution. */
+  /** Les Cœurs de lueur (Bestiaire, étape T) : gagnés à la première victoire d’une étape, ils paient l’évolution. */
   coeurs: number;
   /** Les breloques du compte (étape U), par sorte : chacune se porte par une seule créature à la fois. */
   breloques?: Partial<Record<Breloque, number>>;
@@ -36,7 +36,7 @@ export interface EtatDePartie {
  */
 export const BRELOQUES_DES_GARDIENS: readonly Breloque[] = ['meche', 'verre', 'grelot'];
 
-/** Combien d'exemplaires d'une breloque sont encore libres (ni portés ni absents). */
+/** Combien d’exemplaires d’une breloque sont encore libres (ni portés ni absents). */
 export function breloquesLibres(etat: EtatDePartie, b: Breloque): number {
   const portees = Object.values(etat.collection).filter((p) => p.breloque === b).length;
   return (etat.breloques?.[b] ?? 0) - portees;
@@ -56,20 +56,20 @@ export function porterBreloque(etat: EtatDePartie, id: string, b: Breloque | nul
   return { ...etat, collection: { ...etat.collection, [id]: { ...p, breloque: b } } };
 }
 
-/** Ajoute un exemplaire d'une breloque à l'inventaire. */
+/** Ajoute un exemplaire d’une breloque à l’inventaire. */
 export function gagnerBreloque(etat: EtatDePartie, b: Breloque): EtatDePartie {
   return { ...etat, breloques: { ...etat.breloques, [b]: (etat.breloques?.[b] ?? 0) + 1 } };
 }
 
 /**
- * L'évolution (Bestiaire) : le stade 2 à la Flamme 20 contre 5 Cœurs de lueur,
+ * L’évolution (Bestiaire) : le stade 2 à la Flamme 20 contre 5 Cœurs de lueur,
  * le stade 3 à la Flamme 40 contre 15. Elle se gagne en jouant, jamais par la chance.
  */
 export const EVOLUTION: Record<2 | 3, { flamme: number; coeurs: number }> = { 2: { flamme: 20, coeurs: 5 }, 3: { flamme: 40, coeurs: 15 } };
-/** Les Cœurs de la première victoire d'une étape : 1, et 5 pour un Gardien. */
+/** Les Cœurs de la première victoire d’une étape : 1, et 5 pour un Gardien. */
 export const COEURS_DE_PRIME = { etape: 1, gardien: 5 };
 
-/** Le stade d'une créature possédée (1 si elle n'a pas évolué, 0 si on ne l'a pas). */
+/** Le stade d’une créature possédée (1 si elle n’a pas évolué, 0 si on ne l’a pas). */
 export function stadeDe(etat: EtatDePartie, id: string): number {
   const p = etat.collection[id];
   return p ? (p.stade ?? 1) : 0;
@@ -90,7 +90,7 @@ export function manquePourEvoluer(etat: EtatDePartie, id: string, stadesExistant
 }
 
 /**
- * Fait évoluer une créature possédée d'un stade, si la Flamme et les Cœurs le permettent et que la forme suivante
+ * Fait évoluer une créature possédée d’un stade, si la Flamme et les Cœurs le permettent et que la forme suivante
  * existe (le cœur ne connaît pas les formes : le jeu lui dit lesquelles sont dessinées).
  */
 export function evoluer(etat: EtatDePartie, id: string, stadesExistants: (stade: 2 | 3) => boolean = () => true): EtatDePartie {
@@ -102,16 +102,16 @@ export function evoluer(etat: EtatDePartie, id: string, stadesExistants: (stade:
 
 /**
  * La Réserve se remplit au même rythme en ligne et hors ligne : la Lueur au
- * rythme de l'étape atteinte, 15 Cire par heure, jusqu'à son plafond en heures.
- * Les gains des combats livrés pendant l'absence y tombent aussi. On la relève
- * d'un geste, et tout passe dans les compteurs.
+ * rythme de l’étape atteinte, 15 Cire par heure, jusqu’à son plafond en heures.
+ * Les gains des combats livrés pendant l’absence y tombent aussi. On la relève
+ * d’un geste, et tout passe dans les compteurs.
  */
 export interface Reserve {
   lueur: number;
   cire: number;
   /** Le temps de remplissage déjà compté depuis la dernière relève, en secondes. */
   secondes: number;
-  /** Les Cœurs de lueur qu'elle mûrit (décidé le 12 décembre), en fraction tant qu'on ne relève pas. */
+  /** Les Cœurs de lueur qu’elle mûrit (décidé le 12 décembre), en fraction tant qu’on ne relève pas. */
   coeurs?: number;
 }
 
@@ -139,7 +139,7 @@ export function nouvellePartie(depart: readonly string[] = [], graine = 1): Etat
   };
 }
 
-/** Le prix d'un Appel simple ou d'un Appel ×10. */
+/** Le prix d’un Appel simple ou d’un Appel ×10. */
 export const prixDeLAppel = (nombre: 1 | 10): number => (nombre === 10 ? APPEL.prixDix : APPEL.prix * nombre);
 
 export function peutAppeler(etat: EtatDePartie, nombre: 1 | 10): boolean {
@@ -147,12 +147,12 @@ export function peutAppeler(etat: EtatDePartie, nombre: 1 | 10): boolean {
 }
 
 /**
- * L'Appel payé en Cire : une ou dix révélations à la suite. La Cire rendue par
- * les découvertes, les paliers et les surplus s'ajoute après coup.
+ * L’Appel payé en Cire : une ou dix révélations à la suite. La Cire rendue par
+ * les découvertes, les paliers et les surplus s’ajoute après coup.
  */
 export function lancerLAppel(etat: EtatDePartie, pool: readonly CreatureAppelable[], nombre: 1 | 10, prefere?: ReadonlySet<string>): { etat: EtatDePartie; revelations: Revelation[]; cireGagnee: number } {
   const prix = prixDeLAppel(nombre);
-  if ((etat.cire ?? 0) < prix) throw new Error(`Il faut ${prix} Cire pour cet Appel, il n'y en a que ${Math.floor(etat.cire ?? 0)}`);
+  if ((etat.cire ?? 0) < prix) throw new Error(`Il faut ${prix} Cire pour cet Appel, il n’y en a que ${Math.floor(etat.cire ?? 0)}`);
   let appels = etat.appels;
   let collection = etat.collection;
   let cireGagnee = 0;
@@ -173,7 +173,7 @@ export function eveillerDansLaPartie(etat: EtatDePartie, id: string): EtatDePart
 }
 
 /**
- * Choisit l'apparence d'une créature possédée (section 4.9) : l'ordinaire, ou
+ * Choisit l’apparence d’une créature possédée (section 4.9) : l’ordinaire, ou
  * une variante déjà trouvée. Une variante absente laisse la partie inchangée.
  */
 export function choisirLApparence(etat: EtatDePartie, id: string, apparence: Variante | 'ordinaire'): EtatDePartie {
@@ -188,7 +188,7 @@ export function choisirLApparence(etat: EtatDePartie, id: string, apparence: Var
 /** Les paliers du Registre (section 4.10) : +5 % de Lueur chacun, sur la Réserve et les primes. */
 export const BONUS_PAR_PALIER = 0.05;
 
-/** La Lueur par minute de la partie : le rythme de l'étape atteinte, paliers du Registre compris. */
+/** La Lueur par minute de la partie : le rythme de l’étape atteinte, paliers du Registre compris. */
 export function lueurParMinuteDeLaPartie(etat: EtatDePartie, regles: ReglesEconomie): number {
   return lueurParMinute(etat.franchies, regles) * (1 + BONUS_PAR_PALIER * (etat.appels?.paliers ?? 0));
 }
@@ -247,7 +247,7 @@ export function etapeJouable(etat: EtatDePartie, etape: number): boolean {
   return etape >= 0 && etape <= etat.franchies;
 }
 
-/** Le prix du prochain niveau de Flamme, arrondi au-dessus comme à l'affichage. */
+/** Le prix du prochain niveau de Flamme, arrondi au-dessus comme à l’affichage. */
 export function prixDeLaFlamme(etat: EtatDePartie, regles: ReglesEconomie): number {
   return Math.ceil(coutDeLaFlamme(etat.flamme, regles));
 }
@@ -258,13 +258,13 @@ export function peutMonterLaFlamme(etat: EtatDePartie, regles: ReglesEconomie): 
 
 export function monterLaFlamme(etat: EtatDePartie, regles: ReglesEconomie): EtatDePartie {
   const prix = prixDeLaFlamme(etat, regles);
-  if (etat.lueur < prix) throw new Error(`Il faut ${prix} Lueur, il n'y en a que ${Math.floor(etat.lueur)}`);
+  if (etat.lueur < prix) throw new Error(`Il faut ${prix} Lueur, il n’y en a que ${Math.floor(etat.lueur)}`);
   return { ...etat, lueur: etat.lueur - prix, flamme: etat.flamme + 1 };
 }
 
 /**
- * Le résultat d'un combat : une victoire rapporte la Lueur de l'étape, et la
- * première victoire débloque l'étape suivante. Une défaite ne coûte rien.
+ * Le résultat d’un combat : une victoire rapporte la Lueur de l’étape, et la
+ * première victoire débloque l’étape suivante. Une défaite ne coûte rien.
  */
 export function finirCombat(
   etat: EtatDePartie,
@@ -274,10 +274,10 @@ export function finirCombat(
   nombreDEtapes: number,
   prime: { lueur: number; cire: number; coeurs?: number; breloque?: Breloque } = { lueur: 0, cire: 0 },
 ): EtatDePartie {
-  if (!etapeJouable(etat, etape)) throw new Error(`L'étape ${etape + 1} n'est pas encore débloquée`);
+  if (!etapeJouable(etat, etape)) throw new Error(`L’étape ${etape + 1} n’est pas encore débloquée`);
   const suivant = { ...etat, combats: etat.combats + 1 };
   if (!victoire) return suivant;
-  // la prime ne vient qu'une fois : à la première victoire de l'étape
+  // la prime ne vient qu’une fois : à la première victoire de l’étape
   const premiere = etape === etat.franchies;
   return {
     ...suivant,
@@ -289,7 +289,7 @@ export function finirCombat(
   };
 }
 
-/** La Lueur qui s'écoule toute seule, même sans combattre : le cœur de l'idle. */
+/** La Lueur qui s’écoule toute seule, même sans combattre : le cœur de l’idle. */
 export function lueurEcoulee(etat: EtatDePartie, ms: number, regles: ReglesEconomie): EtatDePartie {
   return { ...etat, lueur: etat.lueur + (lueurParMinuteDeLaPartie(etat, regles) * ms) / 60000 };
 }

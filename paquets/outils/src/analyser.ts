@@ -6,7 +6,7 @@ import { former, simuler } from './simuler';
  * Analyse des rôles : ce que chaque créature apporte vraiment en combat
  * (dégâts, soins utiles, boucliers, actions, spéciales), sur des équipes tirées
  * au hasard comme dans la commande simuler. Sert à comprendre pourquoi les
- * soutiens gagnent moins, avant d'en changer la conception.
+ * soutiens gagnent moins, avant d’en changer la conception.
  */
 
 interface Apport {
@@ -73,7 +73,7 @@ export function analyser(nombre: number, flamme: number, graine = 1, liste: read
         case 'degats': {
           apports.get(fiche.get(e.source)!)!.degats += e.montant;
           pv.set(e.cible, e.pv);
-          // le bouclier qui a encaissé revient à celui qui l'a donné
+          // le bouclier qui a encaissé revient à celui qui l’a donné
           const d = donneur.get(e.cible);
           if (e.absorbe > 0 && d && d !== e.cible) apports.get(fiche.get(d)!)!.absorbeSurAllies += e.absorbe;
           break;
@@ -105,7 +105,7 @@ export function analyser(nombre: number, flamme: number, graine = 1, liste: read
 }
 
 function rapport(titre: string, r: ReturnType<typeof analyser>) {
-  const l = [`== ${titre}`, `actions par combat ${r.actionsMoyennes.toFixed(1)}, premier K.O. à l'action ${r.premierKo.toFixed(1)}, le vainqueur perd ${(r.partPerdueVainqueur * 100).toFixed(0)} % de ses PV et ${r.koVainqueur.toFixed(2)} créatures`];
+  const l = [`== ${titre}`, `actions par combat ${r.actionsMoyennes.toFixed(1)}, premier K.O. à l’action ${r.premierKo.toFixed(1)}, le vainqueur perd ${(r.partPerdueVainqueur * 100).toFixed(0)} % de ses PV et ${r.koVainqueur.toFixed(2)} créatures`];
   l.push('créature     act/c  spé/c  dégâts/c  soins/c  absorbé alliés/c  K.O./c   PV max');
   for (const d of creatures) {
     const a = r.apports.get(d.id)!;

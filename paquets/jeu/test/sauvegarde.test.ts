@@ -33,7 +33,7 @@ describe('la sauvegarde', () => {
     expect(relu.partie.collection.givre!.stade).toBeUndefined();
     expect(() => lireSauvegarde(JSON.stringify({ ...s, monnaies: { ...s.monnaies, coeurs: 2.5 } }))).toThrow();
     expect(() => lireSauvegarde(JSON.stringify({ ...s, collection: { ...s.collection, braise: { ...s.collection.braise, stade: 4 } } }))).toThrow();
-    // une sauvegarde d'avant l'étape T se lit, sans Cœurs ni stades
+    // une sauvegarde d’avant l’étape T se lit, sans Cœurs ni stades
     const ancienne = JSON.parse(JSON.stringify(versSauvegarde(etatDeTest(), new Date())));
     delete ancienne.monnaies.coeurs;
     expect(depuisSauvegarde(lireSauvegarde(JSON.stringify(ancienne))).partie.coeurs ?? 0).toBe(0);
@@ -72,7 +72,7 @@ describe('la Réserve pendant une courte absence (audit : 6 min, 0 Lueur ?)', ()
   it('six minutes à l’étape 1-2 mettent six minutes de Lueur dans la Réserve, et un peu de Cire', () => {
     const p = { ...nouvellePartie(equipeDeDepart.map(([id]) => id), 5), franchies: 1, flamme: 2 };
     const { partie, resume } = calculerAbsence(p, equipeDeDepart, 6 * 60 * 1000);
-    const parMinute = 10 * 1.08; // le rythme de l'étape 1-2
+    const parMinute = 10 * 1.08; // le rythme de l’étape 1-2
     expect(resume.lueur).toBeGreaterThanOrEqual(6 * parMinute - 1e-6);
     expect(partie.reserve.lueur).toBeCloseTo(resume.lueur, 6);
     expect(resume.cire).toBeGreaterThanOrEqual(1.5 - 1e-9);
@@ -82,7 +82,7 @@ describe('la Réserve pendant une courte absence (audit : 6 min, 0 Lueur ?)', ()
 describe('les paliers du Registre rapprochés', () => {
   it('une ancienne partie qui en atteint déjà de nouveaux les reçoit au chargement, Cire comprise, une seule fois', () => {
     const s = versSauvegarde(etatDeTest(), new Date('2026-12-20T21:30:02Z'), '2026-12-20T14:58:11Z');
-    // neuf entrées (quatre de l'état de test et cinq de plus), un seul palier payé sous l'ancienne règle (6 entrées)
+    // neuf entrées (quatre de l’état de test et cinq de plus), un seul palier payé sous l’ancienne règle (6 entrées)
     const plus = Object.fromEntries(['orage', 'aigle', 'flammeche', 'cobra', 'lames'].map((id) => [id, { eveil: 0, eclats: 0, variantes: [] }]));
     const ancienne = { ...s, collection: { ...s.collection, ...plus }, appels: { ...s.appels, paliers: 1 } };
     const n = Object.keys(ancienne.collection).length;
@@ -108,7 +108,7 @@ describe('la migration vers la version 2 (l’Appel)', () => {
     // le cadeau, et les paliers des quatre et huit entrées que les onze atteignent déjà
     expect(lue.monnaies.cire).toBe(250 + 1000 + 100 + 200);
     expect(lue.appels.paliers).toBe(2);
-    // l'équipe d'avant reste valide : toutes ses créatures sont dans la collection
+    // l’équipe d’avant reste valide : toutes ses créatures sont dans la collection
     expect(() => depuisSauvegarde(lue)).not.toThrow();
     expect(lue.equipe.every(([id]) => lue.collection[id])).toBe(true);
     expect(lue.appels.total).toBe(0);
@@ -129,7 +129,7 @@ describe('la migration vers la version 2 (l’Appel)', () => {
     e.partie = { ...e.partie, collection: { ...e.partie.collection, azur: { eveil: 1, eclats: 0, variantes: ['autre-lueur', 'prisme'], apparence: 'prisme' } } };
     const s = versSauvegarde(e, new Date('2026-12-20T21:30:02Z'));
     expect(depuisSauvegarde(lireSauvegarde(JSON.stringify(s))).partie.collection.azur).toEqual({ eveil: 1, eclats: 0, variantes: ['autre-lueur', 'prisme'], apparence: 'prisme' });
-    // sans apparence, rien n'est écrit : les sauvegardes d'avant se relisent telles quelles
+    // sans apparence, rien n’est écrit : les sauvegardes d’avant se relisent telles quelles
     expect('apparence' in s.collection.rempart!).toBe(false);
     expect(() => lireSauvegarde(JSON.stringify({ ...s, collection: { ...s.collection, rempart: { eveil: 0, eclats: 0, variantes: [], apparence: 'prisme' } } }))).toThrow(/apparence/);
     expect(() => lireSauvegarde(JSON.stringify({ ...s, collection: { ...s.collection, rempart: { eveil: 0, eclats: 0, variantes: ['autre-lueur'], apparence: 'doree' } } }))).toThrow(/apparence/);
@@ -170,7 +170,7 @@ describe('le calcul hors ligne', () => {
     expect(partie.reserve.secondes).toBe(8 * 3600);
     expect(resume.franchiesApres).toBeGreaterThan(5);
     expect(resume.franchiesApres).toBeLessThanOrEqual(9);
-    // le Gardien de la lande (étape 10) n'est jamais tenté hors ligne
+    // le Gardien de la lande (étape 10) n’est jamais tenté hors ligne
     expect(resume.arret === 'gardien' || resume.arret === 'echecs').toBe(true);
     // les gains vont dans la Réserve, les compteurs ne bougent pas
     expect(partie.lueur).toBe(p.lueur);

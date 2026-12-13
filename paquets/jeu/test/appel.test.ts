@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { poolDeLAppel } from '../src/creatures';
 import { formations } from '../src/route';
 
-describe("l'Appel avec les créatures en jeu", () => {
+describe("l’Appel avec les créatures en jeu", () => {
   it('six Communes, cinq Rares, trois Épiques, deux Légendaires (lot 4) : les taux du plan, et les deux garanties', () => {
     const pool = poolDeLAppel();
     expect(pool.filter((c) => c.rarete === 'commune')).toHaveLength(6);
@@ -36,7 +36,7 @@ describe("l'Appel avec les créatures en jeu", () => {
   });
 });
 
-describe("les renforts de l'Éveil", () => {
+describe("les renforts de l’Éveil", () => {
   it('★1 renforce le passif, ★3 la spéciale, de 15 % ; coût et durées ne bougent pas', async () => {
     const { ficheDeCombat } = await import('../src/creatures');
     const { creatures } = await import('@patalight/donnees');
@@ -54,7 +54,7 @@ describe("les renforts de l'Éveil", () => {
     expect(statut3?.tours).toBe(statut0?.tours);
   });
 
-  it("l'énergie d'un passif monte au multiple de 5 supérieur", async () => {
+  it("l’énergie d’un passif monte au multiple de 5 supérieur", async () => {
     const { renforcerLePassif } = await import('../src/creatures');
     expect(renforcerLePassif({ type: 'soins_donnent_energie', montant: 15 }).montant).toBe(20);
     expect(renforcerLePassif({ type: 'energie_par_ko_ennemi', montant: 25 }).montant).toBe(30);
@@ -105,7 +105,7 @@ describe('la réécriture des textes', () => {
         const a = apres[i]!;
         if (typeof a.coef === 'number' && a.coef !== e.coef) expect(t, `${d.id} stade ${stade} coef`).toContain(`${virgule(a.coef)} ×`);
         if (typeof a.pct === 'number' && a.pct !== e.pct) expect(t, `${d.id} stade ${stade} pct`).toContain(`${Math.abs(a.pct)} %`);
-        if (a.type === 'energie' && a.montant !== e.montant) expect(t, `${d.id} stade ${stade} énergie`).toContain(`${Math.abs(a.montant as number)} d'énergie`);
+        if (a.type === 'energie' && a.montant !== e.montant) expect(t, `${d.id} stade ${stade} énergie`).toContain(`${Math.abs(a.montant as number)} d’énergie`);
       });
     }
   });

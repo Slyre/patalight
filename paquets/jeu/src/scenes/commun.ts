@@ -1,3 +1,4 @@
+import { insecable } from '../textes';
 import { APPEL, TOUTES_LES_BRELOQUES, type Camp, type Placement } from '@patalight/coeur';
 import { creatures, formes, rampe, veille48 } from '@patalight/donnees';
 import Phaser from 'phaser';
@@ -42,7 +43,7 @@ const ICONES = [
   'famille-follets', 'famille-mechas', 'famille-ombres',
   'role-rempart', 'role-assaillant', 'role-guerisseur', 'role-entraveur', 'role-soutien',
   'stat-pv', 'stat-atq', 'stat-def', 'stat-vit',
-  // le Cœur de lueur (étape T), qui paie l'évolution
+  // le Cœur de lueur (étape T), qui paie l’évolution
   'coeur-de-lueur',
 ];
 
@@ -63,7 +64,7 @@ export const EFFETS_ANIMES = [
   'volte', 'venin', 'ressac', 'prise-de-la-mante', 'cristallisation',
   // lot 3 (étape 30)
   'curee', 'rempart-dore', 'ballet-des-lames',
-  // l'Appel (étape 31) : la créature qui se dessine
+  // l’Appel (étape 31) : la créature qui se dessine
   'apparition',
   // les mécaniques des Gardiens (étape 26)
   'veille-des-pierres', 'maree-montante', 'sporee',
@@ -78,7 +79,7 @@ export function effetsDesFormes(): [string, boolean][] {
     const s = SPECIALES[f.id];
     if (s && !s.provisoire && !(EFFETS_ANIMES as readonly string[]).includes(s.fx)) vus.set(s.fx, !!s.grande);
   }
-  // l'évolution elle-même (étape 46), en 12 images comme une Apogée
+  // l’évolution elle-même (étape 46), en 12 images comme une Apogée
   vus.set('evolution', true);
   return [...vus];
 }
@@ -107,7 +108,7 @@ export function creerAnimations(scene: Phaser.Scene): void {
 
 /**
  * Les styles de texte, en pixels du monde (640×360). Les textes sont rendus à
- * la résolution de l'écran : à l'échelle 3, un texte de 9 px fait 27 pixels
+ * la résolution de l’écran : à l’échelle 3, un texte de 9 px fait 27 pixels
  * réels, fin et net, comme dans les maquettes de Gemini.
  */
 export type Police = 'titre' | 'gros' | 'chiffre' | 'petitchiffre' | 'texte' | 'nom' | 'etiquette';
@@ -130,26 +131,47 @@ export const TUBE = {
   /** Le bouclier : du verre bleu qui prolonge la vie, à la suite de la lumière ambrée. */
   bouclier: ['#46c7df', '#baf0f3', '#baf0f3', '#46c7df', '#028cbc'],
 };
-/** Allié ou adversaire : or pour ton équipe, rose braise pour l'adversaire, partout dans l'interface. */
+/** Allié ou adversaire : or pour ton équipe, rose braise pour l’adversaire, partout dans l’interface. */
 export const CAMP = { joueur: '#facf7b', adversaire: '#e1627c' };
 
 /** Tout ce que les deux scènes chargent ; Phaser ne recharge pas une clé déjà connue. */
 /**
- * Le premier chargement compte plusieurs centaines d'images (calques des 48 formes, effets) : une ligne au centre
+ * Le premier chargement compte plusieurs centaines d’images (calques des 48 formes, effets) : une ligne au centre
  * de la page dit où il en est, puis disparaît ; les écrans suivants trouvent tout déjà chargé.
  */
 function montrerLeChargement(scene: Phaser.Scene): void {
   scene.load.once('start', () => {
     if (scene.load.totalToLoad < 40) return;
+    // dix lanternes qui s'allument une à une au-dessus de la ligne (audit D39 : le texte seul sur fond uni)
     let el = document.getElementById('chargement');
     if (!el) {
-      el = document.createElement('p');
+      el = document.createElement('div');
       el.id = 'chargement';
-      el.setAttribute('role', 'status');
-      el.style.cssText = 'position:fixed;inset:0;margin:auto;height:2em;text-align:center;font:28px "Jersey 15",sans-serif;color:#f6d39a;letter-spacing:1px;pointer-events:none';
+      el.style.cssText = 'position:fixed;inset:0;margin:auto;height:5em;text-align:center;font:28px "Jersey 15",sans-serif;color:#f6d39a;letter-spacing:1px;pointer-events:none';
+      const rang = document.createElement('div');
+      rang.setAttribute('aria-hidden', 'true');
+      rang.style.cssText = 'display:flex;gap:10px;justify-content:center;margin-bottom:12px';
+      for (let k = 0; k < 10; k++) {
+        const l = document.createElement('span');
+        l.style.cssText = 'width:12px;height:18px;border-radius:5px 5px 3px 3px;border:2px solid #6a4a2a;background:#2a1f2c;transition:background .2s,box-shadow .2s';
+        rang.appendChild(l);
+      }
+      const ligne = document.createElement('p');
+      ligne.setAttribute('role', 'status');
+      ligne.style.margin = '0';
+      el.append(rang, ligne);
       document.body.appendChild(el);
     }
-    const ecrire = (v: number) => (el!.textContent = `Les lanternes s’allument… ${Math.round(v * 100)} %`);
+    const lanternes = [...el.firstElementChild!.children] as HTMLElement[];
+    const ligne = el.lastElementChild as HTMLElement;
+    const ecrire = (v: number) => {
+      ligne.textContent = `Les lanternes s’allument… ${Math.round(v * 100)} %`;
+      lanternes.forEach((l, k) => {
+        const allumee = v * 10 >= k + 1;
+        l.style.background = allumee ? '#f8b84e' : '#2a1f2c';
+        l.style.boxShadow = allumee && !MOUVEMENT_REDUIT ? '0 0 10px 3px #f8962d88' : 'none';
+      });
+    };
     ecrire(0);
     scene.load.on('progress', ecrire);
     const retirer = () => {
@@ -168,7 +190,7 @@ export function chargerLesImages(scene: Phaser.Scene): void {
   // la jarre de la Réserve (étape 27) : vide, un tiers, deux tiers, pleine, puis le débouchage en quatre images
   scene.load.spritesheet('lk-reserve', 'combat/lanterne/reserve.png', { frameWidth: 52, frameHeight: 64 });
   // étape 32 : le ruban des nouvelles venues
-  // (ramené sur la grille du jeu : 24 × 8, affiché à l'échelle 1)
+  // (ramené sur la grille du jeu : 24 × 8, affiché à l’échelle 1)
   scene.load.image('kit-ruban', 'combat/kit/ruban-24.png');
   for (const k of EFFETS_ANIMES) scene.load.spritesheet(`fx-${k}`, `combat/effets-animes/${k}.png`, { frameWidth: 160, frameHeight: 180 });
   // les spéciales des formes évoluées (étape T) : 8 images de 160 × 180, les Apogées 12 images de 320 × 240
@@ -184,7 +206,7 @@ export function chargerLesImages(scene: Phaser.Scene): void {
   }
   for (const e of EFFETS) scene.load.image(`effet-${e}`, `combat/effets/${e}.png`);
   for (const i of ICONES) scene.load.image(i, `combat/icones/${i}.png`);
-  // les breloques (étape 5, en jeu à l'étape U) et les Phares d'élément (étape 47)
+  // les breloques (étape 5, en jeu à l’étape U) et les Phares d’élément (étape 47)
   for (const b of TOUTES_LES_BRELOQUES) scene.load.image(`breloque-${b}`, `combat/breloques/${b}.png`);
   scene.load.spritesheet('lk-phares', 'combat/lanterne/phares.png', { frameWidth: 34, frameHeight: 58 });
   chargerLesCoups(scene);
@@ -192,20 +214,23 @@ export function chargerLesImages(scene: Phaser.Scene): void {
 }
 
 /**
- * Où se posent les pieds d'une créature, selon sa case. Le sol praticable du
+ * Où se posent les pieds d’une créature, selon sa case. Le sol praticable du
  * décor (le chemin de terre) commence à y = 280, au niveau du pied du
- * lampadaire : au-dessus, c'est la bruyère du fond, et une créature posée là
+ * lampadaire : au-dessus, c’est la bruyère du fond, et une créature posée là
  * paraîtrait flotter dans le paysage. Les rangées sont décalées en biais : la
  * plus lointaine plus près du centre.
  */
 export function positionDeCase(camp: Camp, colonne: Placement['colonne'], rangee: number): { x: number; y: number } {
   const sens = camp === 'joueur' ? 1 : -1;
-  const x = 320 + sens * (colonne === 'avant' ? 68 : 152) + sens * (rangee - 1) * 18;
-  return { x, y: 284 + rangee * 22 };
+  // avant et arrière écartés de 98 px, rangées décalées de 40 px en biais et de 24 px en profondeur ; jamais sous
+  // les panneaux des côtés (x entre 130 et 510) : chaque créature garde sa place et sa barre (audit D10)
+  const brut = 320 + sens * (colonne === 'avant' ? 62 : 160) + sens * (rangee - 1) * 40;
+  const x = Math.max(130, Math.min(510, brut));
+  return { x, y: 284 + rangee * 24 };
 }
 
-/** Le décor en couches, avec ses lucioles ; rend la fonction qui l'anime. */
-/** Les décors des trois chapitres, dans l'ordre. */
+/** Le décor en couches, avec ses lucioles ; rend la fonction qui l’anime. */
+/** Les décors des trois chapitres, dans l’ordre. */
 export const DECORS = ['lande', 'marais', 'champignons'] as const;
 
 /** La bande vide des premiers plans (y 280 à 300 dans les trois décors) : au-dessus, ce qui est posé au fond ; dessous, les racines. */
@@ -254,10 +279,11 @@ export interface StyleDeTexte {
 }
 export type Texte = Phaser.GameObjects.Text;
 
-/** Un texte rendu à la résolution de l'écran ; position en pixels du monde. */
+/** Un texte rendu à la résolution de l’écran ; position en pixels du monde. */
 export function texte(scene: Phaser.Scene, x: number, y: number, contenu: string, style: StyleDeTexte, origine: [number, number] = [0, 0]): Texte {
   const p = POLICES[style.police ?? 'texte'];
-  const t = scene.add.text(x, y, contenu, {
+  // la typographie française partout : pas de « ! » ni de « » » seuls en début de ligne (audit D30)
+  const t = scene.add.text(x, y, insecable(contenu), {
     fontFamily: `"${p.famille ?? 'Jersey 10'}", sans-serif`,
     fontSize: `${p.taille}px`,
     fontStyle: p.graisse,
@@ -277,7 +303,7 @@ export function adoucirIcones(scene: Phaser.Scene): void {
   }
 }
 
-/** La caméra cadre le monde de 640×360 sur tout le canevas, quelle que soit l'échelle. */
+/** La caméra cadre le monde de 640×360 sur tout le canevas, quelle que soit l’échelle. */
 export function cadrer(scene: Phaser.Scene): void {
   const appliquer = () => {
     const f = affichage.facteur;
@@ -294,7 +320,7 @@ export function panneau(scene: Phaser.Scene, x: number, y: number, l: number, h:
   return scene.add.nineslice(x, y, `lk-${cle}`, undefined, l, h, 16, 16, 16, 16).setOrigin(0, 0).setDepth(1000);
 }
 
-/** La plaque de titre en onglet, à cheval sur le haut d'un cadre. */
+/** La plaque de titre en onglet, à cheval sur le haut d’un cadre. */
 export function plaque(scene: Phaser.Scene, cx: number, y: number, contenu: string, couleur = C.parchemin[2]!): { fond: Phaser.GameObjects.NineSlice; texte: Texte } {
   const t = texte(scene, cx, y + 8.5, contenu, { couleur, police: 'nom' }, [0.5, 0.5]);
   const l = Math.max(56, Math.round(t.width) + 46);
@@ -303,7 +329,7 @@ export function plaque(scene: Phaser.Scene, cx: number, y: number, contenu: stri
   return { fond, texte: t };
 }
 
-/** Un petit cartel carré : numéros d'étape, compteur d'actions. */
+/** Un petit cartel carré : numéros d’étape, compteur d’actions. */
 export function cartel(scene: Phaser.Scene, cx: number, y: number, contenu: string, couleur = C.parchemin[2]!, police: Police = 'nom', h = 18): Phaser.GameObjects.GameObject[] {
   const t = texte(scene, cx, y + h / 2, contenu, { couleur, police }, [0.5, 0.5]);
   const petit = h < 16;
@@ -327,8 +353,8 @@ export function filet(scene: Phaser.Scene, x: number, y: number, l: number): Pha
 
 /**
  * La créature entière en miniature dans un disque, pour les médaillons. Elle est
- * réduite avec lissage à la résolution de l'écran (diamètre × facteur), puis
- * affichée à 1/facteur : une petite figurine nette, lisible d'un coup d'œil.
+ * réduite avec lissage à la résolution de l’écran (diamètre × facteur), puis
+ * affichée à 1/facteur : une petite figurine nette, lisible d’un coup d'œil.
  */
 export function portrait(scene: Phaser.Scene, id: string, d = 20, retourne = false, texture = `creature-${id}`): string {
   const f = affichage.facteur;
@@ -350,12 +376,24 @@ export function portrait(scene: Phaser.Scene, id: string, d = 20, retourne = fal
   canevas.width = D;
   canevas.height = D;
   const ctx = canevas.getContext('2d')!;
-  ctx.imageSmoothingEnabled = true;
-  ctx.imageSmoothingQuality = 'high';
-  // la figurine tient dans 86 % du disque, posée un peu bas pour que la tête respire
-  const e = (D * 0.86) / Math.max(lb, hb);
-  const w = lb * e;
-  const h = hb * e;
+  // la figurine tient dans 86 % du disque, posée un peu bas pour que la tête respire. Pixels nets (audit D01) :
+  // chaque pixel de la créature devient k × k pixels d’écran (k entier), ou n × n pixels de la créature se fondent
+  // en un seul (n entier, couleur la plus présente du bloc) ; jamais de lissage
+  // L'échelle est la même pour toutes les créatures d'un même disque (celle qui ferait tenir une créature de
+  // 64 px), sauf pour une plus grande, qui descend d'un cran pour tenir : pas de créature deux fois plus grosse que
+  // sa voisine dans une même rangée de portraits (revue de l'audit D01)
+  const echelleDe = (taille: number) => (D * 0.86) / taille;
+  const permise = (e: number) => (e >= 1 ? Math.floor(e) : 1 / Math.ceil(1 / e));
+  const f0 = Math.min(permise(echelleDe(64)), permise(echelleDe(Math.max(lb, hb))));
+  const image = c0.getImageData(x0, y0, lb, hb);
+  const reduite = f0 >= 1 ? agrandirNet(image, f0) : reduireNet(image, Math.round(1 / f0));
+  const w = reduite.width;
+  const h = reduite.height;
+  const tmp2 = document.createElement('canvas');
+  tmp2.width = w;
+  tmp2.height = h;
+  tmp2.getContext('2d')!.putImageData(reduite, 0, 0);
+  ctx.imageSmoothingEnabled = false;
   ctx.save();
   ctx.beginPath();
   ctx.arc(D / 2, D / 2, D / 2, 0, Math.PI * 2);
@@ -364,11 +402,65 @@ export function portrait(scene: Phaser.Scene, id: string, d = 20, retourne = fal
     ctx.translate(D, 0);
     ctx.scale(-1, 1);
   }
-  ctx.drawImage(tmp, x0, y0, lb, hb, (D - w) / 2, (D - h) / 2 + D * 0.04, w, h);
+  ctx.drawImage(tmp2, Math.round((D - w) / 2), Math.round((D - h) / 2 + D * 0.04));
   ctx.restore();
   scene.textures.addCanvas(cle, canevas);
-  scene.textures.get(cle).setFilter(Phaser.Textures.FilterMode.LINEAR);
+  scene.textures.get(cle).setFilter(Phaser.Textures.FilterMode.NEAREST);
   return cle;
+}
+
+/** Chaque pixel devient un carré de k × k. */
+export function agrandirNet(src: ImageData, k: number): ImageData {
+  const out = new ImageData(src.width * k, src.height * k);
+  for (let j = 0; j < out.height; j++)
+    for (let i = 0; i < out.width; i++) {
+      const a = ((j / k | 0) * src.width + (i / k | 0)) * 4;
+      const b = (j * out.width + i) * 4;
+      for (let c = 0; c < 4; c++) out.data[b + c] = src.data[a + c]!;
+    }
+  return out;
+}
+
+/**
+ * Chaque bloc de n × n pixels devient un seul pixel : la couleur opaque la plus présente du bloc, s’il est opaque
+ * au moins pour un tiers ; les contours sombres gardent la priorité à égalité (ils dessinent la silhouette).
+ */
+export function reduireNet(src: ImageData, n: number): ImageData {
+  const W = Math.ceil(src.width / n);
+  const H = Math.ceil(src.height / n);
+  const out = new ImageData(W, H);
+  for (let j = 0; j < H; j++)
+    for (let i = 0; i < W; i++) {
+      const compte = new Map<number, number>();
+      let total = 0;
+      let opaques = 0;
+      for (let y = j * n; y < Math.min(src.height, (j + 1) * n); y++)
+        for (let x = i * n; x < Math.min(src.width, (i + 1) * n); x++) {
+          total++;
+          const a = (y * src.width + x) * 4;
+          if (src.data[a + 3]! < 128) continue;
+          opaques++;
+          const cle = (src.data[a]! << 16) | (src.data[a + 1]! << 8) | src.data[a + 2]!;
+          compte.set(cle, (compte.get(cle) ?? 0) + 1);
+        }
+      if (opaques * 3 < total) continue;
+      let meilleure = 0;
+      let vu = -1;
+      for (const [c, k] of compte) {
+        const sombre = ((c >> 16) & 255) + ((c >> 8) & 255) + (c & 255) < 150;
+        const score = k + (sombre ? 0.5 : 0);
+        if (score > vu) {
+          vu = score;
+          meilleure = c;
+        }
+      }
+      const b = (j * W + i) * 4;
+      out.data[b] = (meilleure >> 16) & 255;
+      out.data[b + 1] = (meilleure >> 8) & 255;
+      out.data[b + 2] = meilleure & 255;
+      out.data[b + 3] = 255;
+    }
+  return out;
 }
 
 /** Le médaillon de laiton avec son contenu (un buste ou une icône), en trois tailles : 28, 22 ou 16 px. */
@@ -376,7 +468,7 @@ export function medaillon(scene: Phaser.Scene, x: number, y: number, contenu: st
   const cle = taille === 28 ? 'lk-medaillon' : taille === 22 ? 'lk-medaillon-moyen' : 'lk-medaillon-petit';
   const fond = scene.add.image(x, y, cle).setOrigin(0, 0).setDepth(profondeur);
   const dedans = scene.add.image(x + taille / 2, y + taille / 2, contenu).setDepth(profondeur + 1);
-  // une miniature est déjà rendue à la résolution de l'écran : on la ramène à sa taille du monde
+  // une miniature est déjà rendue à la résolution de l’écran : on la ramène à sa taille du monde
   dedans.setScale(contenu.startsWith('portrait-') ? 1 / affichage.facteur : echelleContenu);
   return [fond, dedans];
 }
@@ -402,23 +494,23 @@ export function ombre(scene: Phaser.Scene, largeur: number): string {
   return cle;
 }
 
-/** Une créature posée sur sa case, avec son ombre ; l'adversaire est retourné. */
+/** Une créature posée sur sa case, avec son ombre ; l’adversaire est retourné. */
 export function poserSprite(scene: Phaser.Scene, id: string, famille: string, camp: Camp, x: number, y: number, apparence: Apparence = 'ordinaire'): { sprite: Phaser.GameObjects.Sprite; ombre: Phaser.GameObjects.Image; flotte: boolean; anime: boolean } {
   const flotte = famille === 'follets';
   const largeurOmbre = Math.max(16, Math.min(40, Math.round(LARGEUR[id]! * (flotte ? 0.6 : 0.8))));
   const o = scene.add.image(x, y, ombre(scene, largeurOmbre)).setOrigin(0.5, 0.5).setDepth(y - 1).setAlpha(flotte ? 0.35 : 0.5);
-  // les sprites regardent vers la gauche : l'adversaire, à gauche, est retourné
+  // les sprites regardent vers la gauche : l’adversaire, à gauche, est retourné
   const sprite = scene.add.sprite(x, y, `creature-${id}`).setOrigin(0.5, 112 / 128).setDepth(y).setFlipX(camp === 'adversaire');
-  // la boucle de repos par calques, si la créature a les siens ; chacune part d'une image différente
+  // la boucle de repos par calques, si la créature a les siens ; chacune part d’une image différente
   composerRepos(scene);
   const anime = aSonRepos(scene, id);
-  // l'apparence choisie (section 4.9) : ordinaire, Autre-lueur ou Prisme
+  // l’apparence choisie (section 4.9) : ordinaire, Autre-lueur ou Prisme
   habiller(sprite, id, apparence, anime, Math.floor(Math.abs(x * 7 + y * 3)) % IMAGES_DE_REPOS);
   if (anime) faireCligner(sprite, id, Math.round(x * 31 + y));
   return { sprite, ombre: o, flotte, anime };
 }
 
-/** La respiration d'un pixel (deux pour les Follets, qui flottent). */
+/** La respiration d’un pixel (deux pour les Follets, qui flottent). */
 export function souffle(t: number, phase: number, flotte: boolean, anime = false): number {
   // une créature animée par calques respire déjà dans sa boucle : seul reste le décalage des créatures qui flottent
   if (anime) return flotte ? -3 : 0;
@@ -454,6 +546,12 @@ export class Bouton {
     const [l, h] = genre === 'petit' ? [6, 5] : [10, 8];
     this.fond = scene.add.nineslice(x, y, cle, undefined, largeur, hauteur, l, l, h, h).setOrigin(0, 0).setDepth(1000);
     this.fond.setInteractive({ useHandCursor: true });
+    // au doigt, un bouton se touche sur 28 × 28 pixels du jeu au moins, même s'il est dessiné plus petit (audit D24)
+    if (TACTILE) {
+      const dx = Math.max(0, Math.ceil((28 - largeur) / 2));
+      const dy = Math.max(0, Math.ceil((28 - hauteur) / 2));
+      if (dx || dy) this.agrandirZone(dx, dy, dy);
+    }
     this.fond.on('pointerover', () => this.actif && this.etat('survol'));
     this.fond.on('pointerout', () => {
       this.presse = false;
@@ -478,7 +576,7 @@ export class Bouton {
     this.ecrire(contenu);
   }
 
-  /** L'action du bouton, avec son rebond et son clic (aussi pour un raccourci clavier). */
+  /** L’action du bouton, avec son rebond et son clic (aussi pour un raccourci clavier). */
   declencher(): void {
     if (!this.actif) return;
     this.rebondir();
@@ -486,7 +584,7 @@ export class Bouton {
     this.action();
   }
 
-  /** Le bouton enfoncé descend d'un pixel, étiquettes comprises. */
+  /** Le bouton enfoncé descend d’un pixel, étiquettes comprises. */
   private decaler(dy: number): void {
     this.rebond?.stop();
     this.rebond = undefined;
@@ -494,7 +592,7 @@ export class Bouton {
     this.etiquettes.forEach((e) => (e.y = (e.getData('y0') as number) + dy));
   }
 
-  /** Relâché, il remonte en dépassant d'un pixel vers le haut avant de se poser (section 8.6). */
+  /** Relâché, il remonte en dépassant d’un pixel vers le haut avant de se poser (section 8.6). */
   private rebondir(): void {
     if (!this.fond.active) return;
     this.rebond?.stop();
@@ -570,7 +668,7 @@ export class Bouton {
     return this;
   }
 
-  /** Monte le bouton au-dessus d'une fenêtre (les Réglages). */
+  /** Monte le bouton au-dessus d’une fenêtre (les Réglages). */
   monterAu(profondeur: number): this {
     this.profondeur = profondeur;
     this.fond.setDepth(profondeur);
@@ -592,7 +690,7 @@ export class Bouton {
   }
 }
 
-/** Les écrans que la barre d'onglets relie, dans l'ordre. */
+/** Les écrans que la barre d’onglets relie, dans l’ordre. */
 export const ONGLETS = [
   { cle: 'route', nom: 'Route' },
   { cle: 'equipe', nom: 'Équipe' },
@@ -601,12 +699,12 @@ export const ONGLETS = [
 ] as const;
 
 /**
- * La barre d'onglets, en haut à droite, sur tous les écrans : l'onglet de
- * l'écran ouvert est une plaque claire, les autres des plaques sombres.
+ * La barre d’onglets, en haut à droite, sur tous les écrans : l’onglet de
+ * l’écran ouvert est une plaque claire, les autres des plaques sombres.
  */
 export function poserOnglets(scene: Phaser.Scene, actif: (typeof ONGLETS)[number]['cle'], aller: (cle: string) => void, hauteur = 22): void {
   const l = 48;
-  // l'onglet d'Appel compte les Appels que la Cire paie déjà (maquette 7.3), dans une petite plaque à son coin
+  // l’onglet d’Appel compte les Appels que la Cire paie déjà (maquette 7.3), dans une petite plaque à son coin
   const appels = Math.floor((etat.partie.cire ?? 0) / APPEL.prix);
   ONGLETS.forEach((o, i) => {
     const x = 640 - 8 - (ONGLETS.length - i) * (l + 3) + 3;
@@ -616,7 +714,7 @@ export function poserOnglets(scene: Phaser.Scene, actif: (typeof ONGLETS)[number
       b.briller(true);
     } else new Bouton(scene, x, 8, l, hauteur, o.nom, () => aller(o.cle), 'sombre', 'nom');
     if (o.cle === 'appel' && appels > 0 && actif !== 'appel') {
-      const [fond, t] = cartel(scene, x + l - 4, 1, appels > 99 ? '99+' : String(appels), C.braise[4]!, 'etiquette', 12) as [Phaser.GameObjects.NineSlice, Texte];
+      const [fond, t] = cartel(scene, x + l - 2, 0, appels > 99 ? '99+' : String(appels), C.braise[4]!, 'etiquette', 12) as [Phaser.GameObjects.NineSlice, Texte];
       fond.setDepth(1004);
       t.setDepth(1005);
     }
@@ -630,7 +728,7 @@ export function poserOnglets(scene: Phaser.Scene, actif: (typeof ONGLETS)[number
   // au clavier, sur tous les écrans : 1 à 4 pour les onglets, R pour les Réglages (jamais derrière une fenêtre)
   scene.input.keyboard?.on('keydown', (e: KeyboardEvent) => {
     if (e.repeat || fenetreOuverte(scene) || e.ctrlKey || e.metaKey || e.altKey) return;
-    // e.code ne dépend pas de la disposition : la rangée du haut d'un clavier AZERTY (&, é, ", ') marche sans Maj, le pavé numérique aussi
+    // e.code ne dépend pas de la disposition : la rangée du haut d’un clavier AZERTY (&, é, ", ') marche sans Maj, le pavé numérique aussi
     const m = /^(?:Digit|Numpad)([1-9])$/.exec(e.code);
     const n = m ? Number(m[1]) : NaN;
     if (Number.isInteger(n) && n >= 1 && n <= ONGLETS.length) {
@@ -640,21 +738,21 @@ export function poserOnglets(scene: Phaser.Scene, actif: (typeof ONGLETS)[number
   });
 }
 
-/** Une fenêtre (Réglages, taux…) est ouverte : les raccourcis de l'écran derrière se taisent. */
+/** Une fenêtre (Réglages, taux…) est ouverte : les raccourcis de l’écran derrière se taisent. */
 export function fenetreOuverte(scene: Phaser.Scene): boolean {
   return scene.data.get('fenetre') === true;
 }
 
-/** La phrase d'aide du clavier commune à tous les écrans à onglets. */
+/** La phrase d’aide du clavier commune à tous les écrans à onglets. */
 export const AIDE_ONGLETS = '1 à 4 : onglets · R : Réglages';
 
 /**
- * Des étoiles d'Éveil dessinées au pixel (la police n'a pas d'étoile nette) :
- * total étoiles de 7 px, les n premières pleines d'or, les autres en creux de laiton.
+ * Des étoiles d’Éveil dessinées au pixel (la police n’a pas d’étoile nette) :
+ * total étoiles de 7 px, les n premières pleines d’or, les autres en creux de laiton.
  */
 export function etoiles(scene: Phaser.Scene, x: number, y: number, n: number, total = 5, profondeur = 1002, grande = false): Phaser.GameObjects.Graphics {
   const g = scene.add.graphics().setDepth(profondeur);
-  // une étoile de 7 × 7 (ou 9 × 9) : rangées de pixels, du haut vers le bas, dans les ors de l'étape 32
+  // une étoile de 7 × 7 (ou 9 × 9) : rangées de pixels, du haut vers le bas, dans les ors de l’étape 32
   const forme = grande
     ? ['....#....', '...###...', '...###...', '#########', '.#######.', '..#####..', '..#####..', '.###.###.', '.##...##.']
     : ['...#...', '...#...', '#######', '.#####.', '..###..', '.##.##.', '.#...#.'];
@@ -665,7 +763,7 @@ export function etoiles(scene: Phaser.Scene, x: number, y: number, n: number, to
       [...ligne].forEach((c, i) => {
         if (c !== '#') return;
         const bord = j === 0 || i === 0 || i === ligne.length - 1 || ligne[i - 1] !== '#' || ligne[i + 1] !== '#' || forme[j - 1]?.[i] !== '#' || forme[j + 1]?.[i] !== '#';
-        // pleine : bord d'or brun, cœur d'or clair, un éclat en haut à gauche ; vide : laiton sur fond sombre
+        // pleine : bord d’or brun, cœur d’or clair, un éclat en haut à gauche ; vide : laiton sur fond sombre
         const eclat = pleine && !bord && j <= forme.length / 2 && i <= ligne.length / 2;
         g.fillStyle(hex(pleine ? (bord ? '#937706' : eclat ? '#f7f7b0' : '#eae142') : bord ? '#916343' : '#3d241e'), 1).fillRect(x + k * pas + i, y + j, 1, 1);
       }),
@@ -676,12 +774,12 @@ export function etoiles(scene: Phaser.Scene, x: number, y: number, n: number, to
 
 /**
  * Les Réglages : le son, et la sauvegarde à garder dans un fichier (section 9.4).
- * Une fenêtre par-dessus l'écran ; rien ne bouge derrière tant qu'elle est ouverte.
+ * Une fenêtre par-dessus l’écran ; rien ne bouge derrière tant qu’elle est ouverte.
  */
 export function ouvrirReglages(scene: Phaser.Scene): void {
   const objets: Phaser.GameObjects.GameObject[] = [];
   const boutons: Bouton[] = [];
-  // tant que la fenêtre est ouverte, l'enchaînement attend (la Route lit ce drapeau)
+  // tant que la fenêtre est ouverte, l’enchaînement attend (la Route lit ce drapeau)
   scene.data.set('fenetre', true);
   const voile = scene.add.rectangle(0, 0, 640, 360, hex(C.nuit[0]!), 0.7).setOrigin(0, 0).setDepth(5000).setInteractive();
   objets.push(voile);
@@ -717,7 +815,7 @@ export function ouvrirReglages(scene: Phaser.Scene): void {
     direAuLecteur(`Son : ${etat.son ? 'oui' : 'non'}.`);
   });
   touches.s = son;
-  // le mouvement réduit : celui du système, ou forcé ; il s'applique tout de suite
+  // le mouvement réduit : celui du système, ou forcé ; il s’applique tout de suite
   const NOM_DU_MOUVEMENT: Record<ChoixDuMouvement, string> = { systeme: 'comme le système', oui: 'oui', non: 'non' };
   const mouvement = bouton(120, `Mouvement réduit : ${NOM_DU_MOUVEMENT[choixDuMouvement()]} (M)`, () => {
     const suite: Record<ChoixDuMouvement, ChoixDuMouvement> = { systeme: 'oui', oui: 'non', non: 'systeme' };
@@ -729,7 +827,7 @@ export function ouvrirReglages(scene: Phaser.Scene): void {
     direAuLecteur(`Mouvement réduit : ${NOM_DU_MOUVEMENT[nouveau]}. ${phrase}`);
   });
   touches.m = mouvement;
-  // le plein écran, quand le navigateur le permet (l'application installée l'est déjà)
+  // le plein écran, quand le navigateur le permet (l’application installée l’est déjà)
   if (document.fullscreenEnabled) {
     const libelle = () => (document.fullscreenElement ? 'Quitter le plein écran (P)' : 'Plein écran (P)');
     const plein = bouton(144, libelle(), () => {
@@ -740,7 +838,7 @@ export function ouvrirReglages(scene: Phaser.Scene): void {
   }
   touches.x = bouton(170, 'Exporter la sauvegarde (X)', () => {
     exporter();
-    // le navigateur seul sait si le fichier est arrivé : on dit ce qu'on sait
+    // le navigateur seul sait si le fichier est arrivé : on dit ce qu’on sait
     message.setText('Téléchargement lancé : garde le fichier en lieu sûr.');
     direAuLecteur('Téléchargement de la sauvegarde lancé : garde le fichier en lieu sûr.');
   });
@@ -751,7 +849,7 @@ export function ouvrirReglages(scene: Phaser.Scene): void {
       direAuLecteur(erreur ? `Import refusé : ${erreur}.` : 'Import annulé.');
     });
   });
-  // Nouvelle partie : un premier appui demande confirmation, le second efface (l'ancienne reste de côté)
+  // Nouvelle partie : un premier appui demande confirmation, le second efface (l’ancienne reste de côté)
   let confirmer = false;
   const neuve = bouton(218, 'Nouvelle partie (N)', () => {
     if (!confirmer) {
@@ -781,7 +879,7 @@ export function ouvrirReglages(scene: Phaser.Scene): void {
 const PENTE = 90;
 const DUREE_VOLET = 260;
 
-/** La bande de nuit du volet, bordée d'un fil de lueur ; `bord` est l'abscisse de son bord en haut de l'écran. */
+/** La bande de nuit du volet, bordée d’un fil de lueur ; `bord` est l’abscisse de son bord en haut de l’écran. */
 function dessinerVolet(g: Phaser.GameObjects.Graphics, bord: number, couvreADroite: boolean): void {
   g.clear();
   const nuit = hex(C.nuit[0]!);
@@ -795,11 +893,17 @@ function dessinerVolet(g: Phaser.GameObjects.Graphics, bord: number, couvreADroi
   g.lineBetween(bord + (couvreADroite ? 3 : -3), 0, bord - PENTE + (couvreADroite ? 3 : -3), 360);
 }
 
-/** Un volet diagonal couvre l'écran de gauche à droite, puis la scène suivante démarre. */
+/** Un volet diagonal couvre l’écran de gauche à droite, puis la scène suivante démarre. */
 export function quitterVers(scene: Phaser.Scene, cle: string, donnees?: object): void {
-  // chaque changement d'écran suit une action qui compte : on écrit la sauvegarde
+  // chaque changement d’écran suit une action qui compte : on écrit la sauvegarde
   sauver();
   const g = scene.add.graphics().setDepth(9000).setScrollFactor(0);
+  // mouvement réduit : un fondu bref au noir plutôt que le volet qui balaie l’écran (audit D14)
+  if (MOUVEMENT_REDUIT) {
+    g.fillStyle(hex(C.nuit[0]!), 1).fillRect(0, 0, 640, 360).setAlpha(0);
+    scene.tweens.add({ targets: g, alpha: 1, duration: 140, onComplete: () => scene.scene.start(cle, donnees) }).timeScale = 1 / (scene.tweens.timeScale || 1);
+    return;
+  }
   const v = { bord: 0 };
   scene.tweens.add({
     targets: v,
@@ -811,11 +915,16 @@ export function quitterVers(scene: Phaser.Scene, cle: string, donnees?: object):
   }).timeScale = 1 / (scene.tweens.timeScale || 1);
 }
 
-/** À l'arrivée, le volet repart vers la droite et découvre l'écran. */
+/** À l’arrivée, le volet repart vers la droite et découvre l’écran. */
 export function entrerParVolet(scene: Phaser.Scene): void {
   const g = scene.add.graphics().setDepth(9000).setScrollFactor(0);
-  // l'écran encore couvert ne reçoit pas de clic
+  // l’écran encore couvert ne reçoit pas de clic
   scene.input.enabled = false;
+  if (MOUVEMENT_REDUIT) {
+    g.fillStyle(hex(C.nuit[0]!), 1).fillRect(0, 0, 640, 360);
+    scene.tweens.add({ targets: g, alpha: 0, duration: 140, onComplete: () => (g.destroy(), (scene.input.enabled = true)) }).timeScale = 1 / (scene.tweens.timeScale || 1);
+    return;
+  }
   const v = { bord: 0 };
   dessinerVolet(g, 0, true);
   scene.tweens.add({
@@ -832,9 +941,9 @@ export function entrerParVolet(scene: Phaser.Scene): void {
 }
 
 /**
- * Les panneaux arrivent : toute l'interface posée (profondeur 1000 à 1099)
+ * Les panneaux arrivent : toute l’interface posée (profondeur 1000 à 1099)
  * monte de 6 px, dépasse de 2 px vers le haut, puis se pose, en pixels entiers.
- * Les objets créés pendant l'arrivée sont déjà à leur place.
+ * Les objets créés pendant l’arrivée sont déjà à leur place.
  */
 export function faireArriver(scene: Phaser.Scene, delai = 60): void {
   type Mobile = Phaser.GameObjects.GameObject & Phaser.GameObjects.Components.Transform & Phaser.GameObjects.Components.Depth;
@@ -861,23 +970,26 @@ export function faireArriver(scene: Phaser.Scene, delai = 60): void {
 
 // ————————————————————————— accessibilité
 
-/** Le système demande moins de mouvement : pas de secousse d'écran, pas de pulsation. */
+/** Le système demande moins de mouvement : pas de secousse d’écran, pas de pulsation. */
 export { MOUVEMENT_REDUIT } from '../accessibilite';
 import { MOUVEMENT_REDUIT } from '../accessibilite';
 
-/** La secousse d'écran, sauf si le système demande moins de mouvement. */
+/** La secousse d’écran, sauf si le système demande moins de mouvement. */
 export function secouer(scene: Phaser.Scene, duree: number, force: number): void {
   if (!MOUVEMENT_REDUIT) scene.cameras.main.shake(duree, force);
 }
 
 /**
- * Une zone lue par les lecteurs d'écran, hors du canevas : chaque choix au
+ * Une zone lue par les lecteurs d’écran, hors du canevas : chaque choix au
  * clavier ou au doigt y est dit en une phrase.
  */
 /**
- * Un mot bref en bas de l'écran (une touche qui ne fait encore rien, par exemple), dit aussi au lecteur d'écran :
- * il paraît, reste un peu, puis s'efface. Un nouveau mot remplace le précédent.
+ * Un mot bref en bas de l’écran (une touche qui ne fait encore rien, par exemple), dit aussi au lecteur d’écran :
+ * il paraît, reste un peu, puis s’efface. Un nouveau mot remplace le précédent.
  */
+/** Un écran qu'on touche du doigt (téléphone, tablette) : les zones à toucher s'agrandissent. */
+export const TACTILE = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches === true;
+
 export function murmurer(scene: Phaser.Scene, phrase: string, y = 330): void {
   (scene.data.get('murmure') as Phaser.GameObjects.GameObject | undefined)?.destroy();
   const t = texte(scene, 320, y, phrase, { couleur: C.parchemin[2]!, police: 'nom', contour: true }, [0.5, 0.5]).setDepth(1200);
@@ -897,7 +1009,7 @@ export function direAuLecteur(phrase: string): void {
     zone.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;';
     document.body.appendChild(zone);
   }
-  // chaque phrase s'ajoute à la suite (un lecteur les lit l'une après l'autre au lieu d'écraser la précédente) ; on n'en garde que trois
+  // chaque phrase s’ajoute à la suite (un lecteur les lit l’une après l’autre au lieu d’écraser la précédente) ; on n’en garde que trois
   const ligne = document.createElement('p');
   ligne.textContent = phrase;
   zone.appendChild(ligne);

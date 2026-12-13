@@ -5,7 +5,7 @@ import { apparenceDe, coutDeLaSpeciale, eveilDe, texteDeLaSpeciale, texteDuPassi
 import { MAX_EQUIPE, equipeApresGeste, exposees, type Cible, type Colonne, type Origine } from '../equipe';
 import { dansLesPlaces, placesDEquipe } from '../deblocages';
 import { etat } from '../etat';
-import { affichage } from '../echelle';
+import { affichage, net, netDans } from '../echelle';
 import { etapeDeLaRoute } from '../route';
 import { compact, insecable } from '../textes';
 import { jouer } from '../sons';
@@ -16,9 +16,9 @@ import { aSonRepos, composerRepos, faireCligner } from './repos';
 import { habiller, texteFixe } from './apparence';
 
 /**
- * L'écran d'Équipe (jalon 3, section 7.3).
+ * L’écran d’Équipe (jalon 3, section 7.3).
  *
- * Grille de 8 px. À gauche, la puissance et la fiche de ce qu'on survole (une
+ * Grille de 8 px. À gauche, la puissance et la fiche de ce qu’on survole (une
  * créature ou une synergie). Au centre, les six cases de ta formation, colonne
  * avant à gauche comme sur le terrain (ton équipe regarde vers la gauche). À
  * droite, les sept synergies. En bas, toutes tes créatures.
@@ -26,7 +26,7 @@ import { habiller, texteFixe } from './apparence';
  * Deux façons de composer : glisser une créature vers une case, ou la toucher
  * puis toucher la case (au doigt, un premier toucher montre le résultat, un
  * second le confirme). Pendant le geste, la formation, la réserve, les
- * synergies et la puissance montrent déjà ce qu'on obtiendrait. Une pose se
+ * synergies et la puissance montrent déjà ce qu’on obtiendrait. Une pose se
  * défait pendant quelques secondes avec « Annuler ».
  */
 
@@ -37,7 +37,7 @@ interface Case {
   y: number;
 }
 
-// ——— la grille de l'écran (pixels du monde, pas de 8)
+// ——— la grille de l’écran (pixels du monde, pas de 8)
 const HAUT = { y: 8, h: 26 };
 const FORMATION = { x: 144, y: 44, l: 248, h: 214 };
 const SYNERGIE = { x: 400, y: 44, l: 232, h: 214 };
@@ -54,9 +54,9 @@ const L_TUILE = 50;
 const H_TUILE = 50;
 const PAS_TUILE = 56;
 /**
- * La rangée défile quand elle ne tient plus (section 10.2, E2) : par pas d'une
- * tuile, entre deux flèches. ?defiler la resserre, pour l'essayer avec les
- * onze créatures d'aujourd'hui.
+ * La rangée défile quand elle ne tient plus (section 10.2, E2) : par pas d’une
+ * tuile, entre deux flèches. ?defiler la resserre, pour l’essayer avec les
+ * onze créatures d’aujourd’hui.
  */
 const LARGEUR_UTILE = new URLSearchParams(window.location.search).has('defiler') ? 300 : RESERVE.l - 12;
 /** La rangée ne montre que les créatures possédées (section 4.8) : elle se remesure à chaque ouverture. */
@@ -88,7 +88,7 @@ const COULEUR: Record<CleDeSynergie, string> = { braise: '#f8962d', onde: '#46c7
 const NOM_AXE: Record<string, string> = { braise: 'Braise', onde: 'Onde', seve: 'Sève', foudre: 'Foudre', follets: 'Follets', mechas: 'Méchas', ombres: 'Ombres' };
 const NOM_ROLE: Record<string, string> = { rempart: 'Rempart', assaillant: 'Assaillant', guerisseur: 'Guérisseur', entraveur: 'Entraveur', soutien: 'Soutien' };
 const NOM: Record<string, string> = Object.fromEntries(SYNERGIES.map((s) => [s.cle, s.nom]));
-// les couleurs de l'écran, chacune pour un seul sens
+// les couleurs de l’écran, chacune pour un seul sens
 const ROUGE = '#e1627c'; // refus, perte
 const BLANC = '#f3ebd5'; // la case visée, qui accepte
 const AMBRE = '#ffe7a3'; // ce qui pulse pendant un geste : cibles possibles, créature choisie
@@ -97,11 +97,11 @@ const ETEINT = '#9a8e98';
 
 const donnees = (id: string): CreatureDeDonnees => toutes.find((c) => c.id === id)!;
 const membres = (equipe: readonly CaseDeFormation[]) => equipe.map(([id]) => ({ id, element: donnees(id).element, famille: donnees(id).famille }));
-/** L'échelle qui fait tenir une créature dans un cadre, sans jamais dépasser l'échelle donnée. */
-/** L'échelle qui fait tenir une créature dans un cadre : sa forme du moment (stade 2 ou 3) est plus grande. */
+/** L’échelle qui fait tenir une créature dans un cadre, sans jamais dépasser l’échelle donnée. */
+/** L’échelle qui fait tenir une créature dans un cadre : sa forme du moment (stade 2 ou 3) est plus grande. */
 const echelleDans = (id: string, l: number, h: number, max: number) => {
   const c = cleVisuelle(etat.partie, id);
-  return Math.min(max, h / HAUTEUR[c]!, l / LARGEUR[c]!);
+  return netDans(Math.min(max, h / HAUTEUR[c]!, l / LARGEUR[c]!));
 };
 const largeurDe = (id: string) => LARGEUR[cleVisuelle(etat.partie, id)]!;
 const echelleCase = (id: string) => echelleDans(id, L_CASE - 16, H_CASE - 12, 0.8);
@@ -116,7 +116,7 @@ const phrase = (t: string) => {
   return /[.!?]$/.test(s) ? s : `${s}.`;
 };
 
-/** Le geste en cours : glissé (la créature suit le pointeur) ou choisi (touchée, en attente d'une case). */
+/** Le geste en cours : glissé (la créature suit le pointeur) ou choisi (touchée, en attente d’une case). */
 interface Geste {
   origine: Origine;
   fantome: Phaser.GameObjects.Image;
@@ -125,7 +125,7 @@ interface Geste {
   depart: { x: number; y: number };
   glisse: boolean;
   choisi: boolean;
-  /** Au doigt : la case touchée une première fois, qu'un second toucher confirme. */
+  /** Au doigt : la case touchée une première fois, qu’un second toucher confirme. */
   aConfirmer?: Case | 'reserve';
   /** Les cases où ce geste peut aboutir, calculées à la saisie. */
   possibles: Set<Case>;
@@ -137,7 +137,7 @@ interface Geste {
   rendu?: boolean;
   /** Saisie depuis sa tuile de la réserve (créature déjà en équipe) : y revenir annule, sans la retirer. */
   depuisTuile?: boolean;
-  /** Ce que montre l'aperçu en ce moment, pour ne pas le redessiner pour rien. */
+  /** Ce que montre l’aperçu en ce moment, pour ne pas le redessiner pour rien. */
   cleApercu?: string;
   /** La fiche montre-t-elle la créature portée comme exposée ? */
   ficheExposee?: boolean;
@@ -153,13 +153,13 @@ export class Equipe extends Phaser.Scene {
   private premiere = 0;
   private flecheG?: Bouton;
   private flecheD?: Bouton;
-  /** Un doigt posé sur une tuile d'une rangée qui défile : on ne sait pas encore s'il défile ou s'il porte. */
+  /** Un doigt posé sur une tuile d’une rangée qui défile : on ne sait pas encore s’il défile ou s’il porte. */
   private attenteDoigt?: { id: string; x: number; bouge: boolean };
   private plateau: Phaser.GameObjects.GameObject[] = [];
   private reserve: Phaser.GameObjects.GameObject[] = [];
   private lignes: Phaser.GameObjects.GameObject[] = [];
   private fiche: Phaser.GameObjects.GameObject[] = [];
-  /** Le joueur s'est servi du clavier : les aides citent les touches. */
+  /** Le joueur s’est servi du clavier : les aides citent les touches. */
   private auClavier = false;
   private eclairage!: Phaser.GameObjects.Graphics;
   private pulsation!: Phaser.GameObjects.Graphics;
@@ -190,7 +190,7 @@ export class Equipe extends Phaser.Scene {
 
   init(donnees?: { montrer?: string }): void {
     this.montrer = donnees?.montrer;
-    // l'équipe ne dépasse jamais ses places (section 4.10)
+    // l’équipe ne dépasse jamais ses places (section 4.10)
     etat.equipe = dansLesPlaces(etat.equipe, etat.partie.franchies);
     this.premiere = 0;
     this.focus = undefined;
@@ -227,14 +227,14 @@ export class Equipe extends Phaser.Scene {
     composerRepos(this);
     const decor = poserDecor(this, 7, chapitres[etapeDeLaRoute(etat.etape).chapitre]!.decor);
     this.animerDecor = decor.animer;
-    // la nuit tombe sur le décor : l'écran de composition se lit au calme, rien de vif ne passe entre les panneaux
+    // la nuit tombe sur le décor : l’écran de composition se lit au calme, rien de vif ne passe entre les panneaux
     this.add.rectangle(0, 0, 640, 360, hex(C.nuit[0]!), 0.74).setOrigin(0, 0).setDepth(500);
-    // entre les panneaux du haut et la réserve, le voile s'épaissit : aucun réverbère du décor n'y passe comme un objet de l'interface
+    // entre les panneaux du haut et la réserve, le voile s’épaissit : aucun réverbère du décor n’y passe comme un objet de l’interface
     this.add.rectangle(0, FORMATION.y + FORMATION.h, 640, RESERVE.y - FORMATION.y - FORMATION.h, hex(C.nuit[0]!), 0.92).setOrigin(0, 0).setDepth(999);
 
     poserOnglets(this, 'equipe', (cle) => this.aller(cle), HAUT.h);
 
-    // en haut à gauche : la puissance de l'équipe, synergies comprises ; pendant un geste, l'écart
+    // en haut à gauche : la puissance de l’équipe, synergies comprises ; pendant un geste, l’écart
     panneau(this, 8, HAUT.y, 128, HAUT.h);
     const yH = HAUT.y + HAUT.h / 2;
     this.puissanceLibelle = texte(this, PUISSANCE.gauche, yH, 'Puissance', { couleur: C.parchemin[1]!, police: 'nom' }, [0, 0.5]).setDepth(1002);
@@ -255,9 +255,9 @@ export class Equipe extends Phaser.Scene {
     const auRegistre = new Bouton(this, RESERVE.x + RESERVE.l - 80, RESERVE.y - 8, 70, 17, 'Choisir (C)', () => this.aller('registre', { choisir: true }), 'petit', 'etiquette');
     auRegistre.monterAu(1004);
 
-    // au centre du bandeau du haut : la Flamme, et de quoi la raviver sans quitter l'écran
+    // au centre du bandeau du haut : la Flamme, et de quoi la raviver sans quitter l’écran
     panneau(this, 186, HAUT.y, 196, HAUT.h);
-    this.add.image(200, HAUT.y + HAUT.h / 2, 'monnaie-flamme').setScale(0.5).setDepth(1002);
+    this.add.image(200, HAUT.y + HAUT.h / 2, 'monnaie-flamme').setScale(net(0.5)).setDepth(1002);
     this.flammeTexte = texte(this, 210, HAUT.y + HAUT.h / 2, '', { couleur: C.parchemin[2]!, police: 'nom' }, [0, 0.5]).setDepth(1002);
     this.boutonFlamme = new Bouton(this, 276, HAUT.y + 3, 100, HAUT.h - 6, '', () => this.raviver(), 'sombre', 'etiquette');
     this.majFlamme();
@@ -287,7 +287,7 @@ export class Equipe extends Phaser.Scene {
     this.input.on('pointerup', (p: Phaser.Input.Pointer) => {
       const a = this.attenteDoigt;
       this.attenteDoigt = undefined;
-      // un doigt resté sur place : c'est un toucher, la créature est choisie comme d'habitude
+      // un doigt resté sur place : c’est un toucher, la créature est choisie comme d’habitude
       if (a && !a.bouge) this.saisirTuile(a.id, p);
       this.relacher(p);
     });
@@ -298,7 +298,7 @@ export class Equipe extends Phaser.Scene {
     this.game.events.on(Phaser.Core.Events.BLUR, this.abandonner, this);
     this.events.once('shutdown', () => this.game.events.off(Phaser.Core.Events.BLUR, this.abandonner, this));
 
-    // toutes les zones de clic sont posées une fois : les redessins ne touchent qu'au visible
+    // toutes les zones de clic sont posées une fois : les redessins ne touchent qu’au visible
     this.poserZones();
     this.redessiner();
     this.puissanceAffichee = Math.round(this.calculerPuissance(etat.equipe));
@@ -325,7 +325,7 @@ export class Equipe extends Phaser.Scene {
     // mouvement réduit : les cibles restent allumées sans pulser
     const a = MOUVEMENT_REDUIT ? 1 : 0.5 + 0.5 * Math.sin(temps / 150);
     const refus = this.refus();
-    // les cases où le geste peut aboutir pulsent ; celle qu'on vise est blanche, ou rouge si le geste n'y prend pas
+    // les cases où le geste peut aboutir pulsent ; celle qu’on vise est blanche, ou rouge si le geste n’y prend pas
     for (const c of CASES) {
       const sous = g.survol === c;
       if (!sous && !g.possibles.has(c)) continue;
@@ -338,13 +338,13 @@ export class Equipe extends Phaser.Scene {
       this.pulsation.lineStyle(2, hex(AMBRE), 0.35 + 0.55 * a);
       this.pulsation.strokeRect(c.x - L_CASE / 2 + 1, c.y - H_CASE / 2 + 1, L_CASE - 2, H_CASE - 2);
     }
-    // la réserve devient une zone de dépôt quand on porte une créature de l'équipe (le cadre entoure les tuiles, pas les noms)
+    // la réserve devient une zone de dépôt quand on porte une créature de l’équipe (le cadre entoure les tuiles, pas les noms)
     if (g.origine.de === 'case' && !g.depuisTuile && (g.versReserve || g.survol === 'reserve')) {
       const sous = g.survol === 'reserve';
       this.pulsation.lineStyle(2, hex(sous ? (refus ? ROUGE : BLANC) : AMBRE), sous ? 1 : 0.35 + 0.55 * a);
       this.pulsation.strokeRect(X_TUILES - 2, Y_TUILES - 1, VISIBLES * PAS_TUILE - 6 + 4, H_TUILE + 3);
     }
-    // la créature choisie au toucher : son emplacement d'origine pulse
+    // la créature choisie au toucher : son emplacement d’origine pulse
     if (g.choisi) {
       this.pulsation.lineStyle(2, hex(AMBRE), 0.45 + 0.55 * a);
       if (g.origine.de === 'reserve' || g.depuisTuile) {
@@ -361,7 +361,7 @@ export class Equipe extends Phaser.Scene {
     if (this.part) return;
     this.part = true;
     this.abandonner();
-    // plus aucun geste ne commence sur un écran qui s'en va
+    // plus aucun geste ne commence sur un écran qui s’en va
     this.input.enabled = false;
     jouer('onglet');
     quitterVers(this, cle, donnees);
@@ -391,8 +391,8 @@ export class Equipe extends Phaser.Scene {
   /** Une créature posée, qui respire par calques si elle a les siens. */
   private creature(id: string, x: number, pieds: number, echelle: number, depart: number): Phaser.GameObjects.Sprite {
     const s = this.add.sprite(x, pieds, `creature-${id}`).setOrigin(0.5, 112 / 128).setScale(echelle);
-    // l'apparence choisie au Registre (section 4.9)
-    // sa forme du moment (étape T), dans l'apparence choisie au Registre
+    // l’apparence choisie au Registre (section 4.9)
+    // sa forme du moment (étape T), dans l’apparence choisie au Registre
     const cle = cleVisuelle(etat.partie, id);
     const anime = habiller(s, cle, apparenceDe(etat.partie, id), aSonRepos(this, cle), depart);
     if (anime) faireCligner(s, cle, depart);
@@ -400,8 +400,8 @@ export class Equipe extends Phaser.Scene {
   }
 
   /**
-   * Les six cases, pour une formation donnée : l'actuelle au repos, ou celle
-   * qu'on obtiendrait pendant un geste. Dans l'aperçu, la créature portée est
+   * Les six cases, pour une formation donnée : l’actuelle au repos, ou celle
+   * qu’on obtiendrait pendant un geste. Dans l’aperçu, la créature portée est
    * déjà dans sa case, un peu soulevée.
    */
   private dessinerPlateau(equipe: readonly CaseDeFormation[]): void {
@@ -418,11 +418,21 @@ export class Equipe extends Phaser.Scene {
       const id = equipe.find(([, col, r]) => col === c.colonne && r === c.rangee)?.[0];
       const x0 = c.x - L_CASE / 2;
       const y0 = c.y - H_CASE / 2;
-      // l'avant, plus chaud : c'est lui qui tient la Garde
+      // l’avant, plus chaud : c’est lui qui tient la Garde
       this.cadre(g, x0, y0, L_CASE, H_CASE, c.colonne === 'avant' ? '#34273a' : '#251d2b');
       if (!id) {
-        // une case libre : une croix discrète, pour inviter à y poser quelqu'un
-        g.fillStyle(hex('#4c3b4a'), 1).fillRect(c.x - 4, c.y - 6, 9, 1).fillRect(c.x, c.y - 10, 1, 9);
+        const places = placesDEquipe(etat.partie.franchies);
+        if (equipe.length < places) {
+          // une case libre : une croix discrète, pour inviter à y poser quelqu’un
+          g.fillStyle(hex('#4c3b4a'), 1).fillRect(c.x - 4, c.y - 6, 9, 1).fillRect(c.x, c.y - 10, 1, 9);
+        } else {
+          // l’équipe est au complet : la case vide dit qu’il faut d’abord libérer une place (audit D22), et quand
+          // la suivante s’ouvre ; un petit cadenas plutôt que la croix
+          g.fillStyle(hex('#4c3b4a'), 1).fillRect(c.x - 3, c.y - 6, 7, 6).fillRect(c.x - 2, c.y - 10, 1, 4).fillRect(c.x + 2, c.y - 10, 1, 4).fillRect(c.x - 2, c.y - 10, 5, 1);
+          g.fillStyle(hex('#251d2b'), 1).fillRect(c.x, c.y - 4, 1, 2);
+          const mot = places < MAX_EQUIPE ? `${places}/${places} · +1 à ${places === 3 ? '1-5' : '1-10'}` : `${places}/${places}`;
+          this.plateau.push(texte(this, c.x, c.y + 6, mot, { couleur: C.pierre[2]!, police: 'etiquette' }, [0.5, 0.5]).setDepth(1002));
+        }
         continue;
       }
       const pieds = y0 + H_CASE - 6;
@@ -434,8 +444,8 @@ export class Equipe extends Phaser.Scene {
       if (portee === id && !apercu && this.geste?.glisse && !this.geste.choisi) img.setAlpha(0.2);
       this.figurines.set(id, img);
       this.plateau.push(o, img);
-      this.plateau.push(this.add.image(x0 + 8, y0 + 8, `element-${donnees(id).element}`).setScale(0.5).setDepth(1003.2));
-      // l'arrière sans personne devant n'a pas d'Abri : une pastille dans le coin haut droit
+      this.plateau.push(this.add.image(x0 + 8, y0 + 8, `element-${donnees(id).element}`).setScale(net(0.5)).setDepth(1003.2));
+      // l’arrière sans personne devant n’a pas d’Abri : une pastille dans le coin haut droit
       if (sansAbri.has(id)) {
         const t = texte(this, x0 + L_CASE - 6, y0 + 8, 'exposée', { couleur: '#ffe4ea', police: 'etiquette' }, [1, 0.5]).setDepth(1003.4);
         const l = Math.round(t.width) + 8;
@@ -455,7 +465,7 @@ export class Equipe extends Phaser.Scene {
     if (!this.pied) return;
     const places = placesDEquipe(etat.partie.franchies);
     const n = `${equipe.length}/${places} créatures`;
-    // tant que l'équipe n'a pas ses cinq places, on dit où vient la suivante
+    // tant que l’équipe n’a pas ses cinq places, on dit où vient la suivante
     const suite = places < 5 ? `une place de plus à l’étape ${places === 3 ? '1-5' : '1-10'}` : 'l’avant protège l’arrière au contact';
     this.pied.setText(insecable(exposee ? `${n} · exposée : personne devant elle, pas d’Abri` : `${n} · ${suite}`));
     this.pied.setX(FORMATION.x + 12);
@@ -482,34 +492,34 @@ export class Equipe extends Phaser.Scene {
       const sort = avant.has(d.id) && !pris;
       this.cadre(g, x0, Y_TUILES, L_TUILE, H_TUILE, pris ? '#1e1824' : '#2c2232', pris ? '#2a2230' : '#3a2c3c');
       // une créature en équipe se tient au-dessus du bandeau « en équipe »
-      // le sol de la tuile porte « en équipe », ou les PV et l'ATQ (à la Flamme et à l'Éveil) : la créature se tient au-dessus
+      // le sol de la tuile porte « en équipe », ou les PV et l’ATQ (à la Flamme et à l’Éveil) : la créature se tient au-dessus
       const pieds = Y_TUILES + H_TUILE - 12;
       const e = echelleDans(d.id, L_TUILE - 10, H_TUILE - 20, 0.62);
       const img = this.add.sprite(cx, pieds, texteFixe(this, cleVisuelle(etat.partie, d.id), apparenceDe(etat.partie, d.id))).setOrigin(0.5, 112 / 128).setScale(e).setDepth(1003);
       // le Prisme chatoie aussi dans sa tuile
       if (apparenceDe(etat.partie, d.id) === 'prisme') habiller(img, cleVisuelle(etat.partie, d.id), 'prisme', false);
-      // la tuile qu'on a soulevée laisse un emplacement vide
+      // la tuile qu’on a soulevée laisse un emplacement vide
       img.setAlpha(prise === d.id ? 0.15 : pris ? 0.45 : 1);
-      const gemme = this.add.image(x0 + 7, Y_TUILES + 7, `element-${d.element}`).setScale(0.45).setDepth(1003.2).setAlpha(pris ? 0.55 : 1);
+      const gemme = this.add.image(x0 + 7, Y_TUILES + 7, `element-${d.element}`).setScale(net(0.45)).setDepth(1003.2).setAlpha(pris ? 0.55 : 1);
       // la breloque portée, sous la gemme (étape U)
       const b = etat.partie.collection[d.id]?.breloque;
-      if (b) this.reserve.push(this.add.image(x0 + 7, Y_TUILES + 19, `breloque-${b}`).setScale(0.4).setDepth(1003.2).setAlpha(pris ? 0.55 : 1));
+      if (b) this.reserve.push(this.add.image(x0 + 7, Y_TUILES + 19, `breloque-${b}`).setScale(net(0.4)).setDepth(1003.2).setAlpha(pris ? 0.55 : 1));
       const nom = texte(this, cx, Y_TUILES + H_TUILE + 8, nomDansLaPartie(etat.partie, d), { couleur: pris ? '#b4a8b2' : C.parchemin[2]!, police: 'etiquette' }, [0.5, 0.5]).setDepth(1002);
       this.reserve.push(img, gemme, nom);
-      // une étoile au coin : cette créature peut s'éveiller
-      // une flèche d'or au coin : cette créature peut s'éveiller (l'étoile reste le niveau d'Éveil)
+      // une étoile au coin : cette créature peut s’éveiller
+      // une flèche d’or au coin : cette créature peut s’éveiller (l’étoile reste le niveau d’Éveil)
       if (peutEveiller(etat.partie.collection[d.id])) {
-        // la flèche est un bouton : elle ouvre le Registre sur la fiche de la créature, où l'on éveille
-        // une cible de 20 × 20 (40 px réels à l'échelle 2), qui déborde un peu sur le coin de la tuile
+        // la flèche est un bouton : elle ouvre le Registre sur la fiche de la créature, où l’on éveille
+        // une cible de 20 × 20 (40 px réels à l’échelle 2), qui déborde un peu sur le coin de la tuile
         const zone = this.add.zone(x0 + L_TUILE - 18, Y_TUILES - 4, 22, 22).setOrigin(0, 0).setDepth(1007).setInteractive({ useHandCursor: true });
         zone.on('pointerup', (p: Phaser.Input.Pointer, _x: number, _y: number, ev: Phaser.Types.Input.EventData) => {
           // un appui qui a glissé est un geste sur la tuile, pas un appui sur la flèche
           if (Phaser.Math.Distance.Between(p.downX, p.downY, p.upX, p.upY) > 4 * affichage.facteur) return;
           ev.stopPropagation();
-          // une créature tenue est reposée d'abord : la flèche répond toujours
+          // une créature tenue est reposée d’abord : la flèche répond toujours
           this.aller('registre', { fiche: d.id });
         });
-        // l'appui commence quand même un geste possible sur la tuile (saisir et glisser depuis le coin)
+        // l’appui commence quand même un geste possible sur la tuile (saisir et glisser depuis le coin)
         zone.on('pointerdown', (p: Phaser.Input.Pointer) => this.saisirTuile(d.id, p));
         this.reserve.push(zone);
         const f = this.add.graphics().setDepth(1003.3);
@@ -526,13 +536,19 @@ export class Equipe extends Phaser.Scene {
         const yS = Y_TUILES + H_TUILE - 6;
         const pv = texte(this, 0, yS, compact(Math.round(st.pv)), { couleur: C.parchemin[2]!, police: 'petitchiffre' }, [0, 0.5]).setDepth(1003.4);
         const atq = texte(this, 0, yS, compact(Math.round(st.atq)), { couleur: C.parchemin[2]!, police: 'petitchiffre' }, [0, 0.5]).setDepth(1003.4);
+        // trop large pour la tuile (audit D21 : « 3202 640 » touchait le cadre) : en milliers, 3,2k
+        const court = (v: number) => (v >= 1000 ? `${(v / 1000).toFixed(1).replace('.', ',')}k` : `${Math.round(v)}`);
+        if (6 + 1 + pv.width + 4 + 6 + 1 + atq.width > L_TUILE - 8) {
+          pv.setText(court(st.pv));
+          atq.setText(court(st.atq));
+        }
         // icône 6 px, 1 px, nombre, 4 px, icône, 1 px, nombre : centré dans la tuile
         const total = 6 + 1 + pv.width + 4 + 6 + 1 + atq.width;
         let x = Math.round(cx - total / 2);
-        const iPv = this.add.image(x + 3, yS, 'stat-pv').setScale(0.42).setDepth(1003.4);
+        const iPv = this.add.image(x + 3, yS, 'stat-pv').setScale(net(0.42)).setDepth(1003.4);
         pv.setX(x + 7);
         x += 7 + pv.width + 4;
-        const iAtq = this.add.image(x + 3, yS, 'stat-atq').setScale(0.42).setDepth(1003.4);
+        const iAtq = this.add.image(x + 3, yS, 'stat-atq').setScale(net(0.42)).setDepth(1003.4);
         atq.setX(x + 7);
         g.fillStyle(hex('#1e1620'), 0.55).fillRect(x0 + 2, Y_TUILES + H_TUILE - 11, L_TUILE - 4, 10);
         if (prise === d.id) [pv, atq, iPv, iAtq].forEach((o) => o.setAlpha(0.3));
@@ -551,7 +567,7 @@ export class Equipe extends Phaser.Scene {
   /**
    * Les sept lignes : icône, nom, compte, deux pips de palier, et la ligne du
    * palier en cours (ou de celui à atteindre). Pendant un geste, une ligne dont
-   * le palier change s'éclaire en vert (gagné) ou en rouge (perdu), et un
+   * le palier change s’éclaire en vert (gagné) ou en rouge (perdu), et un
    * compte qui bouge passe au vert (il monte) ou au rouge (il baisse).
    */
   private dessinerSynergies(lues: SynergieLue[], apres?: SynergieLue[]): void {
@@ -570,7 +586,7 @@ export class Equipe extends Phaser.Scene {
       else if (this.synergieSurvolee === s.cle) g.fillStyle(hex('#4c3b4a'), 1).fillRect(X_LIGNE, y, L_LIGNE, H_LIGNE - 2);
       if (i > 0) g.fillStyle(hex('#3a2c38'), 1).fillRect(X_LIGNE + 4, y - 1, L_LIGNE - 8, 1);
       const icone = s.axe === 'element' ? `element-${s.cle}` : `famille-${s.cle}`;
-      this.lignes.push(this.add.image(X_LIGNE + 10, y + 9, icone).setScale(0.75).setDepth(1002).setAlpha(allumee ? 1 : 0.45));
+      this.lignes.push(this.add.image(X_LIGNE + 10, y + 9, icone).setScale(net(0.75)).setDepth(1002).setAlpha(allumee ? 1 : 0.45));
       this.lignes.push(texte(this, X_LIGNE + 22, y + 9, s.nom, { couleur: allumee ? COULEUR[s.cle] : ETEINT, police: 'nom' }, [0, 0.5]).setDepth(1002));
       const seuil = montre.palier >= 1 ? 4 : 2;
       // au palier le plus haut, le compte seul (« 5 », pas « 5/4 ») ; un compte qui bouge pendant le geste passe au vert ou au rouge
@@ -580,10 +596,11 @@ export class Equipe extends Phaser.Scene {
       // deux pips : palier 2 puis palier 4
       for (let k = 0; k < 2; k++) {
         const on = montre.palier > k;
-        const px = X_LIGNE + L_LIGNE - 25 + k * 10;
-        g.fillStyle(hex('#120e1a'), 1).fillRect(px, y + 5, 8, 8);
-        g.fillStyle(hex(on ? C.braise[4]! : '#3a2e3a'), 1).fillRect(px + 1, y + 6, 6, 6);
-        if (on) g.fillStyle(hex('#fff2c8'), 1).fillRect(px + 2, y + 7, 2, 2);
+        // les paliers 2 et 4 écrits dans leur case (audit D44)
+        const px = X_LIGNE + L_LIGNE - 27 + k * 11;
+        g.fillStyle(hex('#120e1a'), 1).fillRect(px, y + 4, 10, 10);
+        g.fillStyle(hex(on ? C.braise[4]! : '#3a2e3a'), 1).fillRect(px + 1, y + 5, 8, 8);
+        this.lignes.push(texte(this, px + 5, y + 9, k === 0 ? '2' : '4', { couleur: on ? '#2a1810' : '#8a7a88', police: 'petitchiffre' }, [0.5, 0.5]).setDepth(1003));
       }
       const ligne =
         change > 0 ? `gagné : ${minuscule(montre.palier === 2 ? montre.bref4 : montre.palier2)}`
@@ -600,7 +617,7 @@ export class Equipe extends Phaser.Scene {
    * Les sept zones de survol des synergies, posées une fois comme toutes les autres (voir poserZones).
    */
   /**
-   * Toutes les zones de clic de l'écran (cases, tuiles, lignes de synergie), posées une fois dans create :
+   * Toutes les zones de clic de l’écran (cases, tuiles, lignes de synergie), posées une fois dans create :
    * les recréer à chaque redessin, pendant que Phaser distribue entrées et sorties, laissait des survols bloqués.
    */
   private poserZones(): void {
@@ -621,7 +638,7 @@ export class Equipe extends Phaser.Scene {
       if (id !== this.survolee) this.survoler(id);
     });
     rangee.on('pointerout', () => this.survoler(undefined));
-    // une tuile ne fait que commencer un geste ; pendant un choix, c'est toucherAilleurs qui décide, et lui seul
+    // une tuile ne fait que commencer un geste ; pendant un choix, c’est toucherAilleurs qui décide, et lui seul
     rangee.on('pointerdown', (p: Phaser.Input.Pointer) => {
       const id = this.tuileSous(p);
       if (!id || this.geste) return;
@@ -667,7 +684,7 @@ export class Equipe extends Phaser.Scene {
   /**
    * La synergie survolée éclaire ses membres dans la formation et ses
    * candidats dans la réserve (liseré de sa couleur) ; tout le reste
-   * s'assombrit.
+   * s’assombrit.
    */
   private eclairer(): void {
     this.eclairage.clear();
@@ -710,7 +727,7 @@ export class Equipe extends Phaser.Scene {
     }
     const i = creatures.findIndex((d) => d.id === id);
     if (!this.visible(i)) return;
-    // sur une tuile « en équipe », les crochets s'arrêtent au-dessus du bandeau
+    // sur une tuile « en équipe », les crochets s’arrêtent au-dessus du bandeau
     crochets(this.xTuile(i) + 2, Y_TUILES + 2, L_TUILE - 4, H_TUILE - (ou ? 15 : 4));
   }
 
@@ -725,7 +742,7 @@ export class Equipe extends Phaser.Scene {
     this.fiche = [];
   }
 
-  /** L'Éveil (section 4.10) : une étoile de plus, +6 % de stats, payée en Éclats. */
+  /** L’Éveil (section 4.10) : une étoile de plus, +6 % de stats, payée en Éclats. */
   private eveiller(id: string): void {
     if (!peutEveiller(etat.partie.collection[id])) return;
     etat.partie = eveillerDansLaPartie(etat.partie, id);
@@ -764,7 +781,7 @@ export class Equipe extends Phaser.Scene {
     const nom = texte(this, cx, FICHE.y + 75, nomDansLaPartie(etat.partie, d), { couleur: COULEUR[d.element as CleDeSynergie], police: 'nom' }, [0.5, 0.5]).setDepth(1002);
     const role = texte(this, cx, FICHE.y + 86, `${NOM_ROLE[d.role] ?? d.role} · ${d.portee === 'contact' ? 'au contact' : 'à distance'}`, { couleur: C.parchemin[1]!, police: 'etiquette' }, [0.5, 0.5]).setDepth(1002);
     this.fiche.push(g, o, img, nom, role);
-    // élément et famille : l'icône devant le nom, sur une même ligne centrée
+    // élément et famille : l’icône devant le nom, sur une même ligne centrée
     const nature = [
       { icone: `element-${d.element}`, mot: NOM[d.element]! },
       { icone: `famille-${d.famille}`, mot: NOM[d.famille]! },
@@ -773,7 +790,7 @@ export class Equipe extends Phaser.Scene {
     const largeur = mots.reduce((s, m) => s + 10 + m.width, 0) + 10;
     let x = cx - largeur / 2;
     nature.forEach((n, k) => {
-      this.fiche.push(this.add.image(x + 4, FICHE.y + 96, n.icone).setScale(0.5).setDepth(1002));
+      this.fiche.push(this.add.image(x + 4, FICHE.y + 96, n.icone).setScale(net(0.5)).setDepth(1002));
       mots[k]!.setX(x + 10);
       x += 10 + mots[k]!.width + 10;
     });
@@ -784,13 +801,13 @@ export class Equipe extends Phaser.Scene {
       const lp = Math.round(t.width) + 8;
       this.fiche.push(this.add.rectangle(x0 + l - 1 - lp, FICHE.y + 10, lp, 10, hex('#8a2440'), 1).setOrigin(0, 0).setDepth(1003.3).setStrokeStyle(1, hex(ROUGE)), t);
     }
-    // l'Éveil, en haut à gauche de la vitrine : les étoiles et les Éclats en attente
+    // l’Éveil, en haut à gauche de la vitrine : les étoiles et les Éclats en attente
     const possede = etat.partie.collection[id];
     if (possede) {
-      // ★1 · 1/2 Éclats : l'étoile, et ce qu'il faut pour la suivante
-      // les étoiles d'Éveil dessinées, puis les Éclats : « 2 Éclats (1 pour l'étoile 1) »
+      // ★1 · 1/2 Éclats : l’étoile, et ce qu’il faut pour la suivante
+      // les étoiles d’Éveil dessinées, puis les Éclats : « 2 Éclats (1 pour l’étoile 1) »
       this.fiche.push(etoiles(this, x0 + 5, FICHE.y + 12, possede.eveil, 5, 1003.4));
-      // en pied de vitrine : l'Éveil possible, sinon les Éclats en attente (« 2 Éclats, 3 pour l'étoile 2 »)
+      // en pied de vitrine : l’Éveil possible, sinon les Éclats en attente (« 2 Éclats, 3 pour l’étoile 2 »)
       const pied = peutEveiller(possede)
         ? this.auClavier ? 'Éveil possible : touche E' : 'Éveil possible : flèche d’or'
         : possede.eveil >= APPEL.coutEveil.length ? 'Éveil complet' : `${possede.eclats} Éclat${possede.eclats > 1 ? 's' : ''}, ${APPEL.coutEveil[possede.eveil]} pour l’étoile ${possede.eveil + 1}`;
@@ -815,18 +832,18 @@ export class Equipe extends Phaser.Scene {
     if (deborde > 0) for (const o of this.fiche.slice(debutDesTextes)) (o as unknown as { y: number }).y -= deborde;
     this.fiche.push(filet(this, x0, yStats - 6, l));
     this.fiche.push(texte(this, cx, yStats + 1, `Stats à la Flamme ${etat.partie.flamme}${eveilDe(etat.partie, d.id) > 0 ? `, Éveil ${eveilDe(etat.partie, d.id)}` : ''}`, { couleur: ETEINT, police: 'etiquette' }, [0.5, 0.5]).setDepth(1002));
-    // une grille 2×2 (PV, ATQ / DEF, VIT) : quatre nombres sur une ligne ne tiennent pas dans la fiche ; au-delà de 9 999, ils s'abrègent
+    // une grille 2×2 (PV, ATQ / DEF, VIT) : quatre nombres sur une ligne ne tiennent pas dans la fiche ; au-delà de 9 999, ils s’abrègent
     const valeurs = ([['stat-pv', st.pv], ['stat-atq', st.atq], ['stat-def', st.def], ['stat-vit', Math.round(st.vit)]] as const).map(([icone, v]) => ({ icone, v: Math.round(v) }));
     valeurs.forEach(({ icone, v }, k) => {
       const sx = x0 + 10 + (k % 2) * Math.round(l / 2);
       const sy = yStats + 12 + Math.floor(k / 2) * 11;
-      this.fiche.push(this.add.image(sx + 5, sy, icone).setScale(0.55).setDepth(1002));
+      this.fiche.push(this.add.image(sx + 5, sy, icone).setScale(net(0.55)).setDepth(1002));
       this.fiche.push(texte(this, sx + 13, sy, compact(v), { couleur: C.parchemin[2]!, police: 'petitchiffre' }, [0, 0.5]).setDepth(1002));
     });
     this.dessinerReperes();
   }
 
-  /** La fiche d'une synergie : ce qui manque, ses deux paliers en clair, et qui la compléterait. */
+  /** La fiche d’une synergie : ce qui manque, ses deux paliers en clair, et qui la compléterait. */
   private decrireSynergie(cle: CleDeSynergie): void {
     this.ficheMontree = undefined;
     this.viderFiche();
@@ -835,7 +852,7 @@ export class Equipe extends Phaser.Scene {
     const l = FICHE.l - 20;
     const cx = FICHE.x + FICHE.l / 2;
     const icone = s.axe === 'element' ? `element-${cle}` : `famille-${cle}`;
-    this.fiche.push(this.add.image(cx, FICHE.y + 22, icone).setScale(1.25).setDepth(1002));
+    this.fiche.push(this.add.image(cx, FICHE.y + 22, icone).setScale(net(1.25)).setDepth(1002));
     this.fiche.push(texte(this, cx, FICHE.y + 42, s.nom, { couleur: COULEUR[cle], police: 'titre' }, [0.5, 0.5]).setDepth(1002));
     const ligne1 = s.palier === 0 ? `${s.membres.length} dans l’équipe` : `${s.membres.length} dans l’équipe · palier ${s.palier === 2 ? 4 : 2} actif`;
     const ligne2 = s.palier === 2 ? 'palier le plus haut atteint' : `encore ${s.manque} pour le palier ${s.palier === 1 ? 4 : 2}`;
@@ -896,7 +913,7 @@ export class Equipe extends Phaser.Scene {
     const touches = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Enter', ' ', 'Escape', 'Tab'];
     if (!touches.includes(e.key)) return;
     if (e.key === 'Escape') {
-      // rien n'est piégé : Échap annule le geste, puis rend le focus
+      // rien n’est piégé : Échap annule le geste, puis rend le focus
       if (g) this.abandonner();
       else this.focus = undefined;
       this.dessinerFocus();
@@ -968,7 +985,7 @@ export class Equipe extends Phaser.Scene {
     return id ? donnees(id).nom : '';
   }
 
-  /** Le cadre du focus, et sa phrase pour les lecteurs d'écran. */
+  /** Le cadre du focus, et sa phrase pour les lecteurs d’écran. */
   private dessinerFocus(dire = false): void {
     this.cadreFocus.clear();
     const f = this.focus;
@@ -990,7 +1007,7 @@ export class Equipe extends Phaser.Scene {
     }
   }
 
-  /** L'abscisse de la tuile i, défilement compris. */
+  /** L’abscisse de la tuile i, défilement compris. */
   private xTuile(i: number): number {
     return X_TUILES + (i - this.premiere) * PAS_TUILE;
   }
@@ -999,7 +1016,7 @@ export class Equipe extends Phaser.Scene {
     return i >= this.premiere && i < this.premiere + VISIBLES;
   }
 
-  /** Défile d'une tuile ; rend vrai si la rangée a bougé. */
+  /** Défile d’une tuile ; rend vrai si la rangée a bougé. */
   private defiler(sens: number): boolean {
     const avant = this.premiere;
     this.premiere = Math.max(0, Math.min(creatures.length - VISIBLES, this.premiere + sens));
@@ -1024,7 +1041,7 @@ export class Equipe extends Phaser.Scene {
     else this.saisir({ de: 'reserve', id }, p);
   }
 
-  /** La créature dont la tuile est sous le pointeur, s'il y en a une. */
+  /** La créature dont la tuile est sous le pointeur, s’il y en a une. */
   private tuileSous(p: Phaser.Input.Pointer): string | undefined {
     if (p.worldY < Y_TUILES || p.worldY > Y_TUILES + H_TUILE) return undefined;
     const k = Math.floor((p.worldX - X_TUILES) / PAS_TUILE);
@@ -1037,9 +1054,9 @@ export class Equipe extends Phaser.Scene {
     jouer('saisie');
     this.synergieSurvolee = undefined;
     // la créature portée, un peu plus grande que posée : elle est soulevée ; son ombre est au sol, sous ses pieds
-    const e = echelleCase(origine.id) * 1.15;
+    const e = net(echelleCase(origine.id) * 1.15);
     const ombreG = this.add.image(p.worldX, p.worldY + 9, ombre(this, Math.max(14, Math.round(largeurDe(origine.id) * e * 0.7)))).setAlpha(0.55).setDepth(1990);
-    const fantome = this.add.image(p.worldX, p.worldY + 8, texteFixe(this, cleVisuelle(etat.partie, origine.id), apparenceDe(etat.partie, origine.id))).setOrigin(0.5, 112 / 128).setScale(e * 0.9).setDepth(2000).setAlpha(0.95);
+    const fantome = this.add.image(p.worldX, p.worldY + 8, texteFixe(this, cleVisuelle(etat.partie, origine.id), apparenceDe(etat.partie, origine.id))).setOrigin(0.5, 112 / 128).setScale(net(e * 0.9)).setDepth(2000).setAlpha(0.95);
     this.tweens.add({ targets: fantome, scale: e, duration: 120, ease: 'Back.easeOut' });
     // les cases où ce geste peut aboutir : elles seules pulseront
     const possibles = new Set(CASES.filter((c) => equipeApresGeste(etat.equipe, origine, { colonne: c.colonne, rangee: c.rangee }, placesDEquipe(etat.partie.franchies))));
@@ -1053,7 +1070,7 @@ export class Equipe extends Phaser.Scene {
     this.dessinerPlateau(etat.equipe);
   }
 
-  /** La cible sous le pointeur : dans la formation, on s'aimante à la case la plus proche. */
+  /** La cible sous le pointeur : dans la formation, on s’aimante à la case la plus proche. */
   private sousLePointeur(p: Phaser.Input.Pointer): Case | 'reserve' | undefined {
     if (p.worldY >= RESERVE.y - 4 && p.worldY <= RESERVE.y + RESERVE.h && p.worldX >= RESERVE.x && p.worldX <= RESERVE.x + RESERVE.l) return 'reserve';
     const f = FORMATION;
@@ -1071,16 +1088,16 @@ export class Equipe extends Phaser.Scene {
     return survol === 'reserve' ? 'reserve' : { colonne: survol.colonne, rangee: survol.rangee };
   }
 
-  /** L'équipe telle qu'elle serait si l'on lâchait ici, ou undefined si le geste ne change rien ou n'est pas permis. */
+  /** L’équipe telle qu’elle serait si l’on lâchait ici, ou undefined si le geste ne change rien ou n’est pas permis. */
   private equipeSiLache(): CaseDeFormation[] | undefined {
     const g = this.geste;
     if (!g?.survol) return undefined;
-    // revenir à la réserve d'où l'on est parti, c'est annuler : la créature reste dans l'équipe
+    // revenir à la réserve d’où l’on est parti, c’est annuler : la créature reste dans l’équipe
     if (g.depuisTuile && g.survol === 'reserve') return undefined;
     return equipeApresGeste(etat.equipe, g.origine, this.cible(g.survol), placesDEquipe(etat.partie.franchies));
   }
 
-  /** Le geste vise quelque chose où il ne prend pas (et ce n'est pas sa propre place de départ). */
+  /** Le geste vise quelque chose où il ne prend pas (et ce n’est pas sa propre place de départ). */
   private refus(): boolean {
     const g = this.geste;
     if (!g?.survol || this.equipeSiLache()) return false;
@@ -1099,7 +1116,7 @@ export class Equipe extends Phaser.Scene {
     }
     g.fantome.setPosition(p.worldX, p.worldY + 8);
     g.ombre.setPosition(p.worldX, p.worldY + 9);
-    // au doigt, en mode choisi, le survol n'existe pas : seuls les touchers comptent
+    // au doigt, en mode choisi, le survol n’existe pas : seuls les touchers comptent
     if (g.choisi && p.wasTouch) return;
     const survol = this.sousLePointeur(p);
     if (survol === g.survol) return;
@@ -1107,13 +1124,13 @@ export class Equipe extends Phaser.Scene {
     this.majApercu();
   }
 
-  /** La formation, la réserve, les synergies, la puissance et la consigne, telles qu'elles seraient si l'on lâchait ici. */
+  /** La formation, la réserve, les synergies, la puissance et la consigne, telles qu’elles seraient si l’on lâchait ici. */
   private majApercu(): void {
     const g = this.geste;
     if (!g) return;
     const apres = this.equipeSiLache();
     const refus = this.refus();
-    // au-dessus d'une case qui accepte, la créature est déjà dans sa case : on cache celle qui suit le pointeur
+    // au-dessus d’une case qui accepte, la créature est déjà dans sa case : on cache celle qui suit le pointeur
     const dansUneCase = !!apres && g.survol !== 'reserve';
     g.fantome.setVisible(!g.choisi && !dansUneCase).setTint(refus ? hex(ROUGE) : 0xffffff).setAlpha(refus ? 0.7 : 0.95);
     g.ombre.setVisible(!g.choisi && !dansUneCase);
@@ -1135,10 +1152,10 @@ export class Equipe extends Phaser.Scene {
         : g.origine.de === 'case' ? `${verbe} une case pour déplacer ${nom}`
         : `${verbe} une case pour y poser ${nom}`;
     }
-    // pendant un geste, « Annuler » s'efface : la consigne prend toute la largeur
+    // pendant un geste, « Annuler » s’efface : la consigne prend toute la largeur
     this.annuler?.bouton.montrer(false);
     if (raison) this.consigne = texte(this, FORMATION.x + FORMATION.l / 2, Y_PIED, insecable(raison), { couleur, police: 'etiquette' }, [0.5, 0.5]).setDepth(1005);
-    // on ne redessine que si l'équipe obtenue change (passer d'une case refusée à une autre ne coûte rien)
+    // on ne redessine que si l’équipe obtenue change (passer d’une case refusée à une autre ne coûte rien)
     const cle = `${JSON.stringify(apres ?? null)}|${!!raison}`;
     if (cle !== g.cleApercu) {
       g.cleApercu = cle;
@@ -1146,21 +1163,21 @@ export class Equipe extends Phaser.Scene {
       this.dessinerReserve(apres ?? etat.equipe);
       this.dessinerSynergies(lireSynergies(membres(etat.equipe)), apres ? lireSynergies(membres(apres)) : undefined);
     }
-    // la fiche ne se refait que si la créature portée deviendrait exposée, ou cesserait de l'être
+    // la fiche ne se refait que si la créature portée deviendrait exposée, ou cesserait de l’être
     const exposee = exposees(apres ?? etat.equipe).includes(g.origine.id);
     if (exposee !== g.ficheExposee) {
       g.ficheExposee = exposee;
       this.decrire(g.origine.id, true, apres ?? etat.equipe);
     }
-    // l'écart de puissance qu'apporterait ce geste, à côté du libellé (calculé sur les nombres affichés)
+    // l’écart de puissance qu’apporterait ce geste, à côté du libellé (calculé sur les nombres affichés)
     const ecart = apres ? Math.round(this.calculerPuissance(apres)) - Math.round(this.calculerPuissance(etat.equipe)) : 0;
     this.ecartTexte.setText(ecart ? `${ecart > 0 ? '+' : '−'}${compact(Math.abs(ecart))}` : '').setColor(ecart > 0 ? '#c8f5aa' : '#ffc8d2');
-    // collé à gauche du nombre, quelle que soit sa longueur ; le libellé s'efface s'il manque de place
+    // collé à gauche du nombre, quelle que soit sa longueur ; le libellé s’efface s’il manque de place
     this.ecartTexte.setX(PUISSANCE.droite - this.puissanceTexte.width - 5);
     this.puissanceLibelle.setVisible(!ecart || this.ecartTexte.x - this.ecartTexte.width > PUISSANCE.gauche + this.puissanceLibelle.width + 3);
   }
 
-  /** Un toucher alors qu'une créature est choisie : sur une case, montrer (au doigt) puis poser ; ailleurs, annuler. */
+  /** Un toucher alors qu’une créature est choisie : sur une case, montrer (au doigt) puis poser ; ailleurs, annuler. */
   private toucherAilleurs(p: Phaser.Input.Pointer): void {
     // au doigt, toucher hors des lignes de synergie referme la synergie ouverte
     if (p.wasTouch && this.synergieSurvolee && !this.geste) {
@@ -1174,7 +1191,7 @@ export class Equipe extends Phaser.Scene {
       this.abandonner();
       return;
     }
-    // un choix venu de la réserve (ou d'une tuile) : toucher une tuile libre choisit cette créature, le reste de la réserve annule
+    // un choix venu de la réserve (ou d’une tuile) : toucher une tuile libre choisit cette créature, le reste de la réserve annule
     if (sous === 'reserve' && (g.origine.de === 'reserve' || g.depuisTuile)) {
       const id = this.tuileSous(p);
       const libre = id && id !== g.origine.id && !etat.equipe.some(([i]) => i === id);
@@ -1215,7 +1232,7 @@ export class Equipe extends Phaser.Scene {
     }
     g.survol = this.sousLePointeur(p);
     if (this.refus()) {
-      // un lâcher refusé : la créature retourne d'où elle vient, avec le son de la perte
+      // un lâcher refusé : la créature retourne d’où elle vient, avec le son de la perte
       jouer('perte');
       const o = g.origine;
       const retour = o.de === 'reserve'
@@ -1276,7 +1293,7 @@ export class Equipe extends Phaser.Scene {
     }
     jouer('pose');
     this.redessiner();
-    // le lecteur d'écran entend ce qui a bougé : qui entre, qui change de case, qui sort
+    // le lecteur d’écran entend ce qui a bougé : qui entre, qui change de case, qui sort
     direAuLecteur(this.mouvementsEnMots(avantEquipe, apres));
     this.annoncerPaliers(avant, lireSynergies(membres(etat.equipe)));
     this.roulerPuissance();
@@ -1287,7 +1304,7 @@ export class Equipe extends Phaser.Scene {
     }
   }
 
-  /** Les changements d'une formation à l'autre, en une phrase. */
+  /** Les changements d’une formation à l’autre, en une phrase. */
   private mouvementsEnMots(avant: readonly CaseDeFormation[], apres: readonly CaseDeFormation[]): string {
     const ou = (col: string, r: number) => `${col === 'avant' ? 'avant' : 'arrière'} ${['haut', 'milieu', 'bas'][r]}`;
     const phrases: string[] = [];
@@ -1307,18 +1324,18 @@ export class Equipe extends Phaser.Scene {
     this.annuler = undefined;
   }
 
-  /** La créature posée tombe d'un cran sur sa case, avec un petit nuage de poussière. */
+  /** La créature posée tombe d’un cran sur sa case, avec un petit nuage de poussière. */
   private poserAvecRebond(id: string, c: Case): void {
     const f = this.figurines.get(id);
     if (!f) return;
     const e = f.scale;
     f.setScale(e * 1.12);
     this.tweens.add({ targets: f, scale: e, duration: 180, ease: 'Back.easeOut' });
-    const p = this.add.image(c.x, c.y + H_CASE / 2 - 7, 'effet-poussiere').setDepth(1003.5).setScale(0.6);
+    const p = this.add.image(c.x, c.y + H_CASE / 2 - 7, 'effet-poussiere').setDepth(1003.5).setScale(net(0.6));
     this.tweens.add({ targets: p, alpha: 0, scale: 0.9, duration: 300, onComplete: () => p.destroy() });
   }
 
-  /** Un palier qui change : sa ligne s'éclaire sous son texte (or s'il monte, rouge s'il descend) et l'accord sonne. */
+  /** Un palier qui change : sa ligne s’éclaire sous son texte (or s’il monte, rouge s’il descend) et l’accord sonne. */
   private annoncerPaliers(avant: SynergieLue[], apres: SynergieLue[]): void {
     let gain = 0;
     let perte = false;
@@ -1340,7 +1357,7 @@ export class Equipe extends Phaser.Scene {
     return puissanceDEquipe(equipe.map(([id]) => ({ id, element: donnees(id).element, famille: donnees(id).famille, stats: statsDansLaPartie(etat.partie, donnees(id)) })));
   }
 
-  /** La puissance roule jusqu'à sa nouvelle valeur ; un nouveau roulement remplace le précédent. */
+  /** La puissance roule jusqu’à sa nouvelle valeur ; un nouveau roulement remplace le précédent. */
   private roulerPuissance(): void {
     const cible = Math.round(this.calculerPuissance(etat.equipe));
     if (cible === this.puissanceAffichee) return;

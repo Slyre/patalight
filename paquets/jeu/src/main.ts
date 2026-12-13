@@ -9,13 +9,13 @@ import { Registre } from './scenes/Registre';
 import { Route } from './scenes/Route';
 import { chargerAuDemarrage, demarrerLaSauvegardeAutomatique, EPHEMERE } from './persistance';
 
-// l'application installable (section 9.1) : le service garde le jeu pour le hors-connexion ;
+// l’application installable (section 9.1) : le service garde le jeu pour le hors-connexion ;
 // jamais en développement ni pendant les captures (il servirait de vieilles copies)
 if ('serviceWorker' in navigator && import.meta.env.PROD && !new URLSearchParams(window.location.search).has('capture')) {
   window.addEventListener('load', () => void navigator.serviceWorker.register('./sw.js').catch(() => undefined));
 }
 
-// une partie d'essai (?etape, ?flamme…) ne sauvegarde rien : un bandeau le dit, hors captures
+// une partie d’essai (?etape, ?flamme…) ne sauvegarde rien : un bandeau le dit, hors captures
 if (EPHEMERE && !new URLSearchParams(window.location.search).has('capture')) {
   const bandeau = document.createElement('div');
   bandeau.id = 'essai';
@@ -24,24 +24,24 @@ if (EPHEMERE && !new URLSearchParams(window.location.search).has('capture')) {
   document.body.appendChild(bandeau);
 }
 
-// un téléphone tenu droit : l'invitation à tourner (CSS) ; son texte est posé quand elle paraît, pour qu'un lecteur
-// d'écran l'annonce (une alerte vide qui se remplit est lue, une alerte seulement montrée ne l'est pas)
+// un téléphone tenu droit : l’invitation à tourner (CSS) ; son texte est posé quand elle paraît, pour qu’un lecteur
+// d’écran l’annonce (une alerte vide qui se remplit est lue, une alerte seulement montrée ne l’est pas)
 const tourner = document.getElementById('tourner-texte');
-const portrait = window.matchMedia('(orientation: portrait) and (max-width: 700px)');
+const portrait = window.matchMedia('(orientation: portrait) and (max-width: 700px), (orientation: portrait) and (pointer: coarse)');
 const direTourner = () => {
-  if (tourner) tourner.textContent = portrait.matches ? 'Tourne ton téléphone : Patalight se joue à l’horizontale.' : '';
+  if (tourner) tourner.textContent = portrait.matches ? 'Tourne ton écran : Patalight se joue à l’horizontale.' : '';
 };
 portrait.addEventListener('change', direTourner);
 direTourner();
 
-// la partie sauvegardée, et ce qui s'est passé pendant l'absence, avant la première scène
+// la partie sauvegardée, et ce qui s’est passé pendant l’absence, avant la première scène
 chargerAuDemarrage();
 demarrerLaSauvegardeAutomatique();
 
 const essai = new URLSearchParams(window.location.search).get('scene') === 'essai';
-// ?scene=atelier : l'Atelier des créatures (développement seulement)
+// ?scene=atelier : l’Atelier des créatures (développement seulement)
 const atelier = new URLSearchParams(window.location.search).get('scene') === 'atelier';
-// ?scene=appel : ouvre sur l'écran d'Appel (captures)
+// ?scene=appel : ouvre sur l’écran d’Appel (captures)
 const surLAppel = new URLSearchParams(window.location.search).get('scene') === 'appel';
 const surLeRegistre = new URLSearchParams(window.location.search).get('scene') === 'registre';
 const mesurer = () => calculerEchelle(window.innerWidth, window.innerHeight, window.devicePixelRatio);
@@ -70,11 +70,11 @@ const jeu = new Phaser.Game({
     expandParent: false,
     autoRound: false,
   },
-  // ?scene=essai rouvre la scène d'essai du jalon 0
+  // ?scene=essai rouvre la scène d’essai du jalon 0
   scene: atelier ? [Atelier] : essai ? [Essai, Route, Combat, Equipe, Appel, Registre] : surLAppel ? [Appel, Route, Combat, Equipe, Registre, Essai] : surLeRegistre ? [Registre, Route, Combat, Equipe, Appel, Essai] : [Route, Combat, Equipe, Appel, Registre, Essai],
 });
 
-/** Recalcule l'échelle entière et recentre le canevas sur un pixel physique. */
+/** Recalcule l’échelle entière et recentre le canevas sur un pixel physique. */
 function ajuster(): void {
   const echelle = mesurer();
   if (echelle.facteur !== affichage.facteur) {
@@ -83,25 +83,25 @@ function ajuster(): void {
     for (const scene of jeu.scene.getScenes(true)) scene.events.emit('echelle');
   }
   jeu.scale.setZoom(echelle.zoomCanevas);
-  // à l'échelle fractionnaire, le canevas est réduit : un lissage léger vaut mieux que des pixels inégaux
+  // à l’échelle fractionnaire, le canevas est réduit : un lissage léger vaut mieux que des pixels inégaux
   jeu.canvas.style.imageRendering = echelle.fractionnaire ? 'auto' : 'pixelated';
   jeu.canvas.style.left = `${echelle.gaucheCss}px`;
   jeu.canvas.style.top = `${echelle.hautCss}px`;
 
   const legende = document.getElementById('legende');
-  // la légende technique ne sert qu'à la scène d'essai : en combat, elle passerait sur l'écran
+  // la légende technique ne sert qu’à la scène d’essai : en combat, elle passerait sur l’écran
   if (legende && !essai) legende.textContent = '';
   else if (legende) {
     const dpr = window.devicePixelRatio;
     legende.textContent =
-      `Patalight, scène d'essai · ${LARGEUR_DE_BASE}×${HAUTEUR_DE_BASE} à l'échelle ×${echelle.facteur}` +
+      `Patalight, scène d’essai · ${LARGEUR_DE_BASE}×${HAUTEUR_DE_BASE} à l’échelle ×${echelle.facteur}` +
       ` · fenêtre de ${Math.round(window.innerWidth * dpr)}×${Math.round(window.innerHeight * dpr)} px physiques` +
       (dpr !== 1 ? ` · affichage du système à ${Math.round(dpr * 100)} %` : '') +
       (echelle.deborde ? ' · fenêtre trop petite pour l’échelle 1' : '');
   }
 }
 
-/** Le rapport de pixels change quand la fenêtre passe d'un écran à l'autre ou que l'on zoome. */
+/** Le rapport de pixels change quand la fenêtre passe d’un écran à l’autre ou que l’on zoome. */
 function surveillerLeRapportDePixels(): void {
   const requete = window.matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
   requete.addEventListener(

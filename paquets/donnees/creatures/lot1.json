@@ -188,13 +188,13 @@
           "pct": 30
         }
       ],
-      "texte": "soigne l'allié le plus blessé de 2,6 × ATQ et lui donne un Bouclier de 30 % de ses PV max"
+      "texte": "soigne l’allié le plus blessé de 2,6 × ATQ et lui donne un Bouclier de 30 % de ses PV max"
     },
     "passif": {
       "nom": "Veille bleue",
       "type": "allie_devant_soin",
       "pct": 7,
-      "texte": "l'allié devant lui récupère 7 % de ses PV max au début de son tour"
+      "texte": "l’allié devant lui récupère 7 % de ses PV max au début de son tour"
     }
   },
   {
@@ -284,13 +284,13 @@
           "type": "rejouer"
         }
       ],
-      "texte": "l'allié qui a la plus haute ATQ gagne 30 d'énergie et +15 % d'ATQ pendant 2 tours, et rejoue aussitôt"
+      "texte": "l’allié qui a la plus haute ATQ gagne 30 d’énergie et +15 % d’ATQ pendant 2 tours, et rejoue aussitôt"
     },
     "passif": {
       "nom": "Vent arrière",
       "type": "allie_devant_vit",
       "points": 15,
-      "texte": "l'allié devant lui gagne +15 de VIT"
+      "texte": "l’allié devant lui gagne +15 de VIT"
     }
   }
 ]

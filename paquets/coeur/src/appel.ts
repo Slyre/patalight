@@ -3,13 +3,13 @@ import { creerAleatoire } from './aleatoire';
 import type { Rarete } from './formules';
 
 /**
- * L'Appel (section 4.8) : on allume le Fanal, une créature répond. Rien de
- * payant : la Cire se gagne en jouant, et c'est la seule chose qu'un Appel
+ * L’Appel (section 4.8) : on allume le Fanal, une créature répond. Rien de
+ * payant : la Cire se gagne en jouant, et c’est la seule chose qu’un Appel
  * dépense. Les taux et les deux compteurs de garantie sont publics.
  *
- * Tout est déterministe : chaque Appel tire sa graine de l'état (compteur
- * d'Appels et graine de la partie), si bien qu'un Appel rejoué donne la même
- * créature, et qu'un million de tirages se vérifient en test.
+ * Tout est déterministe : chaque Appel tire sa graine de l’état (compteur
+ * d’Appels et graine de la partie), si bien qu’un Appel rejoué donne la même
+ * créature, et qu’un million de tirages se vérifient en test.
  */
 
 export const RARETES: readonly Rarete[] = ['commune', 'rare', 'epique', 'legendaire'];
@@ -27,9 +27,9 @@ export const APPEL = {
   /** Le soixantième Appel sans Légendaire en donne un. */
   garantieLegendaire: 60,
   variantes: { autreLueur: 0.02, prisme: 0.002, garantie: 100 },
-  /** Le prix de chaque étoile d'Éveil, en Éclats : 15 pour aller à ★5. */
+  /** Le prix de chaque étoile d’Éveil, en Éclats : 15 pour aller à ★5. */
   coutEveil: [1, 2, 3, 4, 5],
-  /** Un exemplaire qui ne sert plus à rien (★5 payé d'avance) se change en Cire. */
+  /** Un exemplaire qui ne sert plus à rien (★5 payé d’avance) se change en Cire. */
   cireDuSurplus: { commune: 10, rare: 25, epique: 75, legendaire: 300 } as Record<Rarete, number>,
   /** Une créature nouvelle au Registre rapporte de la Cire, puis chaque palier. */
   cireDeDecouverte: 50,
@@ -44,19 +44,19 @@ export const APPEL = {
 
 export type Variante = 'autre-lueur' | 'prisme';
 
-/** Ce que le joueur possède d'une créature. */
+/** Ce que le joueur possède d’une créature. */
 export interface Possession {
-  /** Étoiles d'Éveil, de 0 à 5. */
+  /** Étoiles d’Éveil, de 0 à 5. */
   eveil: number;
-  /** Éclats en attente d'être dépensés en Éveil. */
+  /** Éclats en attente d’être dépensés en Éveil. */
   eclats: number;
-  /** Les variantes trouvées (section 4.9) : elles changent l'apparence, jamais la puissance. */
+  /** Les variantes trouvées (section 4.9) : elles changent l’apparence, jamais la puissance. */
   variantes: Variante[];
-  /** L'apparence choisie sur la fiche (section 4.9) : une variante trouvée ; absente, l'apparence ordinaire. */
+  /** L’apparence choisie sur la fiche (section 4.9) : une variante trouvée ; absente, l’apparence ordinaire. */
   apparence?: Variante;
-  /** Le stade atteint par l'évolution (Bestiaire) : 2 ou 3 ; absent, le stade 1. */
+  /** Le stade atteint par l’évolution (Bestiaire) : 2 ou 3 ; absent, le stade 1. */
   stade?: 2 | 3;
-  /** La breloque qu'elle porte (section 4.10, étape U), prise dans l'inventaire du compte. */
+  /** La breloque qu’elle porte (section 4.10, étape U), prise dans l’inventaire du compte. */
   breloque?: Breloque;
 }
 
@@ -75,16 +75,16 @@ export interface EtatDesAppels {
 export const appelsVierges = (): EtatDesAppels => ({ total: 0, sansEpique: 0, sansLegendaire: 0, sansVariante: 0, paliers: 0 });
 export const possessionNeuve = (): Possession => ({ eveil: 0, eclats: 0, variantes: [] });
 
-/** Les créatures qu'un Appel peut faire venir, avec leur rareté. */
+/** Les créatures qu’un Appel peut faire venir, avec leur rareté. */
 export interface CreatureAppelable {
   id: string;
   rarete: Rarete;
 }
 
 /**
- * Les taux effectifs, selon les créatures qui existent : tant qu'aucune
- * Légendaire n'est en jeu, sa part revient à la rareté du dessous la plus haute
- * qui en a (ou, à défaut, à la plus proche au-dessus). Ce sont ces taux-là qu'affiche l'écran d'Appel.
+ * Les taux effectifs, selon les créatures qui existent : tant qu’aucune
+ * Légendaire n’est en jeu, sa part revient à la rareté du dessous la plus haute
+ * qui en a (ou, à défaut, à la plus proche au-dessus). Ce sont ces taux-là qu’affiche l’écran d’Appel.
  */
 export function tauxEffectifs(pool: readonly CreatureAppelable[]): Record<Rarete, number> {
   const t: Record<Rarete, number> = { commune: 0, rare: 0, epique: 0, legendaire: 0 };
@@ -106,9 +106,9 @@ export function garantiesActives(pool: readonly CreatureAppelable[]): { epique: 
 }
 
 /**
- * Les taux réels d'un pool, garanties comprises : la loi stationnaire de la
+ * Les taux réels d’un pool, garanties comprises : la loi stationnaire de la
  * chaîne des deux compteurs (Appels sans Épique, sans Légendaire), calculée
- * exactement par itération. C'est ce qu'affiche l'écran des taux pour aujourd'hui.
+ * exactement par itération. C’est ce qu’affiche l’écran des taux pour aujourd’hui.
  */
 const CACHE_DES_TAUX = new Map<string, Record<Rarete, number>>();
 
@@ -123,7 +123,7 @@ export function tauxAvecGaranties(pool: readonly CreatureAppelable[]): Record<Ra
   const L = APPEL.garantieLegendaire;
   const presentes = new Set(pool.map((c) => c.rarete));
   const idx = (se: number, sl: number) => se * L + sl;
-  // deux tableaux en alternance ; on s'arrête quand la loi ne bouge plus (la chaîne est périodique au plus sur 60 Appels : on moyenne sur 60 tours)
+  // deux tableaux en alternance ; on s’arrête quand la loi ne bouge plus (la chaîne est périodique au plus sur 60 Appels : on moyenne sur 60 tours)
   let p = new Float64Array(E * L);
   let q = new Float64Array(E * L);
   p[0] = 1;
@@ -168,7 +168,7 @@ export function tauxAvecGaranties(pool: readonly CreatureAppelable[]): Record<Ra
   return { ...issue };
 }
 
-/** Dans combien d'Appels tombe chaque garantie (1 = le prochain). */
+/** Dans combien d’Appels tombe chaque garantie (1 = le prochain). */
 export function prochainesGaranties(a: EtatDesAppels): { epique: number; legendaire: number; variante: number } {
   return {
     epique: Math.max(1, APPEL.garantieEpique - a.sansEpique),
@@ -177,7 +177,7 @@ export function prochainesGaranties(a: EtatDesAppels): { epique: number; legenda
   };
 }
 
-/** Le nombre de paliers du Registre qu'atteint une collection de n entrées. */
+/** Le nombre de paliers du Registre qu’atteint une collection de n entrées. */
 export function paliersAtteints(entrees: number): number {
   return APPEL.paliersDuRegistre.filter((p) => entrees >= p.entrees).length;
 }
@@ -186,15 +186,15 @@ export interface Revelation {
   id: string;
   rarete: Rarete;
   variante: Variante | null;
-  /** Ce que l'Appel a donné : une nouvelle créature, un Éclat, ou de la Cire quand ★5 est déjà payé. */
+  /** Ce que l’Appel a donné : une nouvelle créature, un Éclat, ou de la Cire quand ★5 est déjà payé. */
   gain: { type: 'nouvelle' } | { type: 'eclat' } | { type: 'cire'; cire: number };
-  /** La garantie qui a joué, s'il y en a une. */
+  /** La garantie qui a joué, s’il y en a une. */
   garantie: 'epique' | 'legendaire' | 'variante' | null;
-  /** La Cire d'un palier du Registre atteint par cet Appel (0 sinon). */
+  /** La Cire d’un palier du Registre atteint par cet Appel (0 sinon). */
   palier: number;
 }
 
-/** Ce qu'il reste à payer en Éclats pour aller à ★5. */
+/** Ce qu’il reste à payer en Éclats pour aller à ★5. */
 export function eclatsJusquACinq(p: Possession): number {
   let n = 0;
   for (let e = p.eveil; e < APPEL.coutEveil.length; e++) n += APPEL.coutEveil[e]!;
@@ -202,7 +202,7 @@ export function eclatsJusquACinq(p: Possession): number {
 }
 
 function tirerRarete(u: number, taux: Record<Rarete, number>): Rarete {
-  // u est ramené à la somme des taux (1 à l'arrondi près) : aucun tirage ne tombe hors d'une rareté présente
+  // u est ramené à la somme des taux (1 à l’arrondi près) : aucun tirage ne tombe hors d’une rareté présente
   const somme = RARETES.reduce((s, r) => s + taux[r], 0);
   let cumul = 0;
   let derniere: Rarete = 'commune';
@@ -216,8 +216,8 @@ function tirerRarete(u: number, taux: Record<Rarete, number>): Rarete {
 }
 
 /**
- * Un Appel, sans le prix : la rareté (garanties d'abord), la créature dans la
- * rareté (toutes ont la même chance), la variante, puis ce que l'exemplaire
+ * Un Appel, sans le prix : la rareté (garanties d’abord), la créature dans la
+ * rareté (toutes ont la même chance), la variante, puis ce que l’exemplaire
  * rapporte. Rend les nouveaux compteurs et la collection mise à jour.
  */
 export function appeler(
@@ -227,7 +227,7 @@ export function appeler(
   graine: number,
   prefere?: ReadonlySet<string>,
 ): { appels: EtatDesAppels; collection: Record<string, Possession>; revelation: Revelation; cire: number } {
-  if (pool.length === 0) throw new Error("Aucune créature ne peut répondre à l'Appel");
+  if (pool.length === 0) throw new Error("Aucune créature ne peut répondre à l’Appel");
   const alea = creerAleatoire((graine ^ Math.imul(appels.total + 1, 0x9e3779b1)) >>> 0);
   const actives = garantiesActives(pool);
   const taux = tauxEffectifs(pool);
@@ -246,8 +246,8 @@ export function appeler(
     rarete = tirerRarete(u, taux);
   }
 
-  // un Phare d'élément (section 4.8) : mêmes taux et mêmes garanties, la rareté se tire sur tout le Registre ;
-  // dans la rareté, la créature vient de l'élément du Phare, ou de tout le Registre si l'élément n'en a pas
+  // un Phare d’élément (section 4.8) : mêmes taux et mêmes garanties, la rareté se tire sur tout le Registre ;
+  // dans la rareté, la créature vient de l’élément du Phare, ou de tout le Registre si l’élément n’en a pas
   const toutes = pool.filter((c) => c.rarete === rarete);
   const delElement = prefere ? toutes.filter((c) => prefere.has(c.id)) : [];
   const candidates = delElement.length > 0 ? delElement : toutes;
@@ -275,7 +275,7 @@ export function appeler(
   let gain: Revelation['gain'];
   let cire = 0;
   if (!avant) {
-    // une variante trouvée se montre tout de suite ; la fiche permet de revenir à l'apparence ordinaire
+    // une variante trouvée se montre tout de suite ; la fiche permet de revenir à l’apparence ordinaire
     coll[choisie.id] = { ...possessionNeuve(), variantes: variante ? [variante] : [], ...(variante ? { apparence: variante } : {}) };
     gain = { type: 'nouvelle' };
     cire += APPEL.cireDeDecouverte;
@@ -283,7 +283,7 @@ export function appeler(
     const p: Possession = { ...avant, variantes: [...avant.variantes] };
     if (variante && !p.variantes.includes(variante)) {
       p.variantes.push(variante);
-      // elle se montre si la créature était ordinaire, ou si c'est le Prisme : un choix du joueur ne cède qu'à plus rare
+      // elle se montre si la créature était ordinaire, ou si c’est le Prisme : un choix du joueur ne cède qu’à plus rare
       if (!p.apparence || variante === 'prisme') p.apparence = variante;
     }
     if (p.eclats >= eclatsJusquACinq(p)) {
@@ -310,14 +310,14 @@ export function appeler(
   return { appels: suivants, collection: coll, revelation: { id: choisie.id, rarete, variante, gain, garantie, palier }, cire };
 }
 
-/** L'Éveil : dépense des Éclats pour une étoile de plus (+6 % de stats, section 4.10). */
+/** L’Éveil : dépense des Éclats pour une étoile de plus (+6 % de stats, section 4.10). */
 export function peutEveiller(p: Possession | undefined): boolean {
   return !!p && p.eveil < APPEL.coutEveil.length && p.eclats >= APPEL.coutEveil[p.eveil]!;
 }
 
 export function eveiller(collection: Readonly<Record<string, Possession>>, id: string): Record<string, Possession> {
   const p = collection[id];
-  if (!p) throw new Error(`${id} n'est pas dans la collection`);
-  if (!peutEveiller(p)) throw new Error(`${id} : il faut ${APPEL.coutEveil[p.eveil] ?? '—'} Éclats pour l'étoile suivante`);
+  if (!p) throw new Error(`${id} n’est pas dans la collection`);
+  if (!peutEveiller(p)) throw new Error(`${id} : il faut ${APPEL.coutEveil[p.eveil] ?? '—'} Éclats pour l’étoile suivante`);
   return { ...collection, [id]: { ...p, eveil: p.eveil + 1, eclats: p.eclats - APPEL.coutEveil[p.eveil]! } };
 }

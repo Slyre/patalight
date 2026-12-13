@@ -1,10 +1,10 @@
 /**
- * La silhouette d'une créature inconnue du Registre (section 7.3), calculée sur
+ * La silhouette d’une créature inconnue du Registre (section 7.3), calculée sur
  * ses pixels RGBA : tout devient noir de nuit sauf sa lueur, les pixels les
  * plus vifs (au plus 12 % de la créature). Une créature presque sans lueur
  * reçoit un petit cœur de la couleur de son élément, sur le pixel opaque le
  * plus proche du centre de sa forme. Un liseré couleur de brume fait lire la
- * forme sur la nuit. Pur : rien ne touche au navigateur, d'où les tests.
+ * forme sur la nuit. Pur : rien ne touche au navigateur, d’où les tests.
  */
 export const PART_ALLUMEE = 0.12;
 export const SEUIL_DU_COEUR = 0.02;
@@ -36,7 +36,7 @@ export function eteindre(p: Uint8ClampedArray, largeur: number, hauteur: number,
   }
   let avecCoeur = false;
   if (opaques > 0 && allumes.size < opaques * SEUIL_DU_COEUR) {
-    // le pixel opaque le plus proche du centre de la forme (une forme en anneau n'a rien en son centre)
+    // le pixel opaque le plus proche du centre de la forme (une forme en anneau n’a rien en son centre)
     const cx = sx / opaques;
     const cy = sy / opaques;
     let meilleur = -1;

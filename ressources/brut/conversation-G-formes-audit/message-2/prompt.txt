@@ -1,0 +1,31 @@
+I attach 4 files:
+- 1-bible.png: the art bible of the game (palette, pixel density, hard pixel edges).
+- 2-givre.png, 3-mante.png, 4-lames.png: three creature lineages, each showing its three stages side by side (stage 1, stage 2, stage 3).
+
+TASK: the stage 2 and 3 of these lineages do not look like the same creature grown up, and some look like robots although they are living creatures. Redraw them. Return 3 IMAGES, one per reference, in this order.
+
+1. 2-givre.png — "Grésil", a living snow spirit, a Follet (no eyes, no face).
+   - Stage 1: keep it exactly as it is (a small floating white snow wisp, smooth face without features, pink scarf, golden core on the chest).
+   - Stage 2: the same snow wisp, taller, its body now a mantle of falling snow and frost feathers, a smooth ice mask with no features, a longer pink scarf, the golden core on the chest. NOT a knight, no armor, no blades.
+   - Stage 3: a great snow spirit in a swirling blizzard cloak, smooth ice mask with no features, several pink scarves floating around it, the golden core on the chest, a few small ice shards drifting around (not a fan of blades behind it).
+
+2. 3-mante.png — "Bourdonnet", a living Shadow insect (no eyes, no face).
+   - Stage 1: keep it exactly as it is (a round shadow body with small wings outlined in gold, a tail wisp).
+   - Stage 2: the same round shadow body, bigger, with the same gold-outlined wings, now standing on four thin legs and raising two curved scythe forelegs: a young shadow mantis. Not a spider.
+   - Stage 3: a great shadow mantis, round shadow abdomen, the same gold-outlined wings (insect wings, folded along the back, not fanning out like an angel), long golden-edged scythe forelegs, faceless smooth head.
+
+3. 4-lames.png — "Lamille", a living Shadow of smoke with pink blades (no eyes, no face).
+   - Stage 1: keep it exactly as it is.
+   - Stage 2: keep it exactly as it is.
+   - Stage 3: the same smoky shadow, taller, with four pink claw-blades, pointed shoulder plates made of SMOKE (not metal armor, not a robot), a hooded faceless head, its lower body ending in a smoke trail.
+
+RULES FOR EVERY IMAGE YOU RETURN:
+- Same size, same background, same layout as its reference: the three stages side by side, stage 1 on the left, stage 3 on the right, each standing at the same place and keeping the same relative size as in the reference (stage 3 is the biggest).
+- Same game style as 1-bible.png: pixel art, hard pixel edges, a dark outline, the same restricted palette, no blur, no anti-aliasing, no glow halo around the figure, no drop shadow, no text, no numbers, no frame.
+- The three stages are THE SAME creature growing up: stage 2 and stage 3 keep the silhouette idea, the main colors and the signature details of stage 1, only bigger and more developed.
+- LIVING creatures (Follets and Shadows) have NO EYES AND NO FACE: no eyes, no eye slits, no glowing dots, no visor, no mouth, no single glowing disc where a face would be. A head is a smooth dark shape, an empty hood or a faceted stone. Their glowing core, if any, is on the CHEST, never on the head.
+- ROBOTS (Mechas) may keep simple robot eyes or a visor.
+- Never: angel or seraph look (feathered or crystal wings fanning out behind the back, halos, rays of light), demon look (horns, bat wings, forked tail), rust. Nothing that looks like a famous franchise character (no Gundam V crest, no Digimon, no Pokémon).
+- Do not redraw anything I did not ask to change.
+
+Return the images one after the other in this same answer, in the order of the references. If you have to stop before the last image, I will answer "continue": then go on with the next one, without redoing the previous ones.

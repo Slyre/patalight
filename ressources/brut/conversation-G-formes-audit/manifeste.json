@@ -1,0 +1,59 @@
+{
+  "remplace": "ressources/lignees/<nom>.png",
+  "rendus": {
+    "1": "ombres-rubis",
+    "2": "ombres-azur",
+    "3": "follets-maree",
+    "4": "follets-orage",
+    "5": "follets-givre",
+    "6": "ombres-mante",
+    "7": "ombres-lames",
+    "8": "mechas-paladin",
+    "9": "mechas-prisme",
+    "10": "mechas-loup",
+    "11": "mechas-aigle"
+  },
+  "stades_changes": {
+    "ombres-rubis": [
+      2,
+      3
+    ],
+    "ombres-azur": [
+      2,
+      3
+    ],
+    "follets-maree": [
+      2,
+      3
+    ],
+    "follets-orage": [
+      1,
+      2,
+      3
+    ],
+    "follets-givre": [
+      2,
+      3
+    ],
+    "ombres-mante": [
+      2,
+      3
+    ],
+    "ombres-lames": [
+      3
+    ],
+    "mechas-paladin": [
+      3
+    ],
+    "mechas-prisme": [
+      2,
+      3
+    ],
+    "mechas-loup": [
+      3
+    ],
+    "mechas-aigle": [
+      3
+    ]
+  }
+}

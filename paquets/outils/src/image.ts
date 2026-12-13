@@ -16,7 +16,7 @@ export type Rgba = readonly [number, number, number, number];
 
 export function creerImage(largeur: number, hauteur: number): Image {
   if (!Number.isInteger(largeur) || !Number.isInteger(hauteur) || largeur <= 0 || hauteur <= 0) {
-    throw new RangeError(`Taille d'image invalide : ${largeur}×${hauteur}`);
+    throw new RangeError(`Taille d’image invalide : ${largeur}×${hauteur}`);
   }
   return { largeur, hauteur, rgba: new Uint8ClampedArray(largeur * hauteur * 4) };
 }
@@ -45,7 +45,7 @@ export function lirePng(chemin: string): Image {
   const estPng = octets.length > 8 && octets.readUInt32BE(0) === 0x89504e47;
   if (!estPng) {
     throw new Error(
-      `${chemin} n'est pas un PNG. Télécharge l'image d'origine depuis Gemini : une capture ou un JPEG perd la transparence.`,
+      `${chemin} n’est pas un PNG. Télécharge l’image d’origine depuis Gemini : une capture ou un JPEG perd la transparence.`,
     );
   }
   const png = PNG.sync.read(octets);

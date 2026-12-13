@@ -10,9 +10,9 @@ import { pixeliser } from './pixeliser';
  * stades de chaque lignée à la même échelle, pour garder les écarts de taille
  * que Gemini a dessinés (section 6.2).
  *
- * L'échelle d'une lignée est celle de son stade 1 en jeu : son plus grand côté,
- * contour non compris, rapporté à celui de son illustration. Le stade 1 d'une
- * lignée qui n'est pas encore en jeu (lot 4) vise 52 pixels. Un stade 3 qui
+ * L’échelle d’une lignée est celle de son stade 1 en jeu : son plus grand côté,
+ * contour non compris, rapporté à celui de son illustration. Le stade 1 d’une
+ * lignée qui n’est pas encore en jeu (lot 4) vise 52 pixels. Un stade 3 qui
  * dépasserait 94 pixels (le carré de 96, contour compris) est ramené à 94 et
  * le stade 2 suit à proportion, entre le stade 1 et le stade 3.
  */
@@ -32,7 +32,7 @@ export function coteOpaque(image: Image, seuil = 128): number {
 }
 
 /**
- * Les trois côtés visés d'une lignée, à partir des côtés des illustrations et
+ * Les trois côtés visés d’une lignée, à partir des côtés des illustrations et
  * du côté visé pour le stade 1.
  */
 export function cotesDeLaLignee(illustrations: readonly [number, number, number], cote1: number, max = COTE_MAX): [number, number, number] {
@@ -59,7 +59,7 @@ export interface StadePixelise {
 /**
  * Pixelise toutes les lignées de `brut` (fichiers <id>-<1|2|3>.png) vers
  * `sortie`. `enJeu` donne, pour une lignée déjà jouée, le sprite du stade 1
- * en jeu (sa taille fixe l'échelle). Le stade 1 d'une lignée en jeu n'est pas
+ * en jeu (sa taille fixe l’échelle). Le stade 1 d’une lignée en jeu n’est pas
  * réécrit : le jeu garde le sien.
  */
 export function pixeliserLesStades(brut: string, sortie: string, lignees: readonly string[], enJeu: (id: string) => string | undefined): StadePixelise[] {
@@ -70,7 +70,7 @@ export function pixeliserLesStades(brut: string, sortie: string, lignees: readon
     const ill = [1, 2, 3].map((k) => lirePng(join(brut, `${id}-${k}.png`)));
     const cotes = ill.map((i) => coteOpaque(i)) as [number, number, number];
     const sprite = enJeu(id);
-    // contour d'un pixel de chaque côté : le côté en jeu moins 2
+    // contour d’un pixel de chaque côté : le côté en jeu moins 2
     const cote1 = sprite && existsSync(sprite) ? coteOpaque(lirePng(sprite), 1) - 2 : COTE_DU_LOT_4;
     const vises = cotesDeLaLignee(cotes, cote1);
     for (let k = 1; k <= 3; k++) {

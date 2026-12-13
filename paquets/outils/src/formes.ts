@@ -6,13 +6,13 @@ import { LUEUR, SPECIALES } from '../../jeu/src/mesures';
 
 /**
  * Les mesures des formes évoluées (étape T) : écrit paquets/jeu/src/mesures-formes.ts
- * d'après leurs sprites et leurs calques (outils/calques/stades.py), comme mesures.ts
+ * d’après leurs sprites et leurs calques (outils/calques/stades.py), comme mesures.ts
  * pour les formes du stade 1 :
  * - hauteur au-dessus du sol (y = 112) et largeur visibles ;
- * - le calque des yeux d'un Mécha (le 5, la tête) ;
- * - la lueur : les rampes de la lignée, plus toute rampe d'élément qui pèse au moins
+ * - le calque des yeux d’un Mécha (le 5, la tête) ;
+ * - la lueur : les rampes de la lignée, plus toute rampe d’élément qui pèse au moins
  *   8 % du sprite, pour que chaque variante se voie ;
- * - l'effet de la spéciale : la planche de la forme si elle existe, sinon celle
+ * - l’effet de la spéciale : la planche de la forme si elle existe, sinon celle
  *   du stade 1 de sa lignée (en attendant les rendus de Gemini).
  */
 
@@ -51,7 +51,7 @@ export function mesurerLesFormes(): string {
     hauteur[cle] = 112 - y0;
     largeur[cle] = x1 - x0 + 1;
     if (ROBOTS.has(lignee) && cle !== lignee) yeux[cle] = 5;
-    // la lueur : celle de la lignée, plus les rampes d'élément qui pèsent assez dans la forme
+    // la lueur : celle de la lignée, plus les rampes d’élément qui pèsent assez dans la forme
     const paires: [string, string][] = (LUEUR[lignee] ?? []).map(([a, b]) => [a, b]);
     const vers = paires[0]?.[1] ?? 'onde';
     let couvert = paires.reduce((t, [a]) => t + (parRampe.get(a) ?? 0), 0);
@@ -62,7 +62,7 @@ export function mesurerLesFormes(): string {
       couvert += n;
     }
     lueur[cle] = paires;
-    // l'effet : la planche de la forme si elle est arrivée, sinon celle du stade 1 de la lignée
+    // l’effet : la planche de la forme si elle est arrivée, sinon celle du stade 1 de la lignée
     const forme = formes.find((f) => f.id === cle);
     const fx = forme ? slug(forme.speciale.nom) : null;
     const s1 = SPECIALES[lignee];
@@ -78,8 +78,8 @@ export function mesurerLesFormes(): string {
   const json = (o: unknown) => JSON.stringify(o);
   const texte = `/**
  * Les mesures des formes évoluées et du lot 4 (étape T) : écrit par « npm run outil -- formes »
- * (paquets/outils/src/formes.ts), d'après leurs sprites. Ne pas modifier à la main.
- * provisoire : la planche de la forme n'est pas encore arrivée, celle du stade 1 la remplace.
+ * (paquets/outils/src/formes.ts), d’après leurs sprites. Ne pas modifier à la main.
+ * provisoire : la planche de la forme n’est pas encore arrivée, celle du stade 1 la remplace.
  */
 import type { SPECIALES } from './mesures';
 

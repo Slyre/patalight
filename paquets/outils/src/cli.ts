@@ -30,43 +30,43 @@ const AIDE = `Outils de Patalight
       --zone 96                   refuse une créature plus grande que ce côté (défaut : 96)
       --sortie <dossier>          où écrire (défaut : ressources/propre)
       --rampes terre,braise       limite la palette à ces rampes, plus le contour et le blanc
-      --sans-palette              garde les couleurs d'origine
+      --sans-palette              garde les couleurs d’origine
       --couleurs <n>              nombre de couleurs au plus (défaut : 16 ; 0 = sans limite)
       --seuil <pourcent>          netteté de grille exigée (défaut : 95)
-      --sans-diagnostic           n'écrit ni l'image de trame ni l'aperçu agrandi
+      --sans-diagnostic           n’écrit ni l’image de trame ni l’aperçu agrandi
     Écrit <nom>.png, <nom>.x8.png (aperçu), <nom>.trame.png (trame détectée, cases
     impures en rouge) et <nom>.mesures.json. Sort en erreur si une image est refusée.
 
   planche <image.png> [...]    Découpe une planche en cases et nettoie chaque créature
       --grille 6x4                cases de la planche (défaut : 6x4, le bestiaire entier)
-      --noms 3,6,7,…              numéros d'emplacement des cases, dans l'ordre de lecture
+      --noms 3,6,7,…              numéros d’emplacement des cases, dans l’ordre de lecture
       --sortie <dossier>          où écrire (défaut : ressources/propre/<nom de la planche>)
       et les options de nettoyer : --toile, --zone, --rampes, --couleurs, --seuil
     Écrit une image par case, nommée n03.png, n06.png… avec --noms, sinon case-01.png…
 
   formes                       Écrit paquets/jeu/src/mesures-formes.ts : tailles, yeux, lueur et effet des formes évoluées
-  stades                       Pixelise les 48 stades des 16 lignées à l'échelle de chaque lignée
+  stades                       Pixelise les 48 stades des 16 lignées à l’échelle de chaque lignée
       (après python3 outils/kit-lanterne/sprites_stades.py) ; écrit ressources/propre/stades
   pixeliser <image.png> [...]  Découpe une planche dessinée en illustration et pixelise chaque créature
       --grille 6x4 · --noms 3,6,7,… · --sortie <dossier> (défaut : ressources/propre/<nom>-pixel)
       --cote 92                   plus grand côté de la créature, contour non compris (défaut : 92)
       --couleurs 16               nombre de couleurs au plus, contour compris (défaut : 16)
     Réduit chaque créature par moyenne de surface, la ramène à Veille 48, efface les îlots
-    détachés, ajoute un contour d'un pixel et la pose sur la toile de 128, le bas sur la ligne 111.
+    détachés, ajoute un contour d’un pixel et la pose sur la toile de 128, le bas sur la ligne 111.
     Écrit nXX.png, nXX.x8.png, nXX.mesures.json et apercu.png, toute la planche agrandie deux fois.
 
-  grille <colonnes>x<rangées>  Crée une grille d'alignement à joindre à un prompt
-      --case <px>                 côté d'une case (défaut : selon la grille)
+  grille <colonnes>x<rangées>  Crée une grille d’alignement à joindre à un prompt
+      --case <px>                 côté d’une case (défaut : selon la grille)
       --trait <px>                épaisseur du trait (défaut : 4, ou 1 pour une trame de pixels)
       --sortie <fichier.png>      défaut : ressources/grilles/grille-<c>x<r>.png
 
-  cadre <cases>                Crée le gabarit d'une toile : un cadre autour de la zone centrale
+  cadre <cases>                Crée le gabarit d’une toile : un cadre autour de la zone centrale
       --zone <n>                  côté de la zone, en cases (défaut : 96)
-      --case <px>                 côté d'une case (défaut : 4)
+      --case <px>                 côté d’une case (défaut : 4)
       --sortie <fichier.png>      défaut : ressources/grilles/cadre-<cases>.png
 
   parcours                     Joue la Route entière comme un joueur en ligne et donne le temps de chaque étape (étape K)
-  eveil                        Mesure chaque renfort d'Éveil (passif ★1, spéciale ★3) : mêmes combats, avec et sans
+  eveil                        Mesure chaque renfort d’Éveil (passif ★1, spéciale ★3) : mêmes combats, avec et sans
       --combats 3000 · --a-sa-place (devant pour un Rempart ou le contact, derrière un allié sinon)
   simuler                      Joue des milliers de combats entre équipes tirées au hasard (section 9.6)
       --combats 4000              nombre de combats (défaut : 4000)
@@ -101,7 +101,7 @@ function lireArguments(argv: string[]): Arguments {
     const nom = mot.slice(2);
     if (AVEC_VALEUR.has(nom)) {
       const valeur = argv[++i];
-      if (valeur === undefined) throw new ErreurDUsage(`L'option --${nom} attend une valeur.`);
+      if (valeur === undefined) throw new ErreurDUsage(`L’option --${nom} attend une valeur.`);
       options.set(nom, valeur);
     } else {
       options.set(nom, true);
@@ -112,7 +112,7 @@ function lireArguments(argv: string[]): Arguments {
 
 function entier(texte: string, nom: string, min: number): number {
   const n = Number(texte);
-  if (!Number.isInteger(n) || n < min) throw new ErreurDUsage(`${nom} : entier d'au moins ${min} attendu, reçu « ${texte} ».`);
+  if (!Number.isInteger(n) || n < min) throw new ErreurDUsage(`${nom} : entier d’au moins ${min} attendu, reçu « ${texte} ».`);
   return n;
 }
 
@@ -332,7 +332,7 @@ function principal(argv: string[]): number {
       const equipes = entier(String(args.options.get('equipes') ?? 120), '--equipes', 10);
       const flamme = entier(String(args.options.get('flamme') ?? 30), '--flamme', 1);
       const stade = Math.min(3, entier(String(args.options.get('stade') ?? 1), '--stade', 1));
-      // le verdict sur plusieurs graines (7, 11, 23 par défaut) : il tombe si l'une d'elles le fait tomber
+      // le verdict sur plusieurs graines (7, 11, 23 par défaut) : il tombe si l’une d’elles le fait tomber
       const graines = args.options.has('graine') ? [entier(String(args.options.get('graine')), '--graine', 0)] : [7, 11, 23];
       let tient = true;
       for (const graine of graines) {

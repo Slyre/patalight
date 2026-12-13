@@ -1,6 +1,6 @@
 /**
  * Ce que chaque créature en jeu doit avoir, en dehors des données : sa taille
- * visible, ses yeux de robot, l'effet de sa spéciale. Pur (ni Phaser ni
+ * visible, ses yeux de robot, l’effet de sa spéciale. Pur (ni Phaser ni
  * navigateur) : un test vérifie, pour chaque créature, ces entrées et ses images.
  */
 
@@ -12,23 +12,23 @@ export const LARGEUR: Record<string, number> = { aigle: 40, azur: 34, braise: 54
 /**
  * Les Méchas ont des yeux de robot (étape 22) : le calque qui porte l'œil
  * existe en deux autres versions, œil fermé (le clignement) et œil plissé
- * (le coup reçu). Les êtres vivants n'ont pas d'yeux.
+ * (le coup reçu). Les êtres vivants n’ont pas d’yeux.
  */
 export const YEUX: Record<string, number> = { aigle: 5, prisme: 5, cobra: 4, loup: 5, paladin: 5 };
 
 /**
- * L'effet animé de chaque capacité spéciale (planches de Gemini) : où il se pose
- * (sur la créature elle-même ou sur ses cibles), son point d'ancrage dans
- * l'image de 160×180, et sa taille dans le monde. Les planches sont dessinées
+ * L’effet animé de chaque capacité spéciale (planches de Gemini) : où il se pose
+ * (sur la créature elle-même ou sur ses cibles), son point d’ancrage dans
+ * l’image de 160×180, et sa taille dans le monde. Les planches sont dessinées
  * pour une cible de ton camp (à droite) ; « miroir » les retourne sur une cible
- * adverse, pour que le jet arrive du bon côté et que l'éclat de Cristallisation
- * parte vers l'ennemi de derrière.
+ * adverse, pour que le jet arrive du bon côté et que l’éclat de Cristallisation
+ * parte vers l’ennemi de derrière.
  */
 export const SPECIALES: Record<
   string,
   {
     fx: string;
-    /** soi, ses cibles, chaque allié ciblé, ou une fois au milieu d'un camp (les Apogées) */
+    /** soi, ses cibles, chaque allié ciblé, ou une fois au milieu d’un camp (les Apogées) */
     ou: 'soi' | 'cibles' | 'allies' | 'camp-allie' | 'camp-ennemi';
     origine: [number, number];
     echelle: number;
@@ -36,7 +36,7 @@ export const SPECIALES: Record<
     miroir?: boolean;
     /** une Apogée : 12 images de 320 × 240 */
     grande?: boolean;
-    /** la planche de cette forme n'est pas arrivée : celle du stade 1 la remplace */
+    /** la planche de cette forme n’est pas arrivée : celle du stade 1 la remplace */
     provisoire?: boolean;
   }
 > = {
@@ -64,8 +64,8 @@ export const SPECIALES: Record<
 /**
  * La lueur de chaque créature, pour les variantes (section 4.9) : les rampes de
  * Veille 48 qui font sa pièce lumineuse et ses reflets, et celle que prend
- * l'Autre-lueur. Choisies à l'œil sur chaque sprite : la flamme, le noyau, les
- * yeux et gemmes d'un Mécha, le liseré d'une Ombre. Le Prisme fait parcourir à
+ * l’Autre-lueur. Choisies à l'œil sur chaque sprite : la flamme, le noyau, les
+ * yeux et gemmes d’un Mécha, le liseré d’une Ombre. Le Prisme fait parcourir à
  * ces mêmes rampes tout le cycle.
  */
 export const LUEUR: Record<string, readonly (readonly [string, string])[]> = {
@@ -93,4 +93,17 @@ Object.assign(HAUTEUR, HAUTEUR_DES_FORMES);
 Object.assign(LARGEUR, LARGEUR_DES_FORMES);
 Object.assign(YEUX, YEUX_DES_FORMES);
 Object.assign(LUEUR, LUEUR_DES_FORMES);
+// retouches de l'audit visuel (D34, D36) : là où la lueur couvrait moins d'un dixième du sprite, la variante se
+// voyait à peine ; on y ajoute la rampe dominante du corps (l'armure dorée d'Écuyor, le plumage d'Aiglot, l'écharpe
+// de Grésil, le pelage de Ferlou), mesurée par paquets/jeu/scripts/mesurer-lueurs.ts
+Object.assign(LUEUR, {
+  aigle: [['terre', 'onde'], ['parchemin', 'lune']],
+  givre: [['onde', 'seve'], ['aube', 'seve']],
+  'givre-s2': [['onde', 'seve'], ['aube', 'seve']],
+  loup: [['onde', 'braise'], ['lune', 'braise']],
+  paladin: [['onde', 'braise'], ['foudre', 'lune'], ['terre', 'onde']],
+  'paladin-s2': [['onde', 'braise'], ['foudre', 'lune'], ['aube', 'braise'], ['terre', 'onde']],
+  'paladin-s3': [['onde', 'braise'], ['foudre', 'lune'], ['terre', 'onde']],
+  'rubis-s2': [['aube', 'onde'], ['braise', 'onde']],
+} satisfies Record<string, readonly (readonly [string, string])[]>);
 Object.assign(SPECIALES, SPECIALES_DES_FORMES);

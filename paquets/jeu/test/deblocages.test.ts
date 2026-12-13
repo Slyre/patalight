@@ -18,7 +18,7 @@ describe('les déblocages (section 4.10)', () => {
   it('une victoire annonce seulement ce qu’elle vient d’ouvrir', () => {
     expect(nouveauxDeblocages(2, 3).map((d) => d.cle)).toEqual(['vitesse_x2']);
     expect(nouveauxDeblocages(3, 4)).toEqual([]);
-    // une absence peut en ouvrir plusieurs d'un coup
+    // une absence peut en ouvrir plusieurs d’un coup
     expect(nouveauxDeblocages(4, 10).map((d) => d.cle)).toEqual(['case_4', 'case_5']);
   });
 

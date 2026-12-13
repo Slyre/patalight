@@ -5,7 +5,7 @@ import { simulerCombat, type Evenement, type FicheDeCombat, type Placement } fro
  * Les mécaniques nouvelles des 32 spéciales des stades 2 et 3 (étape T0),
  * chacune isolée dans un petit combat : volets « suite », frappes multiples,
  * enchaînement sur K.O., retrait de bonus et de statuts, condition sur un
- * statut, Riposte, Renvoi, Sursis, cibles nouvelles, case d'en face.
+ * statut, Riposte, Renvoi, Sursis, cibles nouvelles, case d’en face.
  */
 
 function fiche(id: string, partiel: Partial<FicheDeCombat> = {}): FicheDeCombat {
@@ -29,7 +29,7 @@ const de = <T extends Evenement['type']>(j: Evenement[], t: T) => j.filter((e): 
 const lanceur = (id: string, speciale: FicheDeCombat['speciale'], partiel: Partial<FicheDeCombat> = {}) =>
   fiche(id, { stats: { pv: 999, atq: 50, def: 30, vit: 300 }, speciale: { ...speciale, cout: 0 }, ...partiel });
 const mannequin = (id: string, pv = 999, partiel: Partial<FicheDeCombat> = {}) => fiche(id, { stats: { pv, atq: 1, def: 30, vit: 1 }, ...partiel });
-/** Les événements de la première action du lanceur, jusqu'à l'action suivante. */
+/** Les événements de la première action du lanceur, jusqu’à l’action suivante. */
 function premiereAction(j: Evenement[], acteur: string): Evenement[] {
   const i = j.findIndex((e) => e.type === 'action' && e.acteur === acteur);
   const fin = j.findIndex((e, k) => k > i && e.type === 'action');
@@ -43,7 +43,7 @@ describe('les mécaniques des stades 2 et 3', () => {
     const a = premiereAction(r.journal, 'joueur-arriere-1');
     expect(de(a, 'energie').map((e) => e.cible)).toContain('joueur-avant-1');
     expect(de(a, 'bonus').filter((e) => e.stat === 'vit')).toHaveLength(2);
-    // l'arc frappe la colonne avant seulement
+    // l’arc frappe la colonne avant seulement
     expect(de(a, 'degats').map((e) => e.cible).sort()).toEqual(['adversaire-avant-0', 'adversaire-avant-2']);
   });
 
@@ -52,7 +52,7 @@ describe('les mécaniques des stades 2 et 3', () => {
     const r = simulerCombat([en(sept, 'avant', 1)], [en(mannequin('x'), 'avant', 1)], 2);
     expect(de(premiereAction(r.journal, 'joueur-avant-1'), 'degats')).toHaveLength(7);
     const ronde = lanceur('spectre', { nom: 'Ronde', cout: 0, cible: 'temperament', effets: [{ type: 'statut', statut: 'marque', tours: 2 }, { type: 'frappes', nombre: 4, coef: 0.6, vise: 'marque_moins_de_pv' }] }, { temperament: 'vaillant' });
-    // la cible du Vaillant (devant, rangée 1) est marquée ; la plus faible non marquée n'est pas visée
+    // la cible du Vaillant (devant, rangée 1) est marquée ; la plus faible non marquée n’est pas visée
     const r2 = simulerCombat([en(ronde, 'arriere', 1)], [en(mannequin('fort', 999), 'avant', 1), en(mannequin('faible', 100), 'arriere', 0)], 3);
     expect(new Set(de(premiereAction(r2.journal, 'joueur-arriere-1'), 'degats').map((e) => e.cible))).toEqual(new Set(['adversaire-avant-1']));
   });
@@ -62,7 +62,7 @@ describe('les mécaniques des stades 2 et 3', () => {
     const faibles = [0, 1, 2].map((k) => en(mannequin(`f${k}`, 20 + k), 'avant', k as 0 | 1 | 2));
     const r = simulerCombat([en(loup, 'avant', 1)], [...faibles, en(mannequin('dernier', 30), 'arriere', 0), en(mannequin('solide', 9999), 'arriere', 1)], 4);
     const a = premiereAction(r.journal, 'joueur-avant-1');
-    // 1 coup + 3 bonds, quatre K.O. ; le solide n'est pas touché
+    // 1 coup + 3 bonds, quatre K.O. ; le solide n’est pas touché
     expect(de(a, 'degats')).toHaveLength(4);
     expect(de(a, 'ko')).toHaveLength(4);
     expect(de(a, 'degats').some((e) => e.cible === 'adversaire-arriere-1')).toBe(false);
@@ -70,7 +70,7 @@ describe('les mécaniques des stades 2 et 3', () => {
 
   it('retirer bonus : la cible perd ses bonus et son Bouclier, garde ses malus ; et 30 d’énergie (Crochets d’acier)', () => {
     const cobra = lanceur('cobra', { nom: 'Crochets', cout: 0, cible: 'temperament', effets: [{ type: 'retirer_bonus' }, { type: 'energie', montant: -30 }] }, { stats: { pv: 999, atq: 50, def: 30, vit: 10 } });
-    // la cible se donne d'abord un bonus et un Bouclier (elle joue avant)
+    // la cible se donne d’abord un bonus et un Bouclier (elle joue avant)
     const garde = fiche('garde', { stats: { pv: 999, atq: 1, def: 30, vit: 500 }, base: { nom: 'Garde', cible: 'soi', effets: [{ type: 'bonus', stat: 'def', pct: 50, tours: 5 }, { type: 'bouclier', pct: 20 }, { type: 'energie', montant: 80 }, { type: 'statut', statut: 'regeneration', tours: 5 }, { type: 'renvoi', pct: 20, duree: 5 }] } });
     const r = simulerCombat([en({ ...cobra, speciale: { ...cobra.speciale, cout: 0 } }, 'arriere', 1)], [en(garde, 'avant', 1)], 5);
     const a = premiereAction(r.journal, 'joueur-arriere-1');
@@ -86,7 +86,7 @@ describe('les mécaniques des stades 2 et 3', () => {
     const ennemis = [en(mannequin('a'), 'avant', 1), en(mannequin('b'), 'arriere', 0), en(mannequin('c'), 'arriere', 2)];
     const sans = simulerCombat([en(lanceur('d', criniere), 'avant', 1)], ennemis, 6);
     expect(de(premiereAction(sans.journal, 'joueur-avant-1'), 'statut')).toHaveLength(1);
-    // la cible brûle déjà : un complice l'embrase d'abord
+    // la cible brûle déjà : un complice l’embrase d’abord
     const allumeur = fiche('allumeur', { stats: { pv: 999, atq: 1, def: 30, vit: 900 }, base: { nom: 'Étincelle', cible: 'temperament', effets: [{ type: 'statut', statut: 'brulure', tours: 3 }] } });
     const avec = simulerCombat([en(lanceur('d', criniere), 'avant', 1), en(allumeur, 'arriere', 1)], ennemis, 6);
     expect(de(premiereAction(avec.journal, 'joueur-avant-1'), 'statut')).toHaveLength(3);
@@ -123,7 +123,7 @@ describe('les mécaniques des stades 2 et 3', () => {
   });
 
   it('Sursis : une fois, au lieu de tomber, il reste à 1 PV et récupère 30 % de ses PV max (Veille éternelle)', () => {
-    // la spéciale part une seule fois : 100 d'énergie au départ, puis plus assez avant la fin du combat
+    // la spéciale part une seule fois : 100 d’énergie au départ, puis plus assez avant la fin du combat
     const veille = fiche('veille', { stats: { pv: 100, atq: 1, def: 1, vit: 110 }, speciale: { nom: 'Veille', cout: 100, cible: 'soi', effets: [{ type: 'sursis', pct: 30, duree: 3 }] }, passif: { nom: 'Prête', type: 'energie_initiale', montant: 100 } });
     const brute = fiche('brute', { stats: { pv: 9999, atq: 400, def: 30, vit: 100 } });
     const r = simulerCombat([en(veille, 'avant', 1)], [en(brute, 'avant', 1)], 9);
@@ -137,16 +137,16 @@ describe('les mécaniques des stades 2 et 3', () => {
   });
 
   it('cibles nouvelles : en face, deux alliés les plus blessés, l’autre ennemi à la plus haute ATQ, lui et l’allié derrière lui', () => {
-    // Éclats de verglas : la cible et l'ennemi de la même rangée dans l'autre colonne
+    // Éclats de verglas : la cible et l’ennemi de la même rangée dans l’autre colonne
     const verglas = lanceur('givre', { nom: 'Verglas', cout: 0, cible: 'temperament', effets: [{ type: 'degats', coef: 1 }, { type: 'autour', zone: 'en_face', effets: [{ type: 'degats', coef: 1 }] }] });
     const r = simulerCombat([en(verglas, 'arriere', 1)], [en(mannequin('a'), 'avant', 1), en(mannequin('b'), 'arriere', 1), en(mannequin('c'), 'arriere', 0)], 10);
     expect(de(premiereAction(r.journal, 'joueur-arriere-1'), 'degats').map((e) => e.cible).sort()).toEqual(['adversaire-arriere-1', 'adversaire-avant-1']);
-    // Double faux : la plus haute ATQ, puis l'autre plus haute ATQ, Garde ignorée
+    // Double faux : la plus haute ATQ, puis l’autre plus haute ATQ, Garde ignorée
     const faux = lanceur('mante', { nom: 'Faux', cout: 0, cible: 'ennemi_plus_forte_atq', effets: [{ type: 'degats', coef: 1 }, { type: 'sur', cible: 'autre_ennemi_plus_forte_atq', effets: [{ type: 'degats', coef: 1 }] }] }, { portee: 'contact' });
     const fort = (id: string, atq: number) => fiche(id, { stats: { pv: 999, atq, def: 30, vit: 1 } });
     const r2 = simulerCombat([en(faux, 'avant', 1)], [en(fort('devant', 1), 'avant', 1), en(fort('a', 90), 'arriere', 0), en(fort('b', 70), 'arriere', 2)], 11);
     expect(de(premiereAction(r2.journal, 'joueur-avant-1'), 'degats').map((e) => e.cible)).toEqual(['adversaire-arriere-0', 'adversaire-arriere-2']);
-    // Bastion vivant : lui et l'allié derrière lui
+    // Bastion vivant : lui et l’allié derrière lui
     const bastion = lanceur('rempart', { nom: 'Bastion', cout: 0, cible: 'soi_et_allie_derriere', effets: [{ type: 'bonus', stat: 'def', pct: 40, tours: 3 }] });
     const r3 = simulerCombat([en(bastion, 'avant', 1), en(mannequin('derriere'), 'arriere', 1), en(mannequin('ailleurs'), 'arriere', 0)], [en(mannequin('x'), 'avant', 1)], 12);
     expect(de(premiereAction(r3.journal, 'joueur-avant-1'), 'bonus').map((e) => e.cible).sort()).toEqual(['joueur-arriere-1', 'joueur-avant-1']);

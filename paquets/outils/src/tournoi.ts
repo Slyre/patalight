@@ -4,7 +4,7 @@ import { former } from './simuler';
 
 /**
  * Le tournoi : toutes les équipes de cinq possibles se rencontrent, une fois
- * de chaque côté (le départage du Plan 4.6 s'annule). Un joueur choisit ses
+ * de chaque côté (le départage du Plan 4.6 s’annule). Un joueur choisit ses
  * équipes : ce tournoi montre ce qui domine vraiment, là où la commande
  * simuler ne regarde que des équipes tirées au hasard.
  */

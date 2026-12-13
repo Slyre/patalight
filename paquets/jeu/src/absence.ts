@@ -4,9 +4,9 @@ import { attendLeJoueur, etapeDeLaRoute, formations, graineDuCombat, ROUTE } fro
 
 /**
  * Le calcul hors ligne (section 4.7). Le temps compté est le plus petit de
- * l'absence réelle et du plafond de la Réserve ; une horloge qui recule compte
- * pour zéro. Toutes les 5 minutes, la Réserve se remplit puis l'équipe tente
- * l'étape suivante par une simulation instantanée. Elle s'arrête après trois
+ * l’absence réelle et du plafond de la Réserve ; une horloge qui recule compte
+ * pour zéro. Toutes les 5 minutes, la Réserve se remplit puis l’équipe tente
+ * l’étape suivante par une simulation instantanée. Elle s’arrête après trois
  * échecs de suite, ou devant un Gardien, qui attend toujours le joueur ; la
  * Réserve, elle, continue de se remplir. Ce que rapportent ces combats tombe
  * dans la Réserve : on le récupère en la relevant.
@@ -18,18 +18,18 @@ export const ECHECS_AVANT_ARRET = 3;
 export interface ResumeDAbsence {
   /** Le temps compté, en millisecondes (absence plafonnée). */
   compte: number;
-  /** L'absence réelle, en millisecondes. */
+  /** L’absence réelle, en millisecondes. */
   reelle: number;
   franchiesAvant: number;
   franchiesApres: number;
   combats: number;
   victoires: number;
-  /** Ce qui est entré dans la Réserve pendant l'absence. */
+  /** Ce qui est entré dans la Réserve pendant l’absence. */
   lueur: number;
   cire: number;
   /** Les Cœurs de lueur : ceux des premières victoires (au compteur) et ceux que la Réserve a mûris (à relever). */
   coeurs: number;
-  /** Pourquoi l'équipe a cessé d'avancer. */
+  /** Pourquoi l’équipe a cessé d’avancer. */
   arret: 'gardien' | 'echecs' | 'fin' | 'temps';
 }
 
@@ -89,7 +89,7 @@ export function calculerAbsence(partie: EtatDePartie, equipe: readonly CaseDeFor
       victoires,
       lueur: etat.reserve.lueur - avant.reserve.lueur,
       cire: etat.reserve.cire - avant.reserve.cire,
-      // les primes, plus les Cœurs entiers qu'a mûris la Réserve
+      // les primes, plus les Cœurs entiers qu’a mûris la Réserve
       coeurs: (etat.coeurs ?? 0) - (avant.coeurs ?? 0) + Math.floor((etat.reserve.coeurs ?? 0) + 1e-9) - Math.floor((avant.reserve.coeurs ?? 0) + 1e-9),
       arret,
     },

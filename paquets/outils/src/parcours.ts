@@ -5,18 +5,18 @@ import { placesDEquipe } from '../../jeu/src/deblocages';
 
 /**
  * Le parcours de la Route (étape K) : un joueur simulé joue en ligne, avec
- * « Enchaîner », à vitesse ×2, et ravive la Flamme dès qu'il le peut. Devant
+ * « Enchaîner », à vitesse ×2, et ravive la Flamme dès qu’il le peut. Devant
  * chaque nouvelle étape il choisit, parmi quelques équipes plausibles, celle
- * qui gagne le plus souvent : un joueur qui lit l'élément dominant.
+ * qui gagne le plus souvent : un joueur qui lit l’élément dominant.
  *
  * Le temps compte la durée des combats (0,65 s par action, divisée par la
- * vitesse) et les trois secondes d'attente entre deux combats ; la Lueur
- * s'écoule pendant ce temps au rythme de la section 4.7.
+ * vitesse) et les trois secondes d’attente entre deux combats ; la Lueur
+ * s’écoule pendant ce temps au rythme de la section 4.7.
  */
 
 const A = 'avant';
 const R = 'arriere';
-/** Des équipes qu'un joueur composerait avec les onze créatures des lots 1 et 2. */
+/** Des équipes qu’un joueur composerait avec les onze créatures des lots 1 et 2. */
 export const EQUIPES_PLAUSIBLES: Record<string, CaseDeFormation[]> = {
   depart: equipeDeDepart,
   onde: [['rempart', A, 0], ['flammeche', A, 2], ['givre', R, 0], ['azur', R, 1], ['maree', R, 2]],
@@ -82,7 +82,7 @@ export function parcourir(options: { vitesse?: number; heuresMax?: number; equip
     if (choix.pour !== etape || choix.flamme !== etat.flamme) {
       let meilleur = { nom: 'depart', taux: -1, equipe: [] as CaseDeFormation[] };
       for (const [nom, eq] of Object.entries(equipes)) {
-        // avec moins de cinq places, le joueur prend le meilleur sous-ensemble de l'équipe
+        // avec moins de cinq places, le joueur prend le meilleur sous-ensemble de l’équipe
         for (const sous of sousEquipes(eq, placesDEquipe(etat.franchies))) {
           const t = tauxDeVictoire(etat, etape, sous);
           if (t > meilleur.taux) meilleur = { nom, taux: t, equipe: sous };

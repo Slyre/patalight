@@ -31,7 +31,7 @@ describe('générateur à graine', () => {
   it('reprend la suite à partir de son état', () => {
     const a = creerAleatoire(7);
     for (let i = 0; i < 10; i++) a.suivant();
-    // un générateur relancé sur l'état de `a` continue exactement la suite de `a`
+    // un générateur relancé sur l’état de `a` continue exactement la suite de `a`
     const b = creerAleatoire(a.etat());
     for (let i = 0; i < 20; i++) expect(b.suivant()).toBe(a.suivant());
   });

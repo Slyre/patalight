@@ -11,7 +11,7 @@ export interface CouleurDePalette {
   hex: string;
   rgb: Rgb;
   lab: Lab;
-  /** Identifiant de la rampe d'origine, par exemple « braise ». */
+  /** Identifiant de la rampe d’origine, par exemple « braise ». */
   rampe: string;
 }
 
@@ -76,11 +76,11 @@ export function indexerPalette(palette: Palette): PaletteIndexee {
     throw new Error(`Palette vide ou incohérente : ${palette.nom}`);
   }
   const contour = couleurs.find((c) => c.hex === palette.contour.toLowerCase());
-  if (!contour) throw new Error(`Le contour ${palette.contour} n'est pas dans la palette ${palette.nom}`);
+  if (!contour) throw new Error(`Le contour ${palette.contour} n’est pas dans la palette ${palette.nom}`);
   return { nom: palette.nom, couleurs, contour, memoire: new Map() };
 }
 
-/** La couleur de la palette la plus proche d'une couleur donnée, au sens d'OKLab. */
+/** La couleur de la palette la plus proche d’une couleur donnée, au sens d’OKLab. */
 export function plusProche(
   palette: PaletteIndexee,
   rgb: Rgb,
