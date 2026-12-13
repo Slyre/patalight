@@ -113,6 +113,7 @@ export class Combat extends Phaser.Scene {
   private animerDecor: (t: number) => void = () => undefined;
   private etape = 0;
   private voileDeNuit!: Phaser.GameObjects.Rectangle;
+  private lanterneDuHaut?: Phaser.GameObjects.Image;
   private compteur: Phaser.GameObjects.GameObject[] = [];
   private nuitDans?: Texte;
   private annonceNuit?: Texte;
@@ -311,7 +312,7 @@ export class Combat extends Phaser.Scene {
     }
 
     // au centre : la lanterne suspendue et le compte des actions
-    this.add.image(320, 4, 'lk-lanterne-allumee').setOrigin(0.5, 0).setDepth(1000);
+    this.lanterneDuHaut = this.add.image(320, 4, 'lk-lanterne-allumee').setOrigin(0.5, 0).setDepth(1000);
     this.majCompteur(0);
 
     // en bas à droite : la vitesse
@@ -1007,6 +1008,18 @@ export class Combat extends Phaser.Scene {
   }
 
   /**
+   * La défaite a son ambiance à elle (audit D41 : elle ressemblait trop à la victoire) : la nuit se referme, un voile
+   * froid tombe sur le terrain et la lanterne du haut baisse. En mouvement réduit, tout se pose d’un coup.
+   */
+  private ombreDeDefaite(): void {
+    const d = MOUVEMENT_REDUIT ? 0 : 700;
+    this.tweens.add({ targets: this.voileDeNuit, fillAlpha: 0.5, duration: d });
+    const froid = this.add.rectangle(0, 0, 640, 360, 0x6a7cb0, MOUVEMENT_REDUIT ? 0.3 : 0).setOrigin(0, 0).setDepth(11).setBlendMode(Phaser.BlendModes.MULTIPLY);
+    if (!MOUVEMENT_REDUIT) this.tweens.add({ targets: froid, fillAlpha: 0.3, duration: d });
+    this.lanterneDuHaut?.setTint(0x8a8aa0);
+  }
+
+  /**
    * Les textes qui montent d’une même créature à moins d’une demi-seconde d’écart s’empilent au lieu de se
    * recouvrir (audit D11 : « Four vivant » posé sur « 17 ») : rend l’étage du prochain, de 0 à 3.
    */
@@ -1111,7 +1124,7 @@ export class Combat extends Phaser.Scene {
       // la nuit recule un instant : le terrain s’éclaircit
       this.tweens.add({ targets: this.voileDeNuit, fillAlpha: 0, duration: MOUVEMENT_REDUIT ? 0 : 400 });
       this.lueurDeVictoire();
-    }
+    } else this.ombreDeDefaite();
 
     // la première victoire porte sa prime : la Cire, qui paiera les Appels
     // … et les Cœurs de lueur, qui paient l’évolution ; un Gardien donne aussi sa breloque (étape U)
@@ -1149,7 +1162,7 @@ export class Combat extends Phaser.Scene {
       jouer(deja ? 'victoire' : 'fanfare');
       this.tweens.add({ targets: this.voileDeNuit, fillAlpha: 0, duration: MOUVEMENT_REDUIT ? 0 : 400 });
       this.lueurDeVictoire();
-    }
+    } else this.ombreDeDefaite();
     const note = !victoire ? `${actions} actions · le défi t’attend jusqu’à lundi` : deja ? 'Déjà relevé cette semaine : pas de prime' : `+${DEFI.cire} Cire`;
     const breloque = victoire && !deja ? defi.breloque : undefined;
     this.afficherLaFin(victoire, victoire ? 'Défi relevé' : 'Le défi tient bon', note, vainqueur, actions, breloque);
@@ -1161,6 +1174,8 @@ export class Combat extends Phaser.Scene {
     const ligne2 = breloque ? `Breloque : ${BRELOQUES[breloque].nom}` : undefined;
     direAuLecteur(`${victoire ? 'Victoire' : 'Défaite'} : ${titreTexte}. ${note}.${ligne2 ? ` ${ligne2}.` : ''} Clique ou attends pour revenir à la Route.`);
     const fond = this.panneau(210, 140, 220, ligne2 ? 92 : 84, 'panneau-grand').setDepth(1200).setAlpha(0);
+    // la défaite garde un panneau refroidi, la victoire son bronze (audit D41)
+    if (!victoire) fond.setTint(0xb4bcd6);
     const pl = plaque(this, 320, 132, victoire ? 'Victoire' : 'Défaite', victoire ? C.braise[4]! : C.aube[3]!);
     pl.fond.setDepth(1201).setAlpha(0);
     pl.texte.setDepth(1202).setAlpha(0);

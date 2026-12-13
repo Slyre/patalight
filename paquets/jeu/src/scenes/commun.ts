@@ -223,9 +223,9 @@ export function chargerLesImages(scene: Phaser.Scene): void {
 export function positionDeCase(camp: Camp, colonne: Placement['colonne'], rangee: number): { x: number; y: number } {
   const sens = camp === 'joueur' ? 1 : -1;
   // avant et arrière écartés de 98 px, rangées décalées de 40 px en biais et de 24 px en profondeur ; jamais sous
-  // les panneaux des côtés (x entre 130 et 510) : chaque créature garde sa place et sa barre (audit D10)
+  // les panneaux des côtés (x entre 142 et 498) : chaque créature garde sa place et sa barre (audit D10)
   const brut = 320 + sens * (colonne === 'avant' ? 62 : 160) + sens * (rangee - 1) * 40;
-  const x = Math.max(130, Math.min(510, brut));
+  const x = Math.max(142, Math.min(498, brut));
   return { x, y: 284 + rangee * 24 };
 }
 
